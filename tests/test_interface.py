@@ -129,6 +129,24 @@ class InterfaceTest(unittest.TestCase):
         self.clicar(estado, ("regiao", "Centro-Oeste"))
         self.assertEqual(estado["missao"]["id"], c.ID_FINAL)
 
+    def test_textos_cabem_nos_paineis(self):
+        for missao in MISSOES:
+            areas = [(missao["contexto"], 856, 85, ("corpo", "menor", "compacto")),
+                     (missao["feedback"], 815, 109, ("corpo", "menor", "compacto"))]
+            if missao["validacao"] == "unica" and missao["tipo"] != "imagens":
+                largura = 606 if missao["tipo"] in ("debate", "social") else 868
+                for indice, opcao in enumerate(missao["opcoes"]):
+                    areas.append(("> " + "ABCD"[indice] + ". " + opcao, largura, 45,
+                                  ("botao", "botao_menor", "botao_compacto")))
+            if missao["tipo"] == "chat":
+                for campo in ("fonte_chat", "fala_eco"):
+                    areas.append((missao[campo], 410, 42, ("corpo", "menor", "compacto")))
+            for frase, largura, altura, estilos in areas:
+                with self.subTest(missao=missao["id"], frase=frase):
+                    fonte, linhas = telas.ajustar_texto(frase, largura, altura, estilos)
+                    self.assertLessEqual(len(linhas) * fonte.get_linesize(), altura)
+                    self.assertTrue(all(fonte.size(linha)[0] <= largura for linha in linhas))
+
     def test_audios_abrem_e_interrompem(self):
         for id in ("ND4", "SE2"):
             for indice in range(2):

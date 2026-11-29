@@ -4,7 +4,7 @@ import pygame
 import config as c
 from dados import AMBIENTES, QUADROS_DIALOGO
 from funcoes import missoes_da_regiao
-from telas import botao, cabecalho, imagem, painel, rodape, texto
+from telas import botao, cabecalho, imagem, painel, rodape, texto, texto_area
 
 AUDIOS = {}
 CANAL = None
@@ -87,13 +87,13 @@ def desenhar_orcamento(tela, ui, estado, missao):
         texto(tela, categoria, 56, y + 13, "botao")
         minimo = missao["requisitos"][indice]
         maximo = missao["limites"][indice]
-        texto(tela, f"Min {minimo} / Máx {maximo}", 316, y + 16, "rotulo", c.SUAVE)
+        texto(tela, f"De {minimo} a {maximo}", 316, y + 16, "rotulo", c.SUAVE)
         botao(tela, ui, (575, y + 6, 75, 45), "-10", ("ajustar", (indice, -c.PASSO)),
               valor >= c.PASSO)
         texto(tela, f"{valor:3} cr.", 684, y + 15, "rotulo", c.OURO)
         botao(tela, ui, (814, y + 6, 86, 45), "+10", ("ajustar", (indice, c.PASSO)),
               sum(valores) < c.ORCAMENTO)
-    texto(tela, f'Restam {c.ORCAMENTO - sum(valores)} de {c.ORCAMENTO} créditos', 36, 512, "botao", c.OURO)
+    texto(tela, f'Faltam distribuir {c.ORCAMENTO - sum(valores)} de {c.ORCAMENTO} créditos', 36, 512, "botao", c.OURO)
 
 
 def desenhar_opcoes(tela, ui, estado, missao, y, x=36, largura=888):
@@ -126,7 +126,8 @@ def desenhar_audio(tela, ui, estado, missao):
 
 def desenhar_dialogo(tela, ui, estado, missao):
     tipo = missao["tipo"]
-    painel(tela, (36, 231, 242, 284), "#1A3331")
+    if tipo != "chat":
+        painel(tela, (36, 231, 242, 284), "#1A3331")
     if tipo == "debate":
         # Estúdio: iluminação, tarja de transmissão e dois púlpitos.
         pygame.draw.rect(tela, "#344D61", (48, 245, 218, 201))
@@ -152,23 +153,22 @@ def desenhar_dialogo(tela, ui, estado, missao):
         texto(tela, "@candidato", 109, 319, "rotulo", c.SUAVE)
         rotulo, nota = QUADROS_DIALOGO[missao["id"]]
         texto(tela, rotulo, 55, 357, "rotulo", c.OURO, 205)
-        texto(tela, nota, 55, 386, "corpo", largura=205)
+        texto_area(tela, nota, (55, 386, 205, 80))
         pygame.draw.line(tela, "#547267", (55, 476), (257, 476), 2)
         texto(tela, "Perfil fictício", 55, 485, "rotulo", c.SUAVE)
         texto(tela, "COMPOSITOR  /  ESCOLHA O POST", 298, 229, "rotulo", c.OURO)
         desenhar_opcoes(tela, ui, estado, missao, 253, 298, 626)
     else:
-        pygame.draw.rect(tela, "#90BC9A", (48, 245, 218, 40))
-        texto(tela, "ECO  /  CHAT", 59, 254, "botao", c.FUNDO)
-        painel(tela, (50, 297, 212, 45), "#30423D")
-        texto(tela, "Você: confirme.", 58, 308, "rotulo", largura=197)
-        painel(tela, (50, 352, 212, 108), "#263C36")
-        rotulo, nota = QUADROS_DIALOGO[missao["id"]]
-        texto(tela, missao["fala_eco"], 58, 360, "rotulo", c.VERDE, 196)
-        texto(tela, "Fonte: " + nota, 58, 418, "rotulo", c.SUAVE, 196)
-        texto(tela, "Conferir na fonte", 55, 482, "rotulo", c.OURO, 207)
-        texto(tela, "CORRIGIR RESPOSTA DO ASSISTENTE", 298, 229, "rotulo", c.OURO)
-        desenhar_opcoes(tela, ui, estado, missao, 253, 298, 626)
+        # Dois cartões horizontais, sem texto espremido na coluna lateral.
+        painel(tela, (36, 222, 437, 82), "#263C36")
+        painel(tela, (487, 222, 437, 82), "#263C36")
+        texto(tela, "FONTE ORIGINAL", 49, 230, "rotulo", c.OURO, 410)
+        texto_area(tela, missao["fonte_chat"], (49, 255, 410, 42), "corpo")
+        texto(tela, "RESPOSTA DO ECO", 500, 230, "rotulo", c.VERDE, 410)
+        texto_area(tela, missao["fala_eco"].removeprefix("Eco: "), (500, 255, 410, 42), "corpo")
+        desenhar_opcoes(tela, ui, estado, missao, 311)
+
+
 
 def pode_confirmar(estado):
     validacao = estado["missao"]["validacao"]
@@ -185,7 +185,7 @@ def desenhar_missao(tela, ui, estado):
     etapa = "DEBATE FINAL" if missao["id"] == c.ID_FINAL else f'{missao["territorio"]} {feitas + 1}/{len(regulares)}'
     cabecalho(tela, ui, estado, f'{etapa}  /  {AMBIENTES[tipo]}', missao["titulo"])
     painel(tela, (36, 106, 888, 105))
-    texto(tela, missao["contexto"], 52, 115, largura=856)
+    texto_area(tela, missao["contexto"], (52, 115, 856, 85))
     if tipo == "captcha":
         desenhar_grade(tela, ui, estado, missao)
     elif tipo == "imagens":

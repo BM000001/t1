@@ -29,7 +29,9 @@ MAPA = [
 def carregar_fontes():
     estilos = {"titulo": ("Bold", 40), "grande": ("Bold", 31),
                "corpo": ("Regular", 22), "botao": ("Bold", 20),
-               "rotulo": ("Mono-Bold", 17)}
+               "rotulo": ("Mono-Bold", 17), "menor": ("Regular", 18),
+               "compacto": ("Regular", 15), "botao_menor": ("Bold", 17),
+               "botao_compacto": ("Bold", 15)}
     for nome, (arquivo, tamanho) in estilos.items():
         inicio = "NotoSansMono-" if arquivo == "Mono-Bold" else "NotoSans-"
         arquivo = "Bold" if arquivo == "Mono-Bold" else arquivo
@@ -60,6 +62,25 @@ def linhas_texto(texto, fonte, largura):
 def texto(tela, frase, x, y, estilo="corpo", cor=c.MARFIM, largura=870):
     fonte = FONTES[estilo]
     for linha in linhas_texto(frase, fonte, largura):
+        tela.blit(fonte.render(linha, True, cor), (x, y))
+        y += fonte.get_linesize()
+    return y
+
+
+def ajustar_texto(frase, largura, altura, estilos):
+    # Experimenta fontes conhecidas até todo o texto caber no espaço.
+    for estilo in estilos:
+        fonte = FONTES[estilo]
+        linhas = linhas_texto(frase, fonte, largura)
+        if len(linhas) * fonte.get_linesize() <= altura and all(fonte.size(linha)[0] <= largura for linha in linhas):
+            return fonte, linhas
+    return fonte, linhas
+
+
+def texto_area(tela, frase, area, estilo="corpo", cor=c.MARFIM):
+    x, y, largura, altura = area
+    fonte, linhas = ajustar_texto(frase, largura, altura, (estilo, "menor", "compacto"))
+    for linha in linhas:
         tela.blit(fonte.render(linha, True, cor), (x, y))
         y += fonte.get_linesize()
     return y
@@ -100,9 +121,10 @@ def botao(tela, ui, area, frase, acao, ativo=True, selecionado=False, destaque=F
     painel(tela, rect, fundo, c.MARFIM if foco else "#638074")
     if arte:
         imagem(tela, arte, (rect.x + 5, rect.y + 5, rect.w - 10, rect.h - 34), espelhar, conter)
-    fonte = FONTES["botao"]
     prefixo = "> " if selecionado else ""
-    linhas = linhas_texto(prefixo + frase, fonte, rect.w - 20)
+    altura = 25 if arte else rect.h - 10
+    fonte, linhas = ajustar_texto(prefixo + frase, rect.w - 20, altura,
+                                  ("botao", "botao_menor", "botao_compacto"))
     y = rect.bottom - 27 if arte else rect.centery - len(linhas) * fonte.get_linesize() // 2
     for linha in linhas:
         superficie = fonte.render(linha, True, cor)
@@ -158,7 +180,7 @@ def desenhar_info(tela, ui, estado):
         titulo = "Como jogar"
         blocos = [
             "Escolha uma região. Responda à sequência inteira; o mapa volta ao terminar a rota. O debate final abre após 23 missões.",
-            "Marque a resposta, as pistas ou as figuras solicitadas. No orçamento, use + e − para distribuir 100 créditos entre os limites. Confirme para ver a explicação.",
+            "Marque a resposta, as pistas ou as figuras solicitadas. No orçamento, distribua 100 créditos com + e −, respeitando os valores de cada linha. Confirme para ver a explicação.",
             "Acertos valem +20 e erros valem −10. Complete todas as missões para disputar a eleição. A meta é 55% de apoio fictício.",
             "Use mouse ou toque. No teclado, Tab percorre os botões, Espaço aciona, Enter confirma e Esc volta.",
         ]
@@ -268,7 +290,7 @@ def desenhar_feedback(tela, ui, estado):
     cor = c.VERDE if acertou else "#F1A9A0"
     situacao = "Resposta correta" if acertou else "Resposta incorreta"
     texto(tela, f'{situacao}  ·  {registro["delta"]:+} pontos', 60, 142, "grande", cor)
-    texto(tela, missao["feedback"], 60, 209, largura=815)
+    texto_area(tela, missao["feedback"], (60, 209, 815, 109))
     if "reacoes" in missao:
         pygame.draw.line(tela, "#547267", (60, 328), (894, 328), 2)
         texto(tela, "REDE FAROL  /  REAÇÃO FICTÍCIA", 60, 354, "rotulo", c.OURO)
@@ -276,10 +298,16 @@ def desenhar_feedback(tela, ui, estado):
         pygame.draw.circle(tela, c.VERDE, (88, 416), 15)
         texto(tela, "Comentário", 117, 396, "rotulo", c.SUAVE)
         texto(tela, missao["reacoes"][registro["resposta"][0]], 117, 426, largura=741)
-    elif estado["resultado"]:
-        texto(tela, "Mara: o debate acabou. Vamos à apuração.", 60, 390, largura=814)
     else:
-        texto(tela, "Mara: vamos levar essa lição para a próxima etapa.", 60, 390, largura=814)
+        pygame.draw.line(tela, "#547267", (60, 338), (894, 338), 2)
+        texto(tela, "PLACAR DA CAMPANHA", 60, 358, "rotulo", c.OURO)
+        texto(tela, f'{estado["pontos"]} pontos  ·  {len(estado["respostas"])}/{len(MISSOES)} missões concluídas', 60, 389, "grande")
+        mensagem = "Mara: prossiga para o próximo desafio."
+        if estado["resultado"]:
+            mensagem = "Mara: o debate acabou. Vamos à apuração."
+        elif proxima_missao(estado, missao["territorio"]) is None:
+            mensagem = "Mara: rota concluída. Escolha outra região no mapa."
+        texto_area(tela, mensagem, (60, 455, 814, 58))
     rotulo = "Voltar ao mapa"
     if estado["resultado"]:
         rotulo = "Ver resultado"

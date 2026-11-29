@@ -71,3 +71,7 @@ A CI da branch `feature/final-game` compila o pacote candidato e publica exclusi
 Escolher uma região abre a primeira missão disponível. Depois do feedback, Próxima missão abre automaticamente a seguinte. O mapa volta apenas ao concluir as missões disponíveis da região. Se Centro-Oeste for visitado antes das outras regiões, o debate final fica separado até as 23 missões regulares terminarem. Pausar permite voltar ao menu e retomar sem perda de progresso. As questões textuais de escolha única têm quatro alternativas; as comparações têm duas imagens; seleção múltipla e orçamento conservam a sua mecânica.
 
 Os três desafios de imagens agora usam seis JPEGs de estudo acadêmico, três fotografias e três imagens geradas por IA, com rótulos revelados no feedback e atribuição em docs/RECURSOS.md. A dificuldade das três comparações é marcada como Difícil.
+
+## Revisão após teste no celular
+
+A missão CO1 de orçamento foi substituída por um debate sobre alertas de IA na agricultura. Restam dois desafios de orçamento com instruções mais explícitas. A missão S4 agora compara um relatório com o número inventado pelo chatbot. A tela de chat mostra a fonte e a resposta lado a lado, com quatro opções abaixo. O ajuste de texto usa fontes menores apenas quando necessário para respeitar o espaço disponível.

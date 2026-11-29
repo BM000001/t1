@@ -34,8 +34,7 @@ class PolimentoTest(unittest.TestCase):
         self.assertEqual(registro["delta"], -10)
 
     def test_exemplo_viavel_por_missao(self):
-        exemplos = {"N2": [50, 20, 10, 20], "ND2": [30, 40, 10, 20],
-                    "CO1": [20, 20, 20, 40]}
+        exemplos = {"N2": [50, 20, 10, 20], "ND2": [30, 40, 10, 20]}
         for id, valores in exemplos.items():
             missao = POR_ID[id]
             self.assertTrue(f.validar_orcamento(valores, missao["requisitos"], missao["limites"]))

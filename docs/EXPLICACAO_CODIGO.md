@@ -94,3 +94,7 @@ Na comparação de imagens, os cartões têm rótulos neutros; a identificação
 `proxima_missao(estado, regiao)` percorre a lista com `for` e retorna a primeira missão disponível. `abrir_proxima_missao` limpa a seleção e o orçamento e abre essa missão. Quando não há mais missões disponíveis, a função retorna ao mapa. O debate final permanece condicionado às 23 missões anteriores.
 
 A função `imagem` mantém a proporção das fotografias com `min(largura/..., altura/...)`. O parâmetro `conter` é usado apenas nas comparações; a imagem redimensionada é guardada em cache. As questões textuais têm quatro alternativas A–D; a comparação tem A e B.
+
+## Legibilidade
+
+`ajustar_texto` experimenta fontes já carregadas, mede a largura de cada linha e verifica a altura total antes de desenhar. `texto_area` usa essa lógica para manter o conteúdo nos painéis. Os botões usam a mesma função. A comparação de dados em S4 e a decisão agrícola em CO1 reutilizam o validador de escolha única; o orçamento continua em N2 e ND2.

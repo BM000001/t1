@@ -30,7 +30,7 @@ MISSOES = [
             ["Quadro A", "Quadro B"], 0,
             "O quadro A foi gerado com Midjourney v6 (alpha_14); B é fotografia (alpha_01). O gabarito vem do registro do estudo, não de um defeito visual. Aparência não comprova origem."),
     recursos("N2", "Norte", "Proteção das florestas", "Fácil",
-             "Planeje um piloto de alertas das florestas com monitoramento humano e testes antes de divulgar alertas.",
+             "Você tem 100 créditos para testar alertas de incêndio. Use + e − para distribuir todo o valor entre as quatro áreas, respeitando o mínimo e o máximo de cada linha.",
              [20, 20, 10, 20],
              "A infraestrutura coleta sinais, a capacitação ajuda a interpretá-los, a proteção reduz exposição e a auditoria verifica alertas. Respeite também os tetos por categoria. Exemplo válido: 50 / 20 / 10 / 20."),
     selecao("N3", "Norte", "noticias", "Notícia sobre enchentes", "Intermediária",
@@ -53,7 +53,7 @@ MISSOES = [
             [0, 4, 8],
             "As antenas têm um prato inclinado. CAPTCHAs tentam distinguir humanos de sistemas automatizados. Podem falhar e precisam de alternativas acessíveis."),
     recursos("ND2", "Nordeste", "IA no combate à seca", "Intermediária",
-             "O observatório testa previsões de seca. Financie estações, técnicos, proteção das coordenadas das famílias e avaliação.",
+             "Você tem 100 créditos para testar previsões de seca. Distribua todo o valor com + e −. Cada área deve ficar entre os limites mostrados na tela.",
              [30, 20, 10, 20],
              "Sem estações e técnicos, os dados ficam incompletos. Proteção e auditoria ajudam a verificar o uso das coordenadas e a qualidade das previsões. Os tetos evitam concentrar demais os créditos. Exemplo: 30 / 40 / 10 / 20."),
     escolha("ND3", "Nordeste", "social", "A promessa viral", "Fácil",
@@ -92,15 +92,15 @@ MISSOES = [
             "A equipe faz uma segunda rodada de treinamento com cenas ao ar livre. Ambas parecem registros fotográficos. Qual imagem foi gerada por IA?",
             ["Quadro A", "Quadro B"], 1,
             "B foi gerado com Midjourney v6 (alpha_12); A é fotografia (alpha_03). Mesmo uma imagem com iluminação convincente pode ser sintética. Verifique a fonte e os arquivos originais."),
-    escolha("S4", "Sul", "chat", "Resposta inventada", "Fácil",
-            "Manual municipal fictício: atendimento de terça a sexta. O assistente Eco respondeu: ‘Atende de segunda a sexta, conforme o manual.’ Como corrigir?",
+    escolha("S4", "Sul", "chat", "O número inventado", "Fácil",
+            "A equipe pediu à IA um resumo de um teste com 100 alunos. Confira o relatório e a resposta do Eco abaixo. O que deve entrar no comunicado?",
             [
-                "Informar terça a sexta, mas atribuir a uma previsão da IA.",
-                "Informar segunda a sexta e sinalizar a incerteza.",
-                "Informar terça a sexta, citando o manual.",
-                "Informar terça a sábado até consultar outro documento."
+                "Dizer que 90 alunos melhoraram, conforme o Eco.",
+                "Divulgar uma média entre os dois números.",
+                "Informar que 60 alunos melhoraram, conforme o relatório.",
+                "Divulgar 90 alunos como uma estimativa."
             ], 2,
-            "O manual sustenta terça a sexta. Um chatbot pode apresentar uma afirmação falsa com uma referência convincente. Confira o conteúdo na fonte."),
+            "O relatório registra 60 alunos, não 90. A IA inventou um número. Use a fonte original: 60 de 100 alunos melhoraram. Uma resposta convincente pode estar errada."),
     escolha("S5", "Sul", "social", "Comunicado à população", "Intermediária",
             "O perfil da campanha publicou o horário errado de um encontro. O erro já circula em capturas. O que publicar na Rede Farol?",
             [
@@ -147,10 +147,15 @@ MISSOES = [
                 "Inscrição gratuita e documento opcional mesmo após seleção."
             ], 2,
             "A resposta original errou a taxa e a etapa de identificação. O edital é a referência para os dois pontos. Não envie dados ou pague com base no chatbot."),
-    recursos("CO1", "Centro-Oeste", "Tecnologia na agricultura", "Difícil",
-             "Teste sensores e previsões em propriedades diversas. Reserve verba para inspeção da qualidade e proteção dos dados dos produtores.",
-             [20, 20, 20, 30],
-             "Os mínimos mantêm coleta, interpretação, proteção e verificação independentes. Exemplo válido: 20 / 20 / 20 / 40. Sobram só dez créditos acima dos mínimos. Confira os tetos antes de confirmar."),
+    escolha("CO1", "Centro-Oeste", "debate", "Alerta na plantação", "Difícil",
+            "Uma IA alerta que uma plantação está doente. A mesma ferramenta confundiu sombras com doenças em testes anteriores. O produtor precisa agir. Qual decisão reduz o risco de prejuízo?",
+            [
+                "Aplicar o tratamento em toda a área indicada pela IA.",
+                "Repetir a análise na mesma ferramenta e seguir o resultado.",
+                "Inspecionar uma amostra das plantas antes de decidir o tratamento.",
+                "Esperar novos alertas antes de verificar a plantação."
+            ], 2,
+            "A inspeção de uma amostra permite verificar se o alerta corresponde a uma doença real. Repetir a mesma IA pode repetir o erro. Tratar sem confirmação pode desperdiçar recursos."),
     selecao("CO2", "Centro-Oeste", "noticias", "O gráfico impossível", "Difícil",
             "Relatório: março registrou 40 alertas e abril 60. Marque os elementos que contradizem esses números ou precisam de confirmação.",
             ["Barra de março tem o dobro da altura da barra de abril, com eixo linear desde zero",
@@ -199,13 +204,15 @@ POR_ID = {}
 for missao in MISSOES:
     POR_ID[missao["id"]] = missao
 
-POR_ID["S4"]["fala_eco"] = "Eco: segunda a sexta."
+POR_ID["S4"]["fala_eco"] = "90 alunos melhoraram."
+POR_ID["S4"]["fonte_chat"] = "60 de 100 alunos melhoraram."
+POR_ID["SE5"]["fonte_chat"] = "Inscrição gratuita; RG após seleção."
+POR_ID["CO3"]["fonte_chat"] = "Piloto em dois bairros."
 POR_ID["SE5"]["fala_eco"] = "Eco: pague e envie RG."
 POR_ID["CO3"]["fala_eco"] = "Eco: toda a cidade."
 
 POR_ID["N2"]["limites"] = [50, 30, 30, 40]
 POR_ID["ND2"]["limites"] = [50, 40, 20, 30]
-POR_ID["CO1"]["limites"] = [40, 30, 30, 40]
 
 POR_ID["N1"]["imagens"] = ["n1_a.jpg", "n1_b.jpg"]
 POR_ID["S3"]["imagens"] = ["s3_a.jpg", "s3_b.jpg"]
@@ -233,7 +240,7 @@ QUADROS_DIALOGO = {
     "S5": ("POST ORIGINAL", "Horário publicado incorretamente"),
     "SE4": ("BALANÇO DO EVENTO", "Rascunho com dados de presença"),
     "CO4": ("BOLETIM DA EQUIPE", "Uma nota falsa usa o selo da campanha"),
-    "S4": ("FONTE", "Manual de atendimento municipal"),
+    "S4": ("FONTE", "Relatório do teste com alunos"),
     "SE5": ("FONTE", "Edital do programa fictício"),
     "CO3": ("FONTE", "Ata do piloto de transporte"),
 }
