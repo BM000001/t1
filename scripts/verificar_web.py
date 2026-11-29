@@ -68,7 +68,7 @@ def verificar(navegador, dispositivo, url, nome):
             tocar(pagina, canvas, x, y, celular)
     else:
         tocar(pagina, canvas, 720, 171, celular)
-        esperar_cor(canvas, 46, 500, GRAFITE, limite=20)
+        esperar_cor(canvas, 46, 540, GRAFITE, limite=20)
         tocar(pagina, canvas, 223, 360, celular)
     canvas.screenshot(path=CAMINHO / f"{nome}-missao.png")
     tocar(pagina, canvas, 800, 596, celular)

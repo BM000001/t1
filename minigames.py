@@ -54,8 +54,8 @@ def desenhar_grade(tela, ui, estado, missao):
 def desenhar_comparacao(tela, ui, estado, missao):
     for indice, arquivo in enumerate(missao["imagens"]):
         x = 36 + indice * 451
-        botao(tela, ui, (x, 231, 437, 278), missao["opcoes"][indice],
-              ("item", indice), selecionado=indice in estado["selecionadas"], arte=arquivo)
+        botao(tela, ui, (x, 219, 437, 332), missao["opcoes"][indice],
+              ("item", indice), selecionado=indice in estado["selecionadas"], arte=arquivo, conter=True)
 
 
 def desenhar_pistas(tela, ui, estado, missao):

@@ -91,6 +91,44 @@ class InterfaceTest(unittest.TestCase):
         self.clicar(estado, ("nova", None))
         self.assertEqual(estado["respostas"], {})
 
+    def test_pausar_retomar_sem_voltar_ao_mapa(self):
+        estado = f.nova_partida()
+        self.clicar(estado, ("nova", None))
+        self.clicar(estado, ("tela", "mapa"))
+        self.clicar(estado, ("regiao", "Norte"))
+        self.clicar(estado, ("item", 0))
+        self.clicar(estado, ("tela", "menu"))
+        self.clicar(estado, ("retomar", None))
+        self.assertEqual(estado["missao"]["id"], "N1")
+        self.assertEqual(estado["selecionadas"], [0])
+        self.clicar(estado, ("confirmar", None))
+        self.clicar(estado, ("continuar", None))
+        self.assertEqual(estado["missao"]["id"], "N2")
+        self.assertEqual(estado["tela"], "missao")
+
+    def test_centro_oeste_primeiro_debate_so_no_final(self):
+        estado = f.nova_partida()
+        estado["tela"] = "mapa"
+        main.acionar(estado, ("regiao", "Centro-Oeste"))
+        for missao in f.missoes_da_regiao("Centro-Oeste")[:-1]:
+            self.assertEqual(estado["missao"]["id"], missao["id"])
+            if missao["validacao"] == "numerica":
+                estado["orcamento"] = [100, 0, 0, 0]
+            else:
+                estado["selecionadas"] = erro(missao)
+            main.acionar(estado, ("confirmar", None))
+            main.acionar(estado, ("continuar", None))
+        self.assertEqual(estado["tela"], "mapa")
+        self.assertIsNone(f.proxima_missao(estado, "Centro-Oeste"))
+        for regiao in c.REGIOES:
+            if regiao == "Centro-Oeste":
+                continue
+            for missao in f.missoes_da_regiao(regiao):
+                f.registrar_resposta(estado, missao, erro(missao))
+        self.assertEqual(f.proxima_missao(estado, "Centro-Oeste")["id"], c.ID_FINAL)
+        self.clicar(estado, ("regiao", "Centro-Oeste"))
+        self.assertEqual(estado["missao"]["id"], c.ID_FINAL)
+
     def test_audios_abrem_e_interrompem(self):
         for id in ("ND4", "SE2"):
             for indice in range(2):

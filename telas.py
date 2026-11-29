@@ -65,17 +65,25 @@ def texto(tela, frase, x, y, estilo="corpo", cor=c.MARFIM, largura=870):
     return y
 
 
-def imagem(tela, arquivo, area, espelhar=False):
-    chave = (arquivo, area[2], area[3], espelhar)
+def imagem(tela, arquivo, area, espelhar=False, conter=False):
+    chave = (arquivo, area[2], area[3], espelhar, conter)
     if chave not in IMAGENS:
         original = pygame.image.load(str(c.ASSETS / "imagens" / arquivo)).convert_alpha()
         if espelhar:
             original = pygame.transform.flip(original, True, False)
-        IMAGENS[chave] = pygame.transform.scale(original, (area[2], area[3]))
-    tela.blit(IMAGENS[chave], area[:2])
+        tamanho = (area[2], area[3])
+        if conter:
+            escala = min(area[2] / original.get_width(), area[3] / original.get_height())
+            tamanho = (max(1, int(original.get_width() * escala)),
+                       max(1, int(original.get_height() * escala)))
+        IMAGENS[chave] = pygame.transform.smoothscale(original, tamanho) if conter else pygame.transform.scale(original, tamanho)
+    figura = IMAGENS[chave]
+    x = area[0] + (area[2] - figura.get_width()) // 2
+    y = area[1] + (area[3] - figura.get_height()) // 2
+    tela.blit(figura, (x, y))
 
 
-def botao(tela, ui, area, frase, acao, ativo=True, selecionado=False, destaque=False, arte=None, espelhar=False):
+def botao(tela, ui, area, frase, acao, ativo=True, selecionado=False, destaque=False, arte=None, espelhar=False, conter=False):
     rect = pygame.Rect(area)
     foco = ativo and ui["foco"] == len(ui["botoes"])
     hover = ativo and rect.collidepoint(ui["mouse"])
@@ -91,7 +99,7 @@ def botao(tela, ui, area, frase, acao, ativo=True, selecionado=False, destaque=F
         fundo, cor = "#F2D89D", c.FUNDO
     painel(tela, rect, fundo, c.MARFIM if foco else "#638074")
     if arte:
-        imagem(tela, arte, (rect.x + 5, rect.y + 5, rect.w - 10, rect.h - 34), espelhar)
+        imagem(tela, arte, (rect.x + 5, rect.y + 5, rect.w - 10, rect.h - 34), espelhar, conter)
     fonte = FONTES["botao"]
     prefixo = "> " if selecionado else ""
     linhas = linhas_texto(prefixo + frase, fonte, rect.w - 20)

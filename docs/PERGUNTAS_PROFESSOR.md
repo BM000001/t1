@@ -35,3 +35,5 @@
 33. **O que o `asyncio.sleep(0)` faz?** Cede controle ao runtime, permitindo que o navegador processe outras tarefas entre quadros.
 34. **O chatbot consulta uma IA de verdade?** O texto e a referência estão escritos em `dados.py`. O jogo compara a escolha do jogador com o gabarito.
 35. **Como uma nova partida limpa a anterior?** `acionar` esvazia o estado antigo e o preenche com o resultado de `nova_partida`, mantendo recorde e som.
+
+**Como o jogo escolhe a próxima questão?** A função `proxima_missao` percorre o banco da região em ordem, com um `for`, e devolve a primeira missão disponível. Quando nenhuma sobra, devolve `None` e a interface retorna ao mapa.

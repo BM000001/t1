@@ -25,10 +25,10 @@ def recursos(id, territorio, titulo, dificuldade, contexto, requisitos, feedback
 
 
 MISSOES = [
-    escolha("N1", "Norte", "imagens", "O vídeo da Amazônia", "Fácil",
-            "Uma cena circula como registro de um fenômeno sobre o rio. O diário de edição informa que pontos luminosos foram acrescentados depois. Compare os quadros: qual mostra a versão alterada?",
+    escolha("N1", "Norte", "imagens", "Fotografia ou IA? I", "Difícil",
+            "Mara trouxe dois retratos de um estudo de autenticidade. Um é uma fotografia e o outro foi gerado por IA. Observe iluminação, textura e detalhes. Qual você considera sintético?",
             ["Quadro A", "Quadro B"], 0,
-            "A contém pontos luminosos acrescentados à ilustração-base B. O diário de edição sustenta a identificação. Ambas são ilustrações, não fotos; aparência sozinha não comprova geração por IA."),
+            "O quadro A foi gerado com Midjourney v6 (alpha_14); B é fotografia (alpha_01). O gabarito vem do registro do estudo, não de um defeito visual. Aparência não comprova origem."),
     recursos("N2", "Norte", "Proteção das florestas", "Fácil",
              "Planeje um piloto de alertas das florestas com monitoramento humano e testes antes de divulgar alertas.",
              [20, 20, 10, 20],
@@ -88,10 +88,10 @@ MISSOES = [
                 "Medir novos empregos e comparar apenas empresas que aderiram."
             ], 2,
             "Produtividade, salários e transições mostram efeitos diferentes. Medir durante o piloto permite ajustar a formação e identificar efeitos ocultos pela média."),
-    escolha("S3", "Sul", "imagens", "A fábrica do futuro", "Intermediária",
-            "Uma fábrica divulga uma imagem como registro da linha atual. O inventário informa que um braço robótico foi acrescentado para ilustrar uma proposta. Qual quadro mostra a edição?",
+    escolha("S3", "Sul", "imagens", "Fotografia ou IA? II", "Difícil",
+            "A equipe faz uma segunda rodada de treinamento com cenas ao ar livre. Ambas parecem registros fotográficos. Qual imagem foi gerada por IA?",
             ["Quadro A", "Quadro B"], 1,
-            "B adiciona o braço robótico ao cenário-base. O inventário identifica a edição. Um detalhe visual pode motivar uma checagem, mas não revela sozinho como a imagem foi feita."),
+            "B foi gerado com Midjourney v6 (alpha_12); A é fotografia (alpha_03). Mesmo uma imagem com iluminação convincente pode ser sintética. Verifique a fonte e os arquivos originais."),
     escolha("S4", "Sul", "chat", "Resposta inventada", "Fácil",
             "Manual municipal fictício: atendimento de terça a sexta. O assistente Eco respondeu: ‘Atende de segunda a sexta, conforme o manual.’ Como corrigir?",
             [
@@ -110,10 +110,10 @@ MISSOES = [
                 "Publicar o horário certo sem esclarecer qual versão foi corrigida."
             ], 1,
             "Corrigir no mesmo canal e identificar a alteração ajuda quem leu ou compartilhou a versão anterior. A postagem original também deve indicar o dado atualizado."),
-    escolha("SE1", "Sudeste", "imagens", "A fotografia da inauguração", "Intermediária",
-            "Duas cenas da praça circulam como registros de uma inauguração. O diário de produção informa que pessoas foram inseridas em uma delas. Qual quadro corresponde à simulação?",
+    escolha("SE1", "Sudeste", "imagens", "Fotografia ou IA? III", "Difícil",
+            "No laboratório de mídia, compare dois registros de pessoas. Uma cena foi sintetizada por IA. Qual é sua hipótese? A procedência será revelada após confirmar.",
             ["Quadro A", "Quadro B"], 0,
-            "A contém pessoas inseridas na ilustração. Nenhuma das duas é fotografia do evento. A procedência permite explicar por que a composição não comprova presença de público."),
+            "A foi gerado com Midjourney v6 e aprimorado com Magnific AI (alpha_02); B é fotografia (alpha_07). O estudo documenta a origem. Não atribua certeza apenas à aparência."),
     escolha("SE2", "Sudeste", "audio", "O áudio vazado", "Difícil",
             "Vazamento: “O relatório está pronto.” Mesma frase no ensaio. O arquivo viral veio sem origem verificável. Qual conclusão a equipe pode divulgar?",
             [
@@ -207,9 +207,9 @@ POR_ID["N2"]["limites"] = [50, 30, 30, 40]
 POR_ID["ND2"]["limites"] = [50, 40, 20, 30]
 POR_ID["CO1"]["limites"] = [40, 30, 30, 40]
 
-POR_ID["N1"]["imagens"] = ["amazonia_editada.png", "amazonia_base.png"]
-POR_ID["S3"]["imagens"] = ["fabrica_base.png", "fabrica_editada.png"]
-POR_ID["SE1"]["imagens"] = ["praca_editada.png", "praca_base.png"]
+POR_ID["N1"]["imagens"] = ["n1_a.jpg", "n1_b.jpg"]
+POR_ID["S3"]["imagens"] = ["s3_a.jpg", "s3_b.jpg"]
+POR_ID["SE1"]["imagens"] = ["se1_a.jpg", "se1_b.jpg"]
 
 POR_ID["ND4"]["audios"] = ["nd4_trecho.ogg", "nd4_integra.ogg"]
 POR_ID["SE2"]["audios"] = ["se2_vazamento.ogg", "se2_ensaio.ogg"]

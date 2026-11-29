@@ -28,3 +28,5 @@ Na agenda do Centro-Oeste, mostre CO6 bloqueada. Para demonstrar a apuração ao
 ## 4. Encerramento — 1 minuto
 
 Relacione uma decisão do jogo a uma prática verificável, como comparar uma fala com o arquivo integral ou conferir um documento citado. Execute a suíte automatizada e indique onde consultar a explicação do código, a origem dos recursos e o procedimento de compilação web.
+
+Atualização: escolha a região no mapa; as missões avançam em sequência pelo botão Próxima missão após cada feedback. Não é mais necessário selecionar perguntas. Mostre quatro alternativas nas questões textuais e os pares fotográficos do estudo de autenticidade.

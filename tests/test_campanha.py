@@ -57,7 +57,7 @@ class BancoTest(unittest.TestCase):
             "Norte": 4, "Nordeste": 4, "Sul": 5, "Sudeste": 5, "Centro-Oeste": 6,
         })
         self.assertEqual(Counter(m["dificuldade"] for m in MISSOES),
-                         {"Fácil": 8, "Intermediária": 10, "Difícil": 6})
+                         {"Fácil": 7, "Intermediária": 8, "Difícil": 9})
 
     def test_enunciados_titulos_e_feedbacks_unicos(self):
         for campo in ("contexto", "titulo", "feedback"):
@@ -74,10 +74,14 @@ class BancoTest(unittest.TestCase):
                     n = len(missao["opcoes"])
                     correta = missao["correta"]
                     self.assertIn(correta, range(n))
-                    if n == 4:
-                        letras[correta] += 1
-                    else:
+                    if missao["tipo"] == "imagens":
+                        self.assertEqual(n, 2)
                         imagens.append(correta)
+                    else:
+                        self.assertEqual(n, 4)
+                        letras[correta] += 1
+                    if missao["tipo"] == "social":
+                        self.assertEqual(len(missao["reacoes"]), n)
                 elif missao["validacao"] == "multipla":
                     correta = missao["correta"]
                     self.assertTrue(correta)

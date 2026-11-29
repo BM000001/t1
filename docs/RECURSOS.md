@@ -17,3 +17,18 @@ Referências técnicas de procedência — [repositório original](https://githu
 ## Polimento
 
 As variantes espelhadas dos cartões CAPTCHA são transformações locais das artes originais, armazenadas no cache. Os painéis de transmissão, conversa, dossiê e comentários são desenhados com formas do Pygame. O indicador de áudio é decorativo, não uma forma de onda analisada. Ainda não foram incorporadas fotografias de procedência verificada ou imagens geradas por IA: as comparações continuam sendo ilustrações editadas, sem atribuição falsa de origem.
+
+## Fotografias e imagens sintéticas (revisão atual)
+
+Os seis JPEGs abaixo substituem as ilustrações nas três missões. Fonte: Mirko Casu, Luca Guarnera, Ignazio Zangara, Pasquale Caponnetto e Sebastiano Battiato (2025), *A (Mid)journey Through Reality: Assessing Accuracy, Impostor Bias, and Automation Bias in Human Detection of AI-Generated Images*, DOI https://doi.org/10.1155/hbe2/9977058. Acervo https://github.com/mirkocasu/a-mid-journey-through-reality, licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), conforme README e manifesto. Arquivos copiados sem alterar pixels, renomeados e exibidos em escala proporcional. Pessoas das fotografias não representam candidatos, apoiadores ou eventos da campanha; são estímulos de treinamento de mídia.
+
+| Arquivo local | Original (`stimuli/alpha/`) | Procedência documentada |
+|---|---|---|
+| n1_a.jpg | [14_m.jpg](https://github.com/mirkocasu/a-mid-journey-through-reality/blob/main/stimuli/alpha/14_m.jpg) | Midjourney v6 |
+| n1_b.jpg | [01_real.jpg](https://github.com/mirkocasu/a-mid-journey-through-reality/blob/main/stimuli/alpha/01_real.jpg) | Fotografia |
+| s3_a.jpg | [03_real.jpg](https://github.com/mirkocasu/a-mid-journey-through-reality/blob/main/stimuli/alpha/03_real.jpg) | Fotografia |
+| s3_b.jpg | [12_m.jpg](https://github.com/mirkocasu/a-mid-journey-through-reality/blob/main/stimuli/alpha/12_m.jpg) | Midjourney v6 |
+| se1_a.jpg | [02_mm.jpg](https://github.com/mirkocasu/a-mid-journey-through-reality/blob/main/stimuli/alpha/02_mm.jpg) | Midjourney v6 + Magnific AI |
+| se1_b.jpg | [07_real.jpg](https://github.com/mirkocasu/a-mid-journey-through-reality/blob/main/stimuli/alpha/07_real.jpg) | Fotografia |
+
+Os rótulos vêm do manifesto do estudo. A aparência sozinha não comprova origem.
