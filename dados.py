@@ -26,13 +26,13 @@ def recursos(id, territorio, titulo, dificuldade, contexto, requisitos, feedback
 
 MISSOES = [
     escolha("N1", "Norte", "imagens", "O vídeo da Amazônia", "Fácil",
-            "Uma cena circula como registro de luzes sobre o rio. O arquivo aponta que, depois da revisão R02, as luzes foram adicionadas na animação. Qual quadro veio dessa revisão?",
-            ["Arquivo AM-R02", "Arquivo AM-R01"], 0,
-            "A corresponde à revisão AM-R02, que adiciona luzes à ilustração-base B. O registro de produção sustenta a identificação. Aparência sozinha não comprova geração por IA."),
+            "Uma cena circula como registro de um fenômeno sobre o rio. O diário de edição informa que pontos luminosos foram acrescentados depois. Compare os quadros: qual mostra a versão alterada?",
+            ["Quadro A", "Quadro B"], 0,
+            "A contém pontos luminosos acrescentados à ilustração-base B. O diário de edição sustenta a identificação. Ambas são ilustrações, não fotos; aparência sozinha não comprova geração por IA."),
     recursos("N2", "Norte", "Proteção das florestas", "Fácil",
              "Planeje um piloto de alertas das florestas com monitoramento humano e testes antes de divulgar alertas.",
              [20, 20, 10, 20],
-             "A infraestrutura coleta sinais, a capacitação ajuda a interpretá-los, a proteção reduz exposição e a auditoria verifica alertas. Exemplo válido: 50 / 20 / 10 / 20."),
+             "A infraestrutura coleta sinais, a capacitação ajuda a interpretá-los, a proteção reduz exposição e a auditoria verifica alertas. Respeite também os tetos por categoria. Exemplo válido: 50 / 20 / 10 / 20."),
     selecao("N3", "Norte", "noticias", "Notícia sobre enchentes", "Intermediária",
             "Um boletim viral anuncia que um sistema prevê toda enchente. Marque os trechos que exigem investigação adicional.",
             ["Fonte citada apenas como ‘especialistas’", "‘100% de precisão em qualquer cidade’",
@@ -52,7 +52,7 @@ MISSOES = [
     recursos("ND2", "Nordeste", "IA no combate à seca", "Intermediária",
              "O observatório testa previsões de seca. Financie estações, técnicos, proteção das coordenadas das famílias e avaliação.",
              [30, 20, 10, 20],
-             "Sem estações e técnicos, os dados ficam incompletos. Proteção e auditoria ajudam a verificar o uso das coordenadas e a qualidade das previsões. Exemplo: 30 / 40 / 10 / 20."),
+             "Sem estações e técnicos, os dados ficam incompletos. Proteção e auditoria ajudam a verificar o uso das coordenadas e a qualidade das previsões. Os tetos evitam concentrar demais os créditos. Exemplo: 30 / 40 / 10 / 20."),
     escolha("ND3", "Nordeste", "social", "A promessa viral", "Fácil",
             "Uma postagem diz que um aplicativo acabará com a seca em 30 dias. A equipe encontrou apenas um teste em laboratório. O que vai para a Rede Farol?",
             ["Compartilhar a previsão com a marca ‘em análise’.",
@@ -77,8 +77,8 @@ MISSOES = [
              "Medir produtividade, salários e transições de função, com formação e revisão durante o piloto."], 2,
             "Produtividade, salários e transições mostram efeitos diferentes. Medir durante o piloto permite ajustar a formação e identificar efeitos ocultos pela média."),
     escolha("S3", "Sul", "imagens", "A fábrica do futuro", "Intermediária",
-            "O inventário descreve a cena F17 como ilustração da linha atual. A versão F19 apresenta uma proposta de braço robótico. Qual ilustração foi editada para apresentar o protótipo?",
-            ["Inventário F17", "Inventário F19"], 1,
+            "Uma fábrica divulga uma imagem como registro da linha atual. O inventário informa que um braço robótico foi acrescentado para ilustrar uma proposta. Qual quadro mostra a edição?",
+            ["Quadro A", "Quadro B"], 1,
             "B adiciona o braço robótico ao cenário-base. O inventário identifica a edição. Um detalhe visual pode motivar uma checagem, mas não revela sozinho como a imagem foi feita."),
     escolha("S4", "Sul", "chat", "Resposta inventada", "Fácil",
             "Manual municipal fictício: atendimento de terça a sexta. O assistente Eco respondeu: ‘Atende de segunda a sexta, conforme o manual.’ Como corrigir?",
@@ -93,8 +93,8 @@ MISSOES = [
              "Alterar somente a postagem original e aguardar."], 1,
             "Corrigir no mesmo canal e identificar a alteração ajuda quem leu ou compartilhou a versão anterior. A postagem original também deve indicar o dado atualizado."),
     escolha("SE1", "Sudeste", "imagens", "A fotografia da inauguração", "Intermediária",
-            "O suplemento apresenta duas ilustrações da praça. No arquivo P06, a equipe adicionou público para simular a inauguração. Qual cena mostra a simulação?",
-            ["Arquivo P06", "Arquivo P05"], 0,
+            "Duas cenas da praça circulam como registros de uma inauguração. O diário de produção informa que pessoas foram inseridas em uma delas. Qual quadro corresponde à simulação?",
+            ["Quadro A", "Quadro B"], 0,
             "A contém pessoas inseridas na ilustração. Nenhuma das duas é fotografia do evento. A procedência permite explicar por que a composição não comprova presença de público."),
     escolha("SE2", "Sudeste", "audio", "O áudio vazado", "Difícil",
             "Vazamento: “O relatório está pronto.” Mesma frase no ensaio. O arquivo viral veio sem origem verificável. Qual conclusão a equipe pode divulgar?",
@@ -123,7 +123,7 @@ MISSOES = [
     recursos("CO1", "Centro-Oeste", "Tecnologia na agricultura", "Difícil",
              "Teste sensores e previsões em propriedades diversas. Reserve verba para inspeção da qualidade e proteção dos dados dos produtores.",
              [20, 20, 20, 30],
-             "Os mínimos mantêm coleta, interpretação, proteção e verificação independentes. Exemplo válido: 20 / 20 / 20 / 40. Sobram só dez créditos acima dos mínimos."),
+             "Os mínimos mantêm coleta, interpretação, proteção e verificação independentes. Exemplo válido: 20 / 20 / 20 / 40. Sobram só dez créditos acima dos mínimos. Confira os tetos antes de confirmar."),
     selecao("CO2", "Centro-Oeste", "noticias", "O gráfico impossível", "Difícil",
             "Relatório: março registrou 40 alertas e abril 60. Marque os elementos que contradizem esses números ou precisam de confirmação.",
             ["Barra de março tem o dobro da altura da barra de abril, com eixo linear desde zero",
@@ -159,6 +159,10 @@ MISSOES = [
 POR_ID = {}
 for missao in MISSOES:
     POR_ID[missao["id"]] = missao
+
+POR_ID["N2"]["limites"] = [50, 30, 30, 40]
+POR_ID["ND2"]["limites"] = [50, 40, 20, 30]
+POR_ID["CO1"]["limites"] = [40, 30, 30, 40]
 
 POR_ID["N1"]["imagens"] = ["amazonia_editada.png", "amazonia_base.png"]
 POR_ID["S3"]["imagens"] = ["fabrica_base.png", "fabrica_editada.png"]

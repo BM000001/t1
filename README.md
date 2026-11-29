@@ -57,3 +57,7 @@ Execute a suíte com `python -m unittest discover -s tests -v`. Para o ensaio op
 - [Procedência dos recursos](docs/RECURSOS.md)
 - [Auditoria e comparação com a versão publicada](docs/AUDITORIA.md)
 - [Capturas das interfaces, incluindo a edição anterior](docs/capturas/interfaces.webp)
+
+## Recursos de acesso e desafios
+
+No CAPTCHA, use **Exibir descrições** se precisar dos rótulos dos cartões. Os desafios de orçamento exigem mínimos e tetos indicados na tela, além da soma de 100 créditos. Os pares de comparação atuais são ilustrações editadas com registro fictício de procedência; não são testes de detecção real de IA.

@@ -40,19 +40,28 @@ def desenhar_grade(tela, ui, estado, missao):
     for indice, item in enumerate(missao["elementos"]):
         x = 36 + (indice % 3) * 302
         y = 219 + (indice // 3) * 111
-        botao(tela, ui, (x, y, 284, 100), f"{indice + 1}  {item}", ("item", indice),
-              selecionado=indice in estado["selecionadas"], arte=item + ".png")
+        legenda = str(indice + 1)
+        if estado["descricoes"]:
+            legenda += " · " + item
+        botao(tela, ui, (x, y, 284, 100), legenda, ("item", indice),
+              selecionado=indice in estado["selecionadas"], arte=item + ".png",
+              espelhar=indice % 2 == 0)
+    rotulo = "Ocultar descrições" if estado["descricoes"] else "Exibir descrições"
+    botao(tela, ui, (275, 570, 370, 50), rotulo, ("descricoes", None))
 
 
 def desenhar_comparacao(tela, ui, estado, missao):
     for indice, arquivo in enumerate(missao["imagens"]):
         x = 36 + indice * 451
-        botao(tela, ui, (x, 231, 437, 278), f'{"AB"[indice]}  ·  {missao["opcoes"][indice]}',
+        botao(tela, ui, (x, 231, 437, 278), missao["opcoes"][indice],
               ("item", indice), selecionado=indice in estado["selecionadas"], arte=arquivo)
 
 
 def desenhar_pistas(tela, ui, estado, missao):
     largura = 888
+    # A folha do dossiê separa o material publicado dos controles da campanha.
+    pygame.draw.rect(tela, "#B8A982", (28, 215, 904, 318), 2)
+    pygame.draw.rect(tela, "#B8A982", (28, 215, 8, 318))
     if missao["id"] == "CO2":
         largura = 575
         painel(tela, (628, 225, 296, 297), "#1A3331")
@@ -64,7 +73,7 @@ def desenhar_pistas(tela, ui, estado, missao):
         texto(tela, "Março      Abril", 700, 452, "rotulo")
         texto(tela, "0", 644, 445, "rotulo")
     for indice, item in enumerate(missao["elementos"]):
-        botao(tela, ui, (36, 225 + 76 * indice, largura, 68), f"{indice + 1}. {item}",
+        botao(tela, ui, (36, 225 + 76 * indice, largura, 68), f"[{indice + 1}] {item}",
               ("item", indice), selecionado=indice in estado["selecionadas"])
 
 
@@ -75,7 +84,9 @@ def desenhar_orcamento(tela, ui, estado, missao):
         valor = valores[indice]
         painel(tela, (36, y, 888, 59))
         texto(tela, categoria, 56, y + 13, "botao")
-        texto(tela, f'Mínimo {missao["requisitos"][indice]}', 336, y + 16, "rotulo", c.SUAVE)
+        minimo = missao["requisitos"][indice]
+        maximo = missao["limites"][indice]
+        texto(tela, f"Min {minimo} / Máx {maximo}", 316, y + 16, "rotulo", c.SUAVE)
         botao(tela, ui, (575, y + 6, 75, 45), "-10", ("ajustar", (indice, -c.PASSO)),
               valor >= c.PASSO)
         texto(tela, f"{valor:3} cr.", 684, y + 15, "rotulo", c.OURO)
@@ -92,6 +103,11 @@ def desenhar_opcoes(tela, ui, estado, missao, y, x=36, largura=888):
 
 def desenhar_audio(tela, ui, estado, missao):
     tocando = CANAL is not None and CANAL.get_busy()
+    # Indicador visual de arquivo sonoro, não uma forma de onda medida.
+    for i in range(36):
+        altura = 3 + (i * 7 % 13)
+        cor = c.OURO if tocando else "#547267"
+        pygame.draw.rect(tela, cor, (610 + i * 8, 298 - altura // 2, 3, altura))
     for indice, rotulo in enumerate(missao["rotulos_audio"]):
         ativo = tocando and ATIVO == indice
         legenda = f'{rotulo} · ' + ("Tocando" if ativo else "Reproduzir")
@@ -111,27 +127,47 @@ def desenhar_dialogo(tela, ui, estado, missao):
     tipo = missao["tipo"]
     painel(tela, (36, 231, 242, 284), "#1A3331")
     if tipo == "debate":
+        # Estúdio: iluminação, tarja de transmissão e dois púlpitos.
         pygame.draw.rect(tela, "#344D61", (48, 245, 218, 201))
         for x in range(57, 266, 25):
             pygame.draw.rect(tela, "#41596A", (x, 249, 4, 185))
+        pygame.draw.polygon(tela, "#596F80", [(55, 247), (95, 247), (135, 378), (48, 378)])
+        pygame.draw.polygon(tela, "#596F80", [(218, 247), (258, 247), (266, 378), (178, 378)])
+        pygame.draw.rect(tela, "#B54D46", (55, 251, 88, 25))
+        texto(tela, "AO VIVO", 60, 254, "rotulo", c.MARFIM)
         imagem(tela, "apresentador.png", (58, 297, 86, 97))
         imagem(tela, "jogador.png", (144, 291, 105, 105))
-        pygame.draw.rect(tela, "#675748", (61, 394, 189, 45))
-        pygame.draw.rect(tela, c.OURO, (61, 394, 189, 4))
+        for x in (61, 163):
+            pygame.draw.rect(tela, "#675748", (x, 394, 86, 45))
+            pygame.draw.rect(tela, c.OURO, (x, 394, 86, 4))
         texto(tela, "ESTÚDIO AURORA", 54, 461, "rotulo", c.OURO)
         texto(tela, "Mesa de debate", 54, 482, "rotulo", c.SUAVE, 210)
-    else:
-        marca = "FAROL" if tipo == "social" else "ECO"
-        pygame.draw.rect(tela, c.OURO if tipo == "social" else c.VERDE, (57, 252, 198, 50))
-        texto(tela, marca, 72, 258, "grande", c.FUNDO)
+        desenhar_opcoes(tela, ui, estado, missao, 258, 298, 626)
+    elif tipo == "social":
+        pygame.draw.rect(tela, "#D3B779", (48, 245, 218, 40))
+        texto(tela, "FAROL", 60, 249, "grande", c.FUNDO)
+        imagem(tela, "jogador.png", (55, 297, 48, 48))
+        texto(tela, "Campanha", 109, 296, "botao")
+        texto(tela, "@candidato", 109, 319, "rotulo", c.SUAVE)
         rotulo, nota = QUADROS_DIALOGO[missao["id"]]
-        texto(tela, rotulo, 57, 325, "rotulo", c.OURO)
-        texto(tela, nota, 57, 359, largura=198)
-        pygame.draw.line(tela, "#547267", (57, 447), (255, 447), 2)
-        rotulo = "Rascunhos de post" if tipo == "social" else "Conferir resposta"
-        texto(tela, rotulo, 57, 467, "rotulo", c.SUAVE)
-    desenhar_opcoes(tela, ui, estado, missao, 258, 298, 626)
-
+        texto(tela, rotulo, 55, 357, "rotulo", c.OURO, 205)
+        texto(tela, nota, 55, 386, "corpo", largura=205)
+        pygame.draw.line(tela, "#547267", (55, 476), (257, 476), 2)
+        texto(tela, "Perfil fictício", 55, 485, "rotulo", c.SUAVE)
+        texto(tela, "COMPOSITOR  /  ESCOLHA O POST", 298, 229, "rotulo", c.OURO)
+        desenhar_opcoes(tela, ui, estado, missao, 258, 298, 626)
+    else:
+        pygame.draw.rect(tela, "#90BC9A", (48, 245, 218, 40))
+        texto(tela, "ECO  /  CHAT", 59, 254, "botao", c.FUNDO)
+        painel(tela, (50, 297, 212, 45), "#30423D")
+        texto(tela, "Você: confirme o dado.", 58, 308, "rotulo", largura=197)
+        painel(tela, (50, 352, 212, 108), "#263C36")
+        rotulo, nota = QUADROS_DIALOGO[missao["id"]]
+        texto(tela, "ECO: veja a resposta", 58, 360, "rotulo", c.VERDE, 196)
+        texto(tela, "Fonte: " + nota, 58, 407, "rotulo", c.SUAVE, 196)
+        texto(tela, "Conferir na fonte", 55, 482, "rotulo", c.OURO, 207)
+        texto(tela, "CORRIGIR RESPOSTA DO ASSISTENTE", 298, 229, "rotulo", c.OURO)
+        desenhar_opcoes(tela, ui, estado, missao, 258, 298, 626)
 
 def pode_confirmar(estado):
     validacao = estado["missao"]["validacao"]

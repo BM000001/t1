@@ -20,6 +20,11 @@ jobs:
         env:
           SDL_VIDEODRIVER: dummy
           SDL_AUDIODRIVER: dummy
+      - run: python scripts/capturar_interfaces.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capturas-polimento
+          path: build/capturas
       - run: bash scripts/build_web.sh
       - uses: actions/upload-artifact@v4
         with:

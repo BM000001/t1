@@ -13,3 +13,7 @@
 A transcrição e o contexto dos arquivos estão em `dados.py`. As referências de atas, editais e boletins fazem parte da ficção. O jogo utiliza recursos locais no desktop.
 
 Referências técnicas de procedência — [repositório original](https://github.com/BM000001/t1) · [Noto](https://github.com/notofonts/latin-greek-cyrillic) · [eSpeak](https://espeak.sourceforge.net/) · [FFmpeg](https://ffmpeg.org/)
+
+## Polimento
+
+As variantes espelhadas dos cartões CAPTCHA são transformações locais das artes originais, armazenadas no cache. Os painéis de transmissão, conversa, dossiê e comentários são desenhados com formas do Pygame. O indicador de áudio é decorativo, não uma forma de onda analisada. Ainda não foram incorporadas fotografias de procedência verificada ou imagens geradas por IA: as comparações continuam sendo ilustrações editadas, sem atribuição falsa de origem.

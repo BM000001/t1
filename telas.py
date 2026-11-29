@@ -65,15 +65,17 @@ def texto(tela, frase, x, y, estilo="corpo", cor=c.MARFIM, largura=870):
     return y
 
 
-def imagem(tela, arquivo, area):
-    chave = (arquivo, area[2], area[3])
+def imagem(tela, arquivo, area, espelhar=False):
+    chave = (arquivo, area[2], area[3], espelhar)
     if chave not in IMAGENS:
         original = pygame.image.load(str(c.ASSETS / "imagens" / arquivo)).convert_alpha()
+        if espelhar:
+            original = pygame.transform.flip(original, True, False)
         IMAGENS[chave] = pygame.transform.scale(original, (area[2], area[3]))
     tela.blit(IMAGENS[chave], area[:2])
 
 
-def botao(tela, ui, area, frase, acao, ativo=True, selecionado=False, destaque=False, arte=None):
+def botao(tela, ui, area, frase, acao, ativo=True, selecionado=False, destaque=False, arte=None, espelhar=False):
     rect = pygame.Rect(area)
     foco = ativo and ui["foco"] == len(ui["botoes"])
     hover = ativo and rect.collidepoint(ui["mouse"])
@@ -89,7 +91,7 @@ def botao(tela, ui, area, frase, acao, ativo=True, selecionado=False, destaque=F
         fundo, cor = "#F2D89D", c.FUNDO
     painel(tela, rect, fundo, c.MARFIM if foco else "#638074")
     if arte:
-        imagem(tela, arte, (rect.x + 5, rect.y + 5, rect.w - 10, rect.h - 34))
+        imagem(tela, arte, (rect.x + 5, rect.y + 5, rect.w - 10, rect.h - 34), espelhar)
     fonte = FONTES["botao"]
     prefixo = "> " if selecionado else ""
     linhas = linhas_texto(prefixo + frase, fonte, rect.w - 20)
@@ -148,7 +150,7 @@ def desenhar_info(tela, ui, estado):
         titulo = "Como jogar"
         blocos = [
             "Escolha uma região inicial. As outras abrem com 40% dos pontos máximos da região ou quando suas missões regulares acabarem.",
-            "Marque a resposta, as pistas ou as figuras solicitadas. No orçamento, use + e − para distribuir 100 créditos. Confirme para ver a explicação.",
+            "Marque a resposta, as pistas ou as figuras solicitadas. No orçamento, use + e − para distribuir 100 créditos entre os limites. Confirme para ver a explicação.",
             "Acertos valem +20 e erros valem −10. Complete todas as missões para disputar a eleição. A meta é 55% de apoio fictício.",
             "Use mouse ou toque. No teclado, Tab percorre os botões, Espaço aciona, Enter confirma e Esc volta.",
         ]
@@ -259,7 +261,10 @@ def desenhar_feedback(tela, ui, estado):
     if "reacoes" in missao:
         pygame.draw.line(tela, "#547267", (60, 328), (894, 328), 2)
         texto(tela, "REDE FAROL  /  REAÇÃO FICTÍCIA", 60, 354, "rotulo", c.OURO)
-        texto(tela, missao["reacoes"][registro["resposta"][0]], 60, 389, largura=815)
+        painel(tela, (60, 382, 825, 112), "#263C36")
+        pygame.draw.circle(tela, c.VERDE, (88, 416), 15)
+        texto(tela, "Comentário", 117, 396, "rotulo", c.SUAVE)
+        texto(tela, missao["reacoes"][registro["resposta"][0]], 117, 426, largura=741)
     elif estado["resultado"]:
         texto(tela, "Mara: o debate acabou. Vamos à apuração.", 60, 390, largura=814)
     else:

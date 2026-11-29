@@ -21,8 +21,10 @@ def acionar(estado, acao):
     tipo, valor = acao
     if tipo == "nova":
         recorde, mudo = estado["recorde"], estado["mudo"]
+        descricoes = estado["descricoes"]
         estado.clear()
         estado.update(f.nova_partida(recorde, mudo))
+        estado["descricoes"] = descricoes
         estado["tela"] = "prologo"
     elif tipo == "tela":
         m.parar_audio()
@@ -64,6 +66,8 @@ def acionar(estado, acao):
         estado["missao"] = None
     elif tipo == "pagina":
         estado["pagina"] += valor
+    elif tipo == "descricoes":
+        estado["descricoes"] = not estado["descricoes"]
     elif tipo == "som":
         estado["mudo"] = not estado["mudo"]
         if estado["mudo"]:

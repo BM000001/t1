@@ -80,3 +80,11 @@ A expansão nacional ocorre por desempenho ou pela conclusão da rota inicial. N
 As fontes são carregadas antes do laço. Uma imagem é carregada e redimensionada no primeiro uso de cada tamanho. Depois, seu `Surface` fica no cache `IMAGENS`. As falas são lidas no primeiro toque em reproduzir e guardadas em `AUDIOS`. O mixer devolve um canal para consultar se a faixa toca e para interrompê-la. Uma falha de áudio mantém a missão acessível pelo texto.
 
 `ler_recorde` usa `read_text` e `int` uma vez na inicialização desktop. Arquivos ausentes ou inválidos dão recorde zero. Ao fim, `salvar_resultado` escreve o recorde num temporário e o substitui. Abre o histórico com modo `"a"`, que acrescenta uma partida e suas respostas ao final do TXT. O tratamento de `OSError` mantém o recorde em memória se o disco falhar. Na web a sessão usa apenas a memória.
+
+## Polimento das missões
+
+O CAPTCHA começa com cartões numerados. A ação `descricoes` altera um booleano do estado para exibir descrições textuais quando necessário. `imagem` usa a chave de cache também para versões espelhadas dos cartões. O desenho e o gabarito permanecem separados.
+
+O orçamento mantém o validador compartilhado: soma de 100, passo de 10, mínimo e, quando a missão define `limites`, máximo por categoria. `registrar_resposta` passa os limites da missão. Os três tipos de validação e o loop principal continuam os mesmos.
+
+Na comparação de imagens, os cartões têm rótulos neutros; a identificação é explicada pelo registro fictício de edição após a escolha. As três comparações ainda utilizam ilustrações didáticas, não fotografias reais e imagens de IA autenticadas.

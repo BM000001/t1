@@ -14,7 +14,7 @@ def nova_partida(recorde=0, mudo=False):
         "liberadas": REGIOES.copy(), "respostas": {}, "pontos": 0,
         "pontos_regionais": dict.fromkeys(REGIOES, 0), "resultado": None,
         "selecionadas": [], "orcamento": [0, 0, 0, 0], "recorde": recorde,
-        "mudo": mudo, "pagina": 0,
+        "mudo": mudo, "pagina": 0, "descricoes": False,
     }
 
 
@@ -67,11 +67,13 @@ def validar_multipla(selecionadas, correta):
     return sorted(selecionadas) == sorted(correta)
 
 
-def validar_orcamento(valores, requisitos):
+def validar_orcamento(valores, requisitos, limites=None):
     if len(valores) != len(requisitos) or sum(valores) != ORCAMENTO:
         return False
     for indice, minimo in enumerate(requisitos):
         if valores[indice] < minimo or valores[indice] % PASSO != 0:
+            return False
+        if limites is not None and valores[indice] > limites[indice]:
             return False
     return True
 
@@ -91,7 +93,7 @@ def registrar_resposta(estado, missao, resposta):
     elif validacao == "multipla":
         acertou = validar_multipla(resposta, missao["correta"])
     else:
-        acertou = validar_orcamento(resposta, missao["requisitos"])
+        acertou = validar_orcamento(resposta, missao["requisitos"], missao.get("limites"))
 
     delta = PONTOS_ACERTO if acertou else PONTOS_ERRO
     registro = {"acertou": acertou, "delta": delta, "resposta": resposta.copy()}
