@@ -188,3 +188,13 @@ AMBIENTES = {
     "captcha": "Painel de segurança", "social": "Rede Farol",
     "audio": "Arquivo sonoro", "chat": "Assistente Eco",
 }
+
+QUADROS_DIALOGO = {
+    "ND3": ("EM CIRCULAÇÃO", "“Fim da seca em 30 dias”"),
+    "S5": ("POST ORIGINAL", "Horário publicado incorretamente"),
+    "SE4": ("BALANÇO DO EVENTO", "Rascunho com dados de presença"),
+    "CO4": ("BOLETIM DA EQUIPE", "Uma nota falsa usa o selo da campanha"),
+    "S4": ("FONTE", "Manual de atendimento municipal"),
+    "SE5": ("FONTE", "Edital do programa fictício"),
+    "CO3": ("FONTE", "Ata do piloto de transporte"),
+}

@@ -2,7 +2,7 @@
 import pygame
 
 import config as c
-from dados import AMBIENTES
+from dados import AMBIENTES, QUADROS_DIALOGO
 from telas import botao, cabecalho, imagem, painel, rodape, texto
 
 AUDIOS = {}
@@ -76,7 +76,7 @@ def desenhar_orcamento(tela, ui, estado, missao):
         painel(tela, (36, y, 888, 59))
         texto(tela, categoria, 56, y + 13, "botao")
         texto(tela, f'Mínimo {missao["requisitos"][indice]}', 336, y + 16, "rotulo", c.SUAVE)
-        botao(tela, ui, (575, y + 6, 75, 45), "−10", ("ajustar", (indice, -c.PASSO)),
+        botao(tela, ui, (575, y + 6, 75, 45), "-10", ("ajustar", (indice, -c.PASSO)),
               valor >= c.PASSO)
         texto(tela, f"{valor:3} cr.", 684, y + 15, "rotulo", c.OURO)
         botao(tela, ui, (814, y + 6, 86, 45), "+10", ("ajustar", (indice, c.PASSO)),
@@ -119,14 +119,15 @@ def desenhar_dialogo(tela, ui, estado, missao):
         pygame.draw.rect(tela, "#675748", (61, 394, 189, 45))
         pygame.draw.rect(tela, c.OURO, (61, 394, 189, 4))
         texto(tela, "ESTÚDIO AURORA", 54, 461, "rotulo", c.OURO)
-        texto(tela, "Apresentador e candidato", 54, 482, "rotulo", c.SUAVE, 210)
+        texto(tela, "Mesa de debate", 54, 482, "rotulo", c.SUAVE, 210)
     else:
         marca = "FAROL" if tipo == "social" else "ECO"
         pygame.draw.rect(tela, c.OURO if tipo == "social" else c.VERDE, (57, 252, 198, 50))
         texto(tela, marca, 72, 258, "grande", c.FUNDO)
-        for i in range(3):
-            pygame.draw.rect(tela, "#426458", (57, 317 + 43 * i, 198, 30))
-            pygame.draw.rect(tela, "#9FBAA7", (66, 329 + 43 * i, 88 + 15 * i, 4))
+        rotulo, nota = QUADROS_DIALOGO[missao["id"]]
+        texto(tela, rotulo, 57, 325, "rotulo", c.OURO)
+        texto(tela, nota, 57, 359, largura=198)
+        pygame.draw.line(tela, "#547267", (57, 447), (255, 447), 2)
         rotulo = "Rascunhos de post" if tipo == "social" else "Conferir resposta"
         texto(tela, rotulo, 57, 467, "rotulo", c.SUAVE)
     desenhar_opcoes(tela, ui, estado, missao, 258, 298, 626)

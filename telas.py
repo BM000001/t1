@@ -91,7 +91,7 @@ def botao(tela, ui, area, frase, acao, ativo=True, selecionado=False, destaque=F
     if arte:
         imagem(tela, arte, (rect.x + 5, rect.y + 5, rect.w - 10, rect.h - 34))
     fonte = FONTES["botao"]
-    prefixo = "✓ " if selecionado else ""
+    prefixo = "> " if selecionado else ""
     linhas = linhas_texto(prefixo + frase, fonte, rect.w - 20)
     y = rect.bottom - 27 if arte else rect.centery - len(linhas) * fonte.get_linesize() // 2
     for linha in linhas:
