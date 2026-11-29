@@ -132,7 +132,12 @@ def desenhar_menu(tela, ui, estado):
     texto(tela, "GABINETE DE CAMPANHA", 500, 517, "rotulo", c.OURO)
     texto(tela, "Campanha\nPresidencial", 60, 144, "titulo", largura=380)
     texto(tela, "Cinco regiões e 24 decisões até o debate final.", 60, 267, largura=370)
-    botao(tela, ui, (60, 351, 380, 59), "Iniciar campanha", ("nova", None), destaque=True)
+    em_andamento = estado["inicial"] is not None and estado["resultado"] is None
+    if em_andamento:
+        botao(tela, ui, (60, 351, 232, 59), "Continuar campanha", ("tela", "mapa"), destaque=True)
+        botao(tela, ui, (304, 351, 136, 59), "Nova partida", ("nova", None))
+    else:
+        botao(tela, ui, (60, 351, 380, 59), "Iniciar campanha", ("nova", None), destaque=True)
     botao(tela, ui, (60, 424, 180, 55), "Como jogar", ("tela", "ajuda"))
     botao(tela, ui, (256, 424, 184, 55), "Créditos", ("tela", "creditos"))
     texto(tela, f'Recorde  {estado["recorde"]} pts', 60, 504, "rotulo", c.SUAVE)
@@ -216,6 +221,8 @@ def desenhar_mapa(tela, ui, estado):
         nota = "Mara: o debate final já está aberto no Centro-Oeste."
     elif estado["inicial"]:
         nota = "Mara: agenda nacional aberta. Confira as outras regiões."
+        if len(estado["respostas"]) >= 11:
+            nota = "Mara: boatos cruzaram as regiões. Registre as evidências para o debate."
     texto(tela, nota, 558, 463, largura=350)
     rodape(tela, ui, ("Menu", ("tela", "menu")))
 

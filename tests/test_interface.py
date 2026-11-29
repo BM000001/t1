@@ -1,0 +1,119 @@
+import os
+import unittest
+from unittest.mock import patch
+
+os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
+os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
+import pygame
+
+import config as c
+import funcoes as f
+import main
+import minigames
+import telas
+from dados import MISSOES, POR_ID
+from test_campanha import erro
+
+
+class InterfaceTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        pygame.init()
+        pygame.display.set_mode(c.TAMANHO)
+        telas.carregar_fontes()
+
+    @classmethod
+    def tearDownClass(cls):
+        pygame.quit()
+
+    def desenhar(self, estado):
+        tela = pygame.display.get_surface()
+        ui = {"botoes": [], "mouse": (-1, -1), "foco": None}
+        telas.fundo(tela)
+        if estado["tela"] == "missao":
+            minigames.desenhar_missao(tela, ui, estado)
+        else:
+            telas.TELAS[estado["tela"]](tela, ui, estado)
+        return ui
+
+    def clicar(self, estado, esperada, toque=False):
+        ui = self.desenhar(estado)
+        janela = pygame.display.get_surface()
+        area = main.area_logica(janela.get_size())
+        for retangulo, acao in ui["botoes"]:
+            if acao == esperada:
+                x, y = retangulo.center
+                if toque:
+                    evento = pygame.event.Event(pygame.FINGERDOWN, x=x/960, y=y/640)
+                else:
+                    evento = pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(x, y))
+                encontrada = main.acao_do_evento(evento, janela, area, ui, estado)
+                self.assertEqual(encontrada, esperada)
+                main.acionar(estado, encontrada)
+                return
+        self.fail(f"{estado['tela']}: botão {esperada} indisponível")
+
+    def test_campanha_completa_por_botoes(self):
+        estado = f.nova_partida()
+        self.clicar(estado, ("nova", None))
+        self.clicar(estado, ("tela", "mapa"))
+        fila = [m for m in MISSOES if m["id"] != c.ID_FINAL] + [POR_ID[c.ID_FINAL]]
+        for missao in fila:
+            with self.subTest(id=missao["id"]):
+                self.clicar(estado, ("regiao", missao["territorio"]), toque=True)
+                self.clicar(estado, ("missao", missao["id"]))
+                resposta = erro(missao)
+                if missao["validacao"] == "numerica":
+                    for i in range(10):
+                        self.clicar(estado, ("ajustar", (0, 10)))
+                elif missao["tipo"] == "captcha":
+                    self.clicar(estado, ("item", 0), toque=True)
+                    self.clicar(estado, ("item", 0), toque=True)
+                    self.assertEqual(estado["selecionadas"], [])
+                else:
+                    for indice in resposta:
+                        self.clicar(estado, ("item", indice))
+                with patch.object(main, "WEB", True):
+                    self.clicar(estado, ("confirmar", None))
+                self.assertEqual(estado["tela"], "feedback")
+                self.clicar(estado, ("continuar", None))
+        self.assertEqual(estado["resultado"], "Derrota")
+        self.assertEqual(len(estado["respostas"]), 24)
+        self.clicar(estado, ("tela", "revisao"))
+        self.clicar(estado, ("pagina", 1))
+        self.assertEqual(estado["pagina"], 1)
+        self.clicar(estado, ("tela", "resultado"))
+        self.clicar(estado, ("nova", None))
+        self.assertEqual(estado["respostas"], {})
+
+    def test_audios_abrem_e_interrompem(self):
+        for id in ("ND4", "SE2"):
+            for indice in range(2):
+                minigames.tocar_audio(POR_ID[id], indice)
+                self.assertEqual(minigames.ATIVO, indice)
+                self.assertFalse(minigames.FALHA_AUDIO)
+                minigames.parar_audio()
+                self.assertIsNone(minigames.ATIVO)
+
+    def test_area_redimensionada(self):
+        area = main.area_logica((1200, 600))
+        self.assertEqual(area.size, (900, 600))
+        self.assertEqual(main.posicao_logica(area.center, area), (480, 320))
+        self.assertEqual(main.posicao_logica((5, 5), area), (-1, -1))
+
+    def test_teclado_e_mute(self):
+        estado = f.nova_partida()
+        ui = self.desenhar(estado)
+        janela = pygame.display.get_surface()
+        area = main.area_logica(janela.get_size())
+        tab = pygame.event.Event(pygame.KEYDOWN, key=pygame.K_TAB, mod=0)
+        espaco = pygame.event.Event(pygame.KEYDOWN, key=pygame.K_SPACE)
+        main.acao_do_evento(tab, janela, area, ui, estado)
+        acao = main.acao_do_evento(espaco, janela, area, ui, estado)
+        main.acionar(estado, acao)
+        self.assertTrue(estado["mudo"])
+        self.clicar(estado, ("tela", "ajuda"))
+        esc = pygame.event.Event(pygame.KEYDOWN, key=pygame.K_ESCAPE)
+        acao = main.acao_do_evento(esc, janela, area, self.desenhar(estado), estado)
+        main.acionar(estado, acao)
+        self.assertEqual(estado["tela"], "menu")

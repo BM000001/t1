@@ -1,27 +1,48 @@
-name: Deploy Pygame to GitHub Pages
+name: Compilar e verificar o jogo web
 on:
   push:
+    branches: [main, feature/final-game]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 permissions:
-  actions: read
   contents: read
-  pages: write
-  id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: true
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/setup-python@v5
         with:
-          path: .
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt pygbag==0.9.2
+      - run: python -m unittest discover -s tests -v
+        env:
+          SDL_VIDEODRIVER: dummy
+          SDL_AUDIODRIVER: dummy
+      - run: bash scripts/build_web.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: campanha-web
+          path: build/web
+          include-hidden-files: true
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: build/web
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4

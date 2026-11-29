@@ -16,8 +16,8 @@ Loading pygame-web from pygame-web.apk
 
 
 # screen pixels (real, hardware)
-WIDTH=1024  # 1280
-HEIGHT=600  # 720
+WIDTH=960  # 1280
+HEIGHT=640  # 720
 
 # reference/idealized screen pixels
 REFX = 1980
@@ -62,7 +62,7 @@ async def custom_site():
     import embed
 
 
-    platform.document.body.style.background = "#7f7f7f"
+    platform.document.body.style.background = "#0A1D1A"
 
     import pygame
 
@@ -84,7 +84,7 @@ async def custom_site():
 
 
 
-    apk = "pygame-web-readable-20261122.apk"
+    apk = "campanha.apk"
 
     bundle = "pygame-web"
 
@@ -169,7 +169,7 @@ async def custom_site():
 
         # now make a prompt
         fnt = pygame.sysfont.SysFont("freesans",  uy(80) )
-        prompt = fnt.render("Ready to start !", True, "blue")
+        prompt = fnt.render("Toque para iniciar", True, "blue")
         pg_bar(track.len)
         screen.blit(prompt, ( marginx+ ux(80), marginy - uy(10) ) )
         compose()
@@ -237,8 +237,7 @@ config = {
     _sdl2 : "canvas",
     user_canvas : 0,
     user_canvas_managed : 0,
-    // This game has no audio; skip the pygbag gesture gate that can ignore iOS Safari taps.
-    ume_block : 0,
+    ume_block : 1,
     can_close : 0,
     archive : "pygame-web",
     gui_debug : 3,
@@ -256,7 +255,6 @@ config = {
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes"/>
 
-    <link rel="prefetch" href="https://pygame-web.github.io/archives/0.9/pythonrc.py">
     <link rel="prefetch" href="https://pygame-web.github.io/archives/0.9/vt/xterm.js">
     <link rel="prefetch" href="https://pygame-web.github.io/archives/0.9/vt/xterm-addon-image.js">
     <link rel="prefetch" href="https://pygame-web.github.io/archives/0.9/vt/xterm-addon-image.js">
@@ -306,7 +304,7 @@ config = {
             font-family: arial;
             margin: 0;
             padding: 0;
-            background-color:powderblue;
+            background-color: #0A1D1A;
             overflow: hidden;
             min-width: 100vw;
             min-height: 100vh;
@@ -316,7 +314,10 @@ config = {
             width: min(100vw, 150vh);
             height: min(100vh, 66.6667vw);
             margin: auto;
-            touch-action: manipulation;
+            touch-action: none;
+            image-rendering: pixelated;
+            width: min(100dvw, 150dvh);
+            height: min(100dvh, 66.6667dvw);
         }
 
         #orientation-hint {
@@ -377,7 +378,7 @@ config = {
 
     <div id="transfer" align=center>
 <!--        <div class="spinner" id='spinner'></div> -->
-        <div class="emscripten" id="status">Downloading...</div>
+        <div class="emscripten" id="status">Carregando a campanha…</div>
         <div class="emscripten">
             <progress value="0" max="100" id="progress"></progress>
         </div>
