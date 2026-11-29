@@ -85,7 +85,7 @@ def botao(tela, ui, area, frase, acao, ativo=True, selecionado=False, destaque=F
         fundo, cor = c.OURO, c.FUNDO
     if not ativo:
         fundo, cor = "#263C36", c.SUAVE
-    elif foco or hover:
+    elif (foco or hover) and not selecionado:
         fundo, cor = "#F2D89D", c.FUNDO
     painel(tela, rect, fundo, c.MARFIM if foco else "#638074")
     if arte:

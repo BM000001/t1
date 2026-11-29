@@ -19,3 +19,10 @@ Base inspecionada em 29 de novembro de 2026 — `157ef4008cbbe7601bf2636d86e5d36
 | Pontuação baixa podia esgotar a região inicial e encerrar a partida sem acesso nacional. | Ao concluir as missões regulares da rota inicial, todas as regiões são liberadas. |
 
 A versão publicada já tinha cinco regiões, 24 IDs distintos, resolução lógica 960 × 640 e regra de +20/−10. A candidata mantém esses elementos e o sprite do candidato. O progresso passa por situações interativas e a tela final inclui revisão das respostas.
+
+## Validação da candidata
+
+- Python 3.12 e pygame-ce 2.5.8. Os 20 testes cobrem seis grupos de verificação: banco, validadores, progressão, persistência, interface e mídia. O ponto de entrada iniciou, desenhou e encerrou no SDL. O percurso pelos botões atravessou as 24 missões e revisou erros.
+- O pacote Pygbag 0.9.2 abriu no Chromium desktop. O ensaio percorreu menu, prólogo, mapa, comparação de imagens, confirmação e feedback correto.
+- O pacote também abriu no WebKit com perfil iPhone 13 em paisagem. O roteiro utilizou toques no CAPTCHA, verificou o feedback correto, acionou a gravação, confirmou seu estado de reprodução e respondeu à missão com som desligado usando a transcrição.
+- O ensaio móvel foi feito por emulação. Ficam para verificação em aparelho físico a apresentação na versão de Safari instalada e a saída de som.

@@ -23,6 +23,13 @@ def esperar_cor(canvas, x, y, cor, limite=12):
     raise AssertionError(f"Canvas em {x},{y}: esperado {cor}, visto {captura.getpixel(ponto)}")
 
 
+def verificar_acerto(canvas):
+    captura = Image.open(BytesIO(canvas.screenshot())).convert("RGB")
+    faixa = captura.crop((0, 0, captura.width, captura.height // 3))
+    cores = faixa.getcolors(faixa.width * faixa.height)
+    assert any(cor == (144, 188, 154) and total > 20 for total, cor in cores)
+
+
 def tocar(pagina, canvas, x, y, celular):
     caixa = canvas.bounding_box()
     destino = (caixa["x"] + x * caixa["width"] / 960,
@@ -73,7 +80,24 @@ def verificar(navegador, dispositivo, url, nome):
     canvas.screenshot(path=CAMINHO / f"{nome}-missao.png")
     tocar(pagina, canvas, 800, 596, celular)
     esperar_cor(canvas, 45, 519, PAINEL)
+    verificar_acerto(canvas)
     canvas.screenshot(path=CAMINHO / f"{nome}-feedback.png")
+    if celular:
+        tocar(pagina, canvas, 800, 596, celular)
+        esperar_cor(canvas, 580, 228, GRAFITE)
+        tocar(pagina, canvas, 720, 230, celular)
+        esperar_cor(canvas, 55, 372, GRAFITE)
+        tocar(pagina, canvas, 315, 373, celular)
+        esperar_cor(canvas, 55, 250, GRAFITE)
+        tocar(pagina, canvas, 182, 247, celular)
+        esperar_cor(canvas, 55, 257, OURO, limite=3)
+        canvas.screenshot(path=CAMINHO / f"{nome}-audio.png")
+        tocar(pagina, canvas, 842, 45, celular)  # silenciar
+        tocar(pagina, canvas, 370, 342, celular)
+        tocar(pagina, canvas, 800, 596, celular)
+        esperar_cor(canvas, 45, 519, PAINEL)
+        verificar_acerto(canvas)
+        print(f"{nome}: toque, áudio ativo, silenciamento e resposta por transcrição aprovados.")
     assert not erros, erros
     print(f"{nome}: menu, prólogo, mapa, seleção, confirmação e feedback aprovados.")
     pagina.close()
