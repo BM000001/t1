@@ -60,8 +60,10 @@ class InterfaceTest(unittest.TestCase):
         fila = [m for m in MISSOES if m["id"] != c.ID_FINAL] + [POR_ID[c.ID_FINAL]]
         for missao in fila:
             with self.subTest(id=missao["id"]):
-                self.clicar(estado, ("regiao", missao["territorio"]), toque=True)
-                self.clicar(estado, ("missao", missao["id"]))
+                if estado["tela"] == "mapa":
+                    self.clicar(estado, ("regiao", missao["territorio"]), toque=True)
+                self.assertEqual(estado["tela"], "missao")
+                self.assertEqual(estado["missao"]["id"], missao["id"])
                 resposta = erro(missao)
                 if missao["validacao"] == "numerica":
                     for i in range(10):
@@ -77,6 +79,9 @@ class InterfaceTest(unittest.TestCase):
                     self.clicar(estado, ("confirmar", None))
                 self.assertEqual(estado["tela"], "feedback")
                 self.clicar(estado, ("continuar", None))
+                if missao["id"] != c.ID_FINAL:
+                    esperada = f.proxima_missao(estado, missao["territorio"])
+                    self.assertEqual(estado["tela"], "missao" if esperada else "mapa")
         self.assertEqual(estado["resultado"], "Derrota")
         self.assertEqual(len(estado["respostas"]), 24)
         self.clicar(estado, ("tela", "revisao"))

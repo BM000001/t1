@@ -8,13 +8,20 @@ import config as c
 import funcoes as f
 import minigames as m
 import telas
-from dados import POR_ID
 
 WEB = sys.platform == "emscripten"
 VOLTAR = {
     "ajuda": "menu", "creditos": "menu", "prologo": "menu", "mapa": "menu",
-    "regiao": "mapa", "missao": "regiao", "resultado": "menu", "revisao": "resultado",
+    "regiao": "mapa", "missao": "menu", "resultado": "menu", "revisao": "resultado",
 }
+
+
+def abrir_proxima_missao(estado):
+    missao = f.proxima_missao(estado, estado["territorio"])
+    estado["missao"] = missao
+    estado["selecionadas"] = []
+    estado["orcamento"] = [0] * len(c.CATEGORIAS)
+    estado["tela"] = "missao" if missao is not None else "mapa"
 
 
 def acionar(estado, acao):
@@ -30,13 +37,14 @@ def acionar(estado, acao):
         m.parar_audio()
         estado["tela"] = valor
         estado["pagina"] = 0
-    elif tipo == "regiao" and f.escolher_regiao(estado, valor):
-        estado["tela"] = "regiao"
-    elif tipo == "missao" and f.disponivel(estado, POR_ID[valor]):
-        estado["missao"] = POR_ID[valor]
-        estado["selecionadas"] = []
-        estado["orcamento"] = [0] * len(c.CATEGORIAS)
-        estado["tela"] = "missao"
+    elif tipo == "regiao" and estado["tela"] == "mapa":
+        if f.escolher_regiao(estado, valor):
+            abrir_proxima_missao(estado)
+    elif tipo == "retomar":
+        if estado["missao"] is not None:
+            estado["tela"] = "missao"
+        else:
+            estado["tela"] = "mapa"
     elif tipo == "item":
         selecao = estado["selecionadas"]
         if estado["missao"]["validacao"] == "unica":
@@ -61,9 +69,12 @@ def acionar(estado, acao):
                     estado["recorde"] = max(estado["recorde"], estado["pontos"])
                 else:
                     f.salvar_resultado(estado)
-    elif tipo == "continuar":
-        estado["tela"] = "resultado" if estado["resultado"] else "mapa"
-        estado["missao"] = None
+    elif tipo == "continuar" and estado["tela"] == "feedback":
+        if estado["resultado"]:
+            estado["tela"] = "resultado"
+            estado["missao"] = None
+        else:
+            abrir_proxima_missao(estado)
     elif tipo == "pagina":
         estado["pagina"] += valor
     elif tipo == "descricoes":

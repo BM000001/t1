@@ -65,3 +65,7 @@ No CAPTCHA, use **Exibir descrições** se precisar dos rótulos dos cartões. O
 ## Homologação da candidata
 
 A CI da branch `feature/final-game` compila o pacote candidato e publica exclusivamente os arquivos estáticos em `preview-web`, incluindo `revisao.txt` para identificar o commit de origem. A branch `main` continua sendo a única fonte da publicação GitHub Pages estável. O ensaio Chromium/WebKit é executado em job separado; capturas completas ficam nos artefatos da CI.
+
+## Fluxo regional contínuo
+
+Escolher uma região abre a primeira missão disponível. Depois do feedback, Próxima missão abre automaticamente a seguinte. O mapa volta apenas ao concluir as missões disponíveis da região. Se Centro-Oeste for visitado antes das outras regiões, o debate final fica separado até as 23 missões regulares terminarem. Pausar permite voltar ao menu e retomar sem perda de progresso. As questões textuais de escolha única têm quatro alternativas; as comparações têm duas imagens; seleção múltipla e orçamento conservam a sua mecânica.

@@ -40,9 +40,12 @@ MISSOES = [
             "Fonte vaga, certeza absoluta e urgência são indícios para checar. A data é um dado rastreável. Para concluir se a previsão falhou, confronte previsões com medições verificadas."),
     escolha("N4", "Norte", "debate", "Tecnologia nas escolas", "Intermediária",
             "Apresentador: como testar tutores digitais em escolas rurais com conexão instável e turmas diversas?",
-            ["Distribuir uma única ferramenta e medir acessos mensais.",
-             "Testar em poucas turmas, com docentes, acesso alternativo e medidas de aprendizagem.",
-             "Oferecer uso opcional e medir apenas a satisfação de quem respondeu."], 1,
+            [
+                "Adotar em todas as escolas e medir o número de acessos.",
+                "Testar com docentes, acesso alternativo e medidas de aprendizagem.",
+                "Testar só nas escolas conectadas e extrapolar os resultados.",
+                "Oferecer acesso opcional e medir apenas satisfação."
+            ], 1,
             "O piloto compara aprendizagem, inclui alunos com acesso limitado e mantém os professores supervisionando. Acessos e satisfação ajudam, mas medem outros aspectos."),
     selecao("ND1", "Nordeste", "captcha", "Segurança da campanha", "Fácil",
             "Painel de treinamento. Selecione todos os cartões que mostram uma antena parabólica.",
@@ -55,15 +58,21 @@ MISSOES = [
              "Sem estações e técnicos, os dados ficam incompletos. Proteção e auditoria ajudam a verificar o uso das coordenadas e a qualidade das previsões. Os tetos evitam concentrar demais os créditos. Exemplo: 30 / 40 / 10 / 20."),
     escolha("ND3", "Nordeste", "social", "A promessa viral", "Fácil",
             "Uma postagem diz que um aplicativo acabará com a seca em 30 dias. A equipe encontrou apenas um teste em laboratório. O que vai para a Rede Farol?",
-            ["Compartilhar a previsão com a marca ‘em análise’.",
-             "Dizer que o aplicativo já tem eficácia comprovada.",
-             "Informar o alcance do teste e explicar que ainda faltam resultados no campo."], 2,
+            [
+                "Divulgar a previsão com aviso de que ainda está em análise.",
+                "Informar a promessa, citando apenas o estudo de laboratório.",
+                "Aguardar novos dados e apagar toda menção ao teste.",
+                "Explicar o resultado do laboratório e a falta de validação em campo."
+            ], 3,
             "Um teste em laboratório não comprova a eficácia em campo. Informar a origem e o limite do resultado permite avaliar a alegação antes de compartilhá-la."),
     escolha("ND4", "Nordeste", "audio", "A entrevista manipulada", "Intermediária",
             "Trecho viral: “O posto vai fechar.” Arquivo integral e ata: “O posto vai fechar por uma hora para manutenção.” O que os registros sustentam?",
-            ["O corte retirou o prazo e mudou o sentido da fala.",
-             "A diferença prova que a voz inteira foi clonada.",
-             "A ata registra o fechamento definitivo do posto."], 0,
+            [
+                "O corte retirou o prazo e alterou o sentido da fala.",
+                "A coincidência de voz comprova a origem de todo o arquivo.",
+                "O trecho é autêntico, logo a conclusão viral também é.",
+                "A ausência do prazo prova que a voz foi recriada por IA."
+            ], 0,
             "O trecho é audível no original, mas exclui a duração. O áudio e a ata sustentam o corte fora de contexto. Timbre ou pausas não demonstram clonagem."),
     selecao("S1", "Sul", "captcha", "O perfil automatizado", "Fácil",
             "O painel simula um CAPTCHA. Marque todos os cartões que mostram uma nuvem.",
@@ -72,9 +81,12 @@ MISSOES = [
             "A seleção confere com as três nuvens. Um CAPTCHA tenta distinguir usuários humanos de sistemas automatizados. A aprovação não prova que o perfil é humano."),
     escolha("S2", "Sul", "debate", "O futuro do emprego", "Difícil",
             "Apresentador: um piloto automatizou tarefas repetitivas. Como avaliar o impacto antes de ampliar o programa?",
-            ["Acompanhar produtividade, usar ganhos para treinamento e avaliar só ao fim.",
-             "Medir apenas quantos cargos foram mantidos no primeiro mês.",
-             "Medir produtividade, salários e transições de função, com formação e revisão durante o piloto."], 2,
+            [
+                "Medir produtividade e usar ganhos para capacitar ao fim do piloto.",
+                "Medir cargos mantidos e entrevistar apenas gestores.",
+                "Medir produtividade, salários, transições e revisar o piloto com formação.",
+                "Medir novos empregos e comparar apenas empresas que aderiram."
+            ], 2,
             "Produtividade, salários e transições mostram efeitos diferentes. Medir durante o piloto permite ajustar a formação e identificar efeitos ocultos pela média."),
     escolha("S3", "Sul", "imagens", "A fábrica do futuro", "Intermediária",
             "Uma fábrica divulga uma imagem como registro da linha atual. O inventário informa que um braço robótico foi acrescentado para ilustrar uma proposta. Qual quadro mostra a edição?",
@@ -82,15 +94,21 @@ MISSOES = [
             "B adiciona o braço robótico ao cenário-base. O inventário identifica a edição. Um detalhe visual pode motivar uma checagem, mas não revela sozinho como a imagem foi feita."),
     escolha("S4", "Sul", "chat", "Resposta inventada", "Fácil",
             "Manual municipal fictício: atendimento de terça a sexta. O assistente Eco respondeu: ‘Atende de segunda a sexta, conforme o manual.’ Como corrigir?",
-            ["Trocar por ‘terça a sexta’ e citar o manual.",
-             "Trocar por ‘terça a sábado’ para cobrir o fim de semana.",
-             "Manter a resposta e remover a referência."], 0,
+            [
+                "Informar terça a sexta, mas atribuir a uma previsão da IA.",
+                "Informar segunda a sexta e sinalizar a incerteza.",
+                "Informar terça a sexta, citando o manual.",
+                "Informar terça a sábado até consultar outro documento."
+            ], 2,
             "O manual sustenta terça a sexta. Um chatbot pode apresentar uma afirmação falsa com uma referência convincente. Confira o conteúdo na fonte."),
     escolha("S5", "Sul", "social", "Comunicado à população", "Intermediária",
             "O perfil da campanha publicou o horário errado de um encontro. O erro já circula em capturas. O que publicar na Rede Farol?",
-            ["Apagar o post e avisar apenas às pessoas que perguntarem.",
-             "Publicar correção com horário certo e atualizar a postagem original.",
-             "Alterar somente a postagem original e aguardar."], 1,
+            [
+                "Apagar o post e avisar o novo horário só a quem perguntar.",
+                "Corrigir a publicação original e divulgar uma correção pública.",
+                "Editar o post e manter a data original sem aviso.",
+                "Publicar o horário certo sem esclarecer qual versão foi corrigida."
+            ], 1,
             "Corrigir no mesmo canal e identificar a alteração ajuda quem leu ou compartilhou a versão anterior. A postagem original também deve indicar o dado atualizado."),
     escolha("SE1", "Sudeste", "imagens", "A fotografia da inauguração", "Intermediária",
             "Duas cenas da praça circulam como registros de uma inauguração. O diário de produção informa que pessoas foram inseridas em uma delas. Qual quadro corresponde à simulação?",
@@ -98,9 +116,12 @@ MISSOES = [
             "A contém pessoas inseridas na ilustração. Nenhuma das duas é fotografia do evento. A procedência permite explicar por que a composição não comprova presença de público."),
     escolha("SE2", "Sudeste", "audio", "O áudio vazado", "Difícil",
             "Vazamento: “O relatório está pronto.” Mesma frase no ensaio. O arquivo viral veio sem origem verificável. Qual conclusão a equipe pode divulgar?",
-            ["A frase igual comprova que esta é a gravação do ensaio.",
-             "A qualidade diferente demonstra clonagem da voz.",
-             "A frase coincide, mas a origem do arquivo viral segue sem confirmação."], 2,
+            [
+                "A frase igual comprova que ambas vêm da mesma gravação.",
+                "A diferença de qualidade permite concluir que houve clonagem.",
+                "A falta de metadados basta para declarar a gravação falsa.",
+                "A frase coincide, mas a origem do arquivo segue sem confirmação."
+            ], 3,
             "Uma frase igual pode aparecer em tomadas diferentes. Procure a cadeia de origem, o original integral e confirmação independente. Ruído e entonação isolados não são prova."),
     selecao("SE3", "Sudeste", "noticias", "Pesquisa eleitoral suspeita", "Difícil",
             "Uma manchete afirma representar toda a cidade. Selecione as informações que enfraquecem a conclusão ou pedem apuração.",
@@ -110,15 +131,21 @@ MISSOES = [
             "A amostra de seguidores limita a generalização. A discrepância entre 900 e 90 exige conferência da base. Esses indícios não demonstram, por si, fraude eleitoral."),
     escolha("SE4", "Sudeste", "social", "Dados pessoais de cidadãos", "Intermediária",
             "Há nomes, telefones e bairros num cadastro de evento. A Rede Farol pede um balanço regional. Que texto você publica?",
-            ["Publicar a planilha com nomes abreviados, mantendo telefones.",
-             "Divulgar totais agregados, suprimindo grupos que permitam identificar alguém.",
-             "Mostrar registros sem telefone, mantendo nomes e bairros."], 1,
+            [
+                "Publicar totais por bairro, mesmo com um único participante.",
+                "Divulgar totais agregados e suprimir grupos que identifiquem alguém.",
+                "Remover telefones e manter nomes abreviados e bairros.",
+                "Divulgar registros sem nomes, mantendo telefone parcial."
+            ], 1,
             "Divulgue apenas os dados necessários. Agregar e evitar grupos pequenos reduz a reidentificação. Remover um único campo pode deixar outros identificadores expostos."),
     escolha("SE5", "Sudeste", "chat", "O chatbot do governo", "Intermediária",
             "Edital fictício: inscrição gratuita. Documento com foto exigido apenas após seleção. Eco respondeu: ‘Pague e anexe a identidade para se inscrever.’ Qual correção confere?",
-            ["Pagar na inscrição e apresentar documento depois.",
-             "Inscrição gratuita, com documento exigido de imediato.",
-             "Inscrição gratuita, com documento exigido apenas após a seleção."], 2,
+            [
+                "Inscrição gratuita, com documento exigido imediatamente.",
+                "Cobrar taxa só após seleção e conferir o documento depois.",
+                "Inscrição gratuita; documento exigido apenas após seleção.",
+                "Inscrição gratuita e documento opcional mesmo após seleção."
+            ], 2,
             "A resposta original errou a taxa e a etapa de identificação. O edital é a referência para os dois pontos. Não envie dados ou pague com base no chatbot."),
     recursos("CO1", "Centro-Oeste", "Tecnologia na agricultura", "Difícil",
              "Teste sensores e previsões em propriedades diversas. Reserve verba para inspeção da qualidade e proteção dos dados dos produtores.",
@@ -132,27 +159,39 @@ MISSOES = [
             "Sessenta representa 50% a mais em relação a quarenta. Com escala linear iniciada em zero, abril deveria ter barra maior. A inconsistência é verificável, a intenção do autor exige apuração."),
     escolha("CO3", "Centro-Oeste", "chat", "Proposta de governo inventada", "Fácil",
             "Ata assinada: piloto de transporte em dois bairros. O chatbot Eco cita ‘toda a cidade a partir de amanhã’. Qual versão deve entrar na nota?",
-            ["A ata registra apenas um piloto em dois bairros.",
-             "A cidade toda participará, mas sem data definida.",
-             "O piloto começa amanhã e depois será ampliado."], 0,
+            [
+                "A ata registra apenas um piloto em dois bairros.",
+                "Anunciar piloto em dois bairros a partir de amanhã.",
+                "Anunciar previsão de expansão, atribuindo-a à ata.",
+                "Anunciar piloto em toda a cidade, sem data definida."
+            ], 0,
             "Os dois bairros aparecem na ata. Prazo e cobertura ampla foram inventados. Trate respostas do chatbot como rascunhos a conferir em documentos."),
     escolha("CO4", "Centro-Oeste", "social", "Comunicado oficial", "Fácil",
             "Circula uma nota falsa usando o selo da campanha. Você tem o endereço do boletim verdadeiro. O que publica na Rede Farol?",
-            ["Repostar a nota falsa inteira sem um aviso no próprio material.",
-             "Orientar a conferir o boletim oficial, sem mencionar a nota falsa.",
-             "Identificar a nota como falsa, linkar o boletim verdadeiro e resumir a correção."], 2,
+            [
+                "Repostar a nota inteira e corrigir apenas na legenda.",
+                "Indicar o boletim, sem mencionar a informação incorreta.",
+                "Divulgar o boletim e pedir que seguidores decidam qual nota vale.",
+                "Identificar a nota falsa, resumir a correção e apontar o boletim."
+            ], 3,
             "A correção explícita dá contexto a quem viu a nota. O boletim permite verificação independente. Evite republicar a peça falsa de modo que volte a circular sem aviso."),
     escolha("CO5", "Centro-Oeste", "debate", "Privacidade e segurança", "Intermediária",
             "Apresentador: um serviço público usa IA para triar pedidos. Como tratar dados sensíveis e contestação?",
-            ["Manter todo dado criptografado por prazo indefinido para auditoria.",
-             "Coletar o necessário, limitar acesso e prazo, e oferecer revisão humana.",
-             "Deixar o fornecedor definir sozinho prazo e acesso, com aviso aos usuários."], 1,
+            [
+                "Criptografar os dados e mantê-los indefinidamente para auditorias.",
+                "Minimizar dados, limitar acesso e prazo, e oferecer revisão humana.",
+                "Anonimizar relatórios e deixar o fornecedor decidir a retenção.",
+                "Limitar acesso e prazo, mas aceitar só contestação automática."
+            ], 1,
             "Minimização, acesso restrito e descarte reduzem exposição. Revisão humana dá caminho para contestar resultados. Criptografia resolve apenas parte do problema."),
     escolha("CO6", "Centro-Oeste", "debate", "O grande debate final", "Difícil",
             "Apresentador: incidentes chegaram de várias regiões. Que condição deve guiar a expansão de IA em serviços públicos?",
-            ["Usar pilotos auditáveis, metas públicas, supervisão humana e critérios para interromper.",
-             "Ampliar após uma auditoria inicial e revisar só quando houver denúncia.",
-             "Ampliar com métricas públicas de velocidade e pedir avaliação anual do fornecedor."], 0,
+            [
+                "Usar pilotos auditáveis, metas públicas, revisão humana e critérios de pausa.",
+                "Expandir após auditoria inicial e revisar quando houver denúncias.",
+                "Expandir com métricas de velocidade e avaliação anual do fornecedor.",
+                "Usar metas de precisão e revisão humana, sem critérios de interrupção."
+            ], 0,
             "Pilotos auditáveis combinam evidências, transparência e responsabilidade contínua. Limites para interromper e revisão humana dão meios de reagir a falhas."),
 ]
 
@@ -177,18 +216,10 @@ POR_ID["SE2"]["audios"] = ["se2_vazamento.ogg", "se2_ensaio.ogg"]
 POR_ID["ND4"]["rotulos_audio"] = ["Trecho viral", "Arquivo integral"]
 POR_ID["SE2"]["rotulos_audio"] = ["Vazamento", "Ensaio"]
 
-POR_ID["ND3"]["reacoes"] = ["Lia: Ainda não sei se já foi testado no campo.",
-                            "Beto: Onde encontro o estudo de campo?",
-                            "Lia: Agora entendi o que o teste mostrou."]
-POR_ID["S5"]["reacoes"] = ["Beto: Minha captura ainda mostra o horário antigo.",
-                           "Lia: Encontrei a correção e o novo horário.",
-                           "Beto: Qual das duas versões é a atual?"]
-POR_ID["SE4"]["reacoes"] = ["Lia: Meu telefone ainda aparece.",
-                            "Beto: Consigo ler os totais sem expor o cadastro.",
-                            "Lia: Meu nome e bairro ficaram públicos."]
-POR_ID["CO4"]["reacoes"] = ["Beto: Recebi a imagem de novo, sem o contexto.",
-                            "Lia: Fiquei na dúvida sobre a nota que circulou.",
-                            "Beto: Conferi o boletim e encaminhei a correção."]
+POR_ID["ND3"]["reacoes"] = ["Lia: A previsão ainda parece uma promessa.","Beto: Onde está a validação no campo?","Lia: O que o teste mostrou?","Lia: Agora entendi os limites do teste."]
+POR_ID["S5"]["reacoes"] = ["Beto: Minha captura ainda tem o horário antigo.","Lia: Encontrei a correção e o horário novo.","Beto: Não vi que o post mudou.","Lia: Qual é a versão válida?"]
+POR_ID["SE4"]["reacoes"] = ["Lia: Meu bairro teve apenas uma pessoa.","Beto: Vejo os totais sem expor o cadastro.","Lia: Meu nome abreviado ainda identifica.","Beto: O telefone parcial pode identificar."]
+POR_ID["CO4"]["reacoes"] = ["Beto: Recebi a imagem sem a legenda.","Lia: Ainda fiquei em dúvida sobre a nota.","Beto: Qual documento está correto?","Beto: Conferi o boletim e a correção."]
 
 AMBIENTES = {
     "imagens": "Laboratório de imagem", "recursos": "Sala de planejamento",

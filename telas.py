@@ -3,7 +3,7 @@ import pygame
 
 import config as c
 from dados import AMBIENTES, MISSOES, POR_ID
-from funcoes import PONTOS_MAXIMOS, apoio, disponivel, missoes_da_regiao
+from funcoes import PONTOS_MAXIMOS, apoio, disponivel, missoes_da_regiao, proxima_missao
 
 FONTES = {}
 IMAGENS = {}
@@ -136,7 +136,7 @@ def desenhar_menu(tela, ui, estado):
     texto(tela, "Cinco regiões e 24 decisões até o debate final.", 60, 267, largura=370)
     em_andamento = estado["inicial"] is not None and estado["resultado"] is None
     if em_andamento:
-        botao(tela, ui, (60, 351, 232, 59), "Continuar campanha", ("tela", "mapa"), destaque=True)
+        botao(tela, ui, (60, 351, 232, 59), "Continuar campanha", ("retomar", None), destaque=True)
         botao(tela, ui, (304, 351, 136, 59), "Nova partida", ("nova", None))
     else:
         botao(tela, ui, (60, 351, 380, 59), "Iniciar campanha", ("nova", None), destaque=True)
@@ -149,7 +149,7 @@ def desenhar_info(tela, ui, estado):
     if estado["tela"] == "ajuda":
         titulo = "Como jogar"
         blocos = [
-            "Escolha uma região inicial. As outras abrem com 40% dos pontos máximos da região ou quando suas missões regulares acabarem.",
+            "Escolha uma região. Responda à sequência inteira; o mapa volta ao terminar a rota. O debate final abre após 23 missões.",
             "Marque a resposta, as pistas ou as figuras solicitadas. No orçamento, use + e − para distribuir 100 créditos entre os limites. Confirme para ver a explicação.",
             "Acertos valem +20 e erros valem −10. Complete todas as missões para disputar a eleição. A meta é 55% de apoio fictício.",
             "Use mouse ou toque. No teclado, Tab percorre os botões, Espaço aciona, Enter confirma e Esc volta.",
@@ -213,9 +213,12 @@ def desenhar_mapa(tela, ui, estado):
         texto(tela, progresso(estado, regiao), x, y, "rotulo", c.FUNDO
               if regiao in estado["liberadas"] else c.MARFIM)
         livre = regiao in estado["liberadas"]
+        pendente = estado["inicial"] is None or proxima_missao(estado, regiao) is not None
         estado_regiao = progresso(estado, regiao) if livre else "Bloqueada"
+        if livre and not pendente:
+            estado_regiao = "Rota concluída"
         botao(tela, ui, (558, 145 + 61 * indice, 366, 53), f"{regiao}  ·  {estado_regiao}",
-              ("regiao", regiao), livre)
+              ("regiao", regiao), livre and pendente)
     nota = "Mara: escolha por onde começamos."
     if estado["inicial"] and len(estado["liberadas"]) == 1:
         nota = "Mara: conclua a rota inicial ou atinja 40% dos pontos da região."
@@ -269,7 +272,11 @@ def desenhar_feedback(tela, ui, estado):
         texto(tela, "Mara: o debate acabou. Vamos à apuração.", 60, 390, largura=814)
     else:
         texto(tela, "Mara: vamos levar essa lição para a próxima etapa.", 60, 390, largura=814)
-    rotulo = "Ver resultado" if estado["resultado"] else "Voltar ao mapa"
+    rotulo = "Voltar ao mapa"
+    if estado["resultado"]:
+        rotulo = "Ver resultado"
+    elif proxima_missao(estado, estado["territorio"]) is not None:
+        rotulo = "Próxima missão"
     rodape(tela, ui, None, (rotulo, ("continuar", None)))
 
 

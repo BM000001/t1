@@ -59,6 +59,13 @@ def disponivel(estado, missao):
     return True
 
 
+def proxima_missao(estado, regiao):
+    for missao in missoes_da_regiao(regiao):
+        if disponivel(estado, missao):
+            return missao
+    return None
+
+
 def validar_unica(selecionadas, correta):
     return selecionadas == [correta]
 

@@ -3,6 +3,7 @@ import pygame
 
 import config as c
 from dados import AMBIENTES, QUADROS_DIALOGO
+from funcoes import missoes_da_regiao
 from telas import botao, cabecalho, imagem, painel, rodape, texto
 
 AUDIOS = {}
@@ -97,7 +98,7 @@ def desenhar_orcamento(tela, ui, estado, missao):
 
 def desenhar_opcoes(tela, ui, estado, missao, y, x=36, largura=888):
     for indice, opcao in enumerate(missao["opcoes"]):
-        botao(tela, ui, (x, y + 72 * indice, largura, 64), f'{"ABC"[indice]}. {opcao}',
+        botao(tela, ui, (x, y + 61 * indice, largura, 55), f'{"ABCD"[indice]}. {opcao}',
               ("item", indice), selecionado=indice in estado["selecionadas"])
 
 
@@ -120,7 +121,7 @@ def desenhar_audio(tela, ui, estado, missao):
     elif FALHA_AUDIO:
         aviso = "Áudio indisponível. Use a transcrição acima."
     texto(tela, aviso, 36, 284, "rotulo", c.SUAVE)
-    desenhar_opcoes(tela, ui, estado, missao, 316)
+    desenhar_opcoes(tela, ui, estado, missao, 309)
 
 
 def desenhar_dialogo(tela, ui, estado, missao):
@@ -142,7 +143,7 @@ def desenhar_dialogo(tela, ui, estado, missao):
             pygame.draw.rect(tela, c.OURO, (x, 394, 86, 4))
         texto(tela, "ESTÚDIO AURORA", 54, 461, "rotulo", c.OURO)
         texto(tela, "Mesa de debate", 54, 482, "rotulo", c.SUAVE, 210)
-        desenhar_opcoes(tela, ui, estado, missao, 258, 298, 626)
+        desenhar_opcoes(tela, ui, estado, missao, 253, 298, 626)
     elif tipo == "social":
         pygame.draw.rect(tela, "#D3B779", (48, 245, 218, 40))
         texto(tela, "FAROL", 60, 249, "grande", c.FUNDO)
@@ -155,7 +156,7 @@ def desenhar_dialogo(tela, ui, estado, missao):
         pygame.draw.line(tela, "#547267", (55, 476), (257, 476), 2)
         texto(tela, "Perfil fictício", 55, 485, "rotulo", c.SUAVE)
         texto(tela, "COMPOSITOR  /  ESCOLHA O POST", 298, 229, "rotulo", c.OURO)
-        desenhar_opcoes(tela, ui, estado, missao, 258, 298, 626)
+        desenhar_opcoes(tela, ui, estado, missao, 253, 298, 626)
     else:
         pygame.draw.rect(tela, "#90BC9A", (48, 245, 218, 40))
         texto(tela, "ECO  /  CHAT", 59, 254, "botao", c.FUNDO)
@@ -167,7 +168,7 @@ def desenhar_dialogo(tela, ui, estado, missao):
         texto(tela, "Fonte: " + nota, 58, 418, "rotulo", c.SUAVE, 196)
         texto(tela, "Conferir na fonte", 55, 482, "rotulo", c.OURO, 207)
         texto(tela, "CORRIGIR RESPOSTA DO ASSISTENTE", 298, 229, "rotulo", c.OURO)
-        desenhar_opcoes(tela, ui, estado, missao, 258, 298, 626)
+        desenhar_opcoes(tela, ui, estado, missao, 253, 298, 626)
 
 def pode_confirmar(estado):
     validacao = estado["missao"]["validacao"]
@@ -179,7 +180,10 @@ def pode_confirmar(estado):
 def desenhar_missao(tela, ui, estado):
     missao = estado["missao"]
     tipo = missao["tipo"]
-    cabecalho(tela, ui, estado, f'{AMBIENTES[tipo]}  /  {missao["id"]}', missao["titulo"])
+    regulares = [m for m in missoes_da_regiao(missao["territorio"]) if m["id"] != c.ID_FINAL]
+    feitas = sum(m["id"] in estado["respostas"] for m in regulares)
+    etapa = "DEBATE FINAL" if missao["id"] == c.ID_FINAL else f'{missao["territorio"]} {feitas + 1}/{len(regulares)}'
+    cabecalho(tela, ui, estado, f'{etapa}  /  {AMBIENTES[tipo]}', missao["titulo"])
     painel(tela, (36, 106, 888, 105))
     texto(tela, missao["contexto"], 52, 115, largura=856)
     if tipo == "captcha":
@@ -194,5 +198,5 @@ def desenhar_missao(tela, ui, estado):
         desenhar_audio(tela, ui, estado, missao)
     else:
         desenhar_dialogo(tela, ui, estado, missao)
-    rodape(tela, ui, ("Voltar às missões", ("tela", "regiao")),
+    rodape(tela, ui, ("Pausar", ("tela", "menu")),
            ("Confirmar", ("confirmar", None)), pode_confirmar(estado))

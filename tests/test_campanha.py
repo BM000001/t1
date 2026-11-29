@@ -74,7 +74,7 @@ class BancoTest(unittest.TestCase):
                     n = len(missao["opcoes"])
                     correta = missao["correta"]
                     self.assertIn(correta, range(n))
-                    if n == 3:
+                    if n == 4:
                         letras[correta] += 1
                     else:
                         imagens.append(correta)
@@ -88,7 +88,7 @@ class BancoTest(unittest.TestCase):
                     self.assertEqual(len(missao["requisitos"]), len(c.CATEGORIAS))
                     self.assertTrue(all(valor >= 0 for valor in missao["requisitos"]))
                     self.assertTrue(f.validar_orcamento(gabarito(missao), missao["requisitos"]))
-        self.assertEqual(sorted(letras.values()), [4, 4, 5])
+        self.assertEqual(sorted(letras.values()), [3, 3, 3, 4])
         self.assertEqual(imagens, [0, 1, 0])
 
     def test_arquivos_referenciados(self):

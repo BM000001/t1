@@ -88,3 +88,7 @@ O CAPTCHA começa com cartões numerados. A ação `descricoes` altera um boolea
 O orçamento mantém o validador compartilhado: soma de 100, passo de 10, mínimo e, quando a missão define `limites`, máximo por categoria. `registrar_resposta` passa os limites da missão. Os três tipos de validação e o loop principal continuam os mesmos.
 
 Na comparação de imagens, os cartões têm rótulos neutros; a identificação é explicada pelo registro fictício de edição após a escolha. As três comparações ainda utilizam ilustrações didáticas, não fotografias reais e imagens de IA autenticadas.
+
+## Sequência regional
+
+`proxima_missao(estado, regiao)` percorre a lista com `for` e retorna a primeira missão disponível. `abrir_proxima_missao` limpa a seleção e o orçamento e abre essa missão. Quando não há mais missões disponíveis, a função retorna ao mapa. O debate final permanece condicionado às 23 missões anteriores.
