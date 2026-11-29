@@ -160,6 +160,10 @@ POR_ID = {}
 for missao in MISSOES:
     POR_ID[missao["id"]] = missao
 
+POR_ID["S4"]["fala_eco"] = "Eco: segunda a sexta."
+POR_ID["SE5"]["fala_eco"] = "Eco: pague e envie RG."
+POR_ID["CO3"]["fala_eco"] = "Eco: toda a cidade."
+
 POR_ID["N2"]["limites"] = [50, 30, 30, 40]
 POR_ID["ND2"]["limites"] = [50, 40, 20, 30]
 POR_ID["CO1"]["limites"] = [40, 30, 30, 40]

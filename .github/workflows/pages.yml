@@ -51,3 +51,60 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  preview:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/final-game'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: campanha-preview
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: campanha-web
+          path: ${{ runner.temp }}/campanha-web
+      - name: Publicar somente o pacote candidato em preview-web
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin preview-web; then
+            git fetch origin preview-web
+            git switch -C preview-web FETCH_HEAD
+          else
+            git switch --orphan preview-web
+          fi
+          cp -a "${RUNNER_TEMP}/campanha-web/." .
+          printf '%s\n' "${GITHUB_SHA}" > revisao.txt
+          git add -- index.html campanha.apk favicon.png .nojekyll revisao.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Prévia web ${GITHUB_SHA}"
+            git push origin HEAD:preview-web
+          fi
+  browser:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/final-game'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: campanha-web
+          path: build/web
+      - run: python -m pip install playwright Pillow
+      - run: python -m playwright install --with-deps chromium webkit
+      - run: |
+          python -m http.server 8000 --directory build/web > /tmp/campanha-http.log 2>&1 &
+          python scripts/verificar_web.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-navegador
+          path: build/capturas-web
+          if-no-files-found: ignore

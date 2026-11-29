@@ -61,3 +61,7 @@ Execute a suíte com `python -m unittest discover -s tests -v`. Para o ensaio op
 ## Recursos de acesso e desafios
 
 No CAPTCHA, use **Exibir descrições** se precisar dos rótulos dos cartões. Os desafios de orçamento exigem mínimos e tetos indicados na tela, além da soma de 100 créditos. Os pares de comparação atuais são ilustrações editadas com registro fictício de procedência; não são testes de detecção real de IA.
+
+## Homologação da candidata
+
+A CI da branch `feature/final-game` compila o pacote candidato e publica exclusivamente os arquivos estáticos em `preview-web`, incluindo `revisao.txt` para identificar o commit de origem. A branch `main` continua sendo a única fonte da publicação GitHub Pages estável. O ensaio Chromium/WebKit é executado em job separado; capturas completas ficam nos artefatos da CI.
