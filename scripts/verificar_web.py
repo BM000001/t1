@@ -75,6 +75,16 @@ def verificar(navegador, dispositivo, url, nome):
     esperar_cor(canvas, 45, 519, PAINEL, limite=20)
     verificar_acerto(canvas)
     canvas.screenshot(path=CAMINHO / f"{nome}-feedback.png")
+    chave = "campanha_presidencial_partida_v1"
+    salvo = pagina.evaluate("(chave) => JSON.parse(localStorage.getItem(chave)).estado", chave)
+    assert salvo["tela"] == "feedback" and salvo["pontos"] == 20
+    pagina.reload(timeout=60000)
+    pagina.wait_for_function('document.querySelector("#canvas").width === 960', timeout=60000)
+    esperar_cor(canvas, 45, 519, PAINEL, limite=45)
+    verificar_acerto(canvas)
+    recuperado = pagina.evaluate("(chave) => JSON.parse(localStorage.getItem(chave)).estado", chave)
+    assert recuperado == salvo
+    canvas.screenshot(path=CAMINHO / f"{nome}-feedback-recuperado.png")
     tocar(pagina, canvas, 800, 596, celular)
     esperar_cor(canvas, 45, 250, PAINEL, limite=20)
     canvas.screenshot(path=CAMINHO / f"{nome}-proxima-missao.png")

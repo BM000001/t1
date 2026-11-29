@@ -98,3 +98,7 @@ A função `imagem` mantém a proporção das fotografias com `min(largura/..., 
 ## Legibilidade
 
 `ajustar_texto` experimenta fontes já carregadas, mede a largura de cada linha e verifica a altura total antes de desenhar. `texto_area` usa essa lógica para manter o conteúdo nos painéis. Os botões usam a mesma função. A comparação de dados em S4 e a decisão agrícola em CO1 reutilizam o validador de escolha única; o orçamento continua em N2 e ND2.
+
+## Persistência no navegador
+
+`persistencia.py` transforma o dicionário de estado em texto JSON usando `json.dumps` e salva pelo `localStorage.setItem`. Guarda apenas o ID da missão, não os recursos gráficos. `carregar` usa `json.loads`, valida o formato e recupera a missão pelo ID. O loop chama `salvar` depois de cada ação, não a cada quadro. Falhas de armazenamento não impedem jogar. Recorde e preferências sobrevivem a uma nova partida.

@@ -75,3 +75,7 @@ Os três desafios de imagens agora usam seis JPEGs de estudo acadêmico, três f
 ## Revisão após teste no celular
 
 A missão CO1 de orçamento foi substituída por um debate sobre alertas de IA na agricultura. Restam dois desafios de orçamento com instruções mais explícitas. A missão S4 agora compara um relatório com o número inventado pelo chatbot. A tela de chat mostra a fonte e a resposta lado a lado, com quatro opções abaixo. O ajuste de texto usa fontes menores apenas quando necessário para respeitar o espaço disponível.
+
+## Salvamento no navegador
+
+O localStorage guarda automaticamente a campanha, as escolhas em andamento, o resultado, o recorde e as preferências de som e descrições. Ao recarregar o mesmo endereço no mesmo navegador, a partida é retomada na tela salva. Uma nova partida substitui o progresso anterior, preservando o recorde e as preferências. Não há sincronização entre aparelhos ou endereços. Limpar os dados do site ou usar navegação privada pode apagar ou impedir o salvamento. No desktop continuam os arquivos TXT de recorde e histórico.

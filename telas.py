@@ -172,7 +172,10 @@ def desenhar_menu(tela, ui, estado):
         botao(tela, ui, (60, 351, 380, 59), "Iniciar campanha", ("nova", None), destaque=True)
     botao(tela, ui, (60, 424, 180, 55), "Como jogar", ("tela", "ajuda"))
     botao(tela, ui, (256, 424, 184, 55), "Créditos", ("tela", "creditos"))
-    texto(tela, f'Recorde  {estado["recorde"]} pts', 60, 504, "rotulo", c.SUAVE)
+    texto(tela, f'Recorde  {estado["recorde"]} pts', 60, 497, "rotulo", c.SUAVE)
+    if "salvamento_local" in estado:
+        aviso = "Progresso salvo neste navegador" if estado["salvamento_local"] else "Salvamento indisponível"
+        texto(tela, aviso, 60, 520, "rotulo", c.VERDE if estado["salvamento_local"] else "#F1A9A0", 390)
 
 
 def desenhar_info(tela, ui, estado):

@@ -7,6 +7,7 @@ import pygame
 import config as c
 import funcoes as f
 import minigames as m
+import persistencia
 import telas
 
 WEB = sys.platform == "emscripten"
@@ -42,7 +43,10 @@ def acionar(estado, acao):
             abrir_proxima_missao(estado)
     elif tipo == "retomar":
         if estado["missao"] is not None:
-            estado["tela"] = "missao"
+            id = estado["missao"]["id"]
+            estado["tela"] = "feedback" if id in estado["respostas"] else "missao"
+        elif estado["resultado"]:
+            estado["tela"] = "resultado"
         else:
             estado["tela"] = "mapa"
     elif tipo == "item":
@@ -143,6 +147,17 @@ async def main():
     tela = pygame.Surface(c.TAMANHO)
     telas.carregar_fontes()
     estado = f.nova_partida(0 if WEB else f.ler_recorde())
+    armazenamento = None
+    if WEB:
+        try:
+            import platform
+            armazenamento = platform.window.localStorage
+        except Exception:
+            pass
+        recuperado = persistencia.carregar(armazenamento)
+        if recuperado is not None:
+            estado = recuperado
+        estado["salvamento_local"] = persistencia.salvar(estado, armazenamento)
     ui = {"mouse": (-1, -1), "foco": None, "botoes": []}
     relogio = pygame.time.Clock()
 
@@ -174,6 +189,8 @@ async def main():
                 acao = acao_do_evento(evento, janela, area, ui, estado)
                 if acao is not None:
                     acionar(estado, acao)
+                    if WEB:
+                        estado["salvamento_local"] = persistencia.salvar(estado, armazenamento)
                     ui["foco"] = None
                     mudou = True
         relogio.tick(c.FPS)
