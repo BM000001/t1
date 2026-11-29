@@ -1,0 +1,170 @@
+"""Entrada desktop e Pygbag. O navegador recebe controle a cada quadro."""
+import asyncio
+import sys
+
+import pygame
+
+import config as c
+import funcoes as f
+import minigames as m
+import telas
+from dados import POR_ID
+
+WEB = sys.platform == "emscripten"
+VOLTAR = {
+    "ajuda": "menu", "creditos": "menu", "prologo": "menu", "mapa": "menu",
+    "regiao": "mapa", "missao": "regiao", "resultado": "menu", "revisao": "resultado",
+}
+
+
+def acionar(estado, acao):
+    tipo, valor = acao
+    if tipo == "nova":
+        recorde, mudo = estado["recorde"], estado["mudo"]
+        estado.clear()
+        estado.update(f.nova_partida(recorde, mudo))
+        estado["tela"] = "prologo"
+    elif tipo == "tela":
+        m.parar_audio()
+        estado["tela"] = valor
+        estado["pagina"] = 0
+    elif tipo == "regiao" and f.escolher_regiao(estado, valor):
+        estado["tela"] = "regiao"
+    elif tipo == "missao" and f.disponivel(estado, POR_ID[valor]):
+        estado["missao"] = POR_ID[valor]
+        estado["selecionadas"] = []
+        estado["orcamento"] = [0] * len(c.CATEGORIAS)
+        estado["tela"] = "missao"
+    elif tipo == "item":
+        selecao = estado["selecionadas"]
+        if estado["missao"]["validacao"] == "unica":
+            estado["selecionadas"] = [valor]
+        elif valor in selecao:
+            selecao.remove(valor)
+        else:
+            selecao.append(valor)
+    elif tipo == "ajustar":
+        indice, delta = valor
+        f.ajustar_orcamento(estado["orcamento"], indice, delta)
+    elif tipo == "confirmar" and estado["tela"] == "missao" and m.pode_confirmar(estado):
+        resposta = estado["selecionadas"]
+        if estado["missao"]["validacao"] == "numerica":
+            resposta = estado["orcamento"]
+        registro = f.registrar_resposta(estado, estado["missao"], resposta)
+        if registro is not None:
+            m.parar_audio()
+            estado["tela"] = "feedback"
+            if estado["resultado"]:
+                if WEB:
+                    estado["recorde"] = max(estado["recorde"], estado["pontos"])
+                else:
+                    f.salvar_resultado(estado)
+    elif tipo == "continuar":
+        estado["tela"] = "resultado" if estado["resultado"] else "mapa"
+        estado["missao"] = None
+    elif tipo == "pagina":
+        estado["pagina"] += valor
+    elif tipo == "som":
+        estado["mudo"] = not estado["mudo"]
+        if estado["mudo"]:
+            m.parar_audio()
+    elif tipo == "audio" and not estado["mudo"]:
+        m.tocar_audio(estado["missao"], valor)
+    elif tipo == "parar":
+        m.parar_audio()
+
+
+def area_logica(tamanho):
+    largura, altura = tamanho
+    escala = min(largura / c.TAMANHO[0], altura / c.TAMANHO[1])
+    w = max(1, int(c.TAMANHO[0] * escala))
+    h = max(1, int(c.TAMANHO[1] * escala))
+    return pygame.Rect((largura - w) // 2, (altura - h) // 2, w, h)
+
+
+def posicao_logica(posicao, area):
+    x, y = posicao
+    if not area.collidepoint(x, y):
+        return (-1, -1)
+    return ((x - area.x) * c.TAMANHO[0] // area.w,
+            (y - area.y) * c.TAMANHO[1] // area.h)
+
+
+def acao_do_evento(evento, janela, area, ui, estado):
+    if evento.type == pygame.KEYDOWN:
+        if evento.key == pygame.K_ESCAPE:
+            if estado["tela"] in VOLTAR:
+                return ("tela", VOLTAR[estado["tela"]])
+        elif evento.key == pygame.K_TAB and ui["botoes"]:
+            passo = -1 if evento.mod & pygame.KMOD_SHIFT else 1
+            if ui["foco"] is None:
+                ui["foco"] = 0 if passo == 1 else len(ui["botoes"]) - 1
+            else:
+                ui["foco"] = (ui["foco"] + passo) % len(ui["botoes"])
+        elif evento.key == pygame.K_SPACE and ui["foco"] is not None:
+            return ui["botoes"][ui["foco"]][1]
+        elif evento.key == pygame.K_RETURN:
+            for retangulo, acao in ui["botoes"]:
+                if acao[0] in ("confirmar", "continuar"):
+                    return acao
+    elif evento.type in (pygame.MOUSEBUTTONDOWN, pygame.FINGERDOWN):
+        if evento.type == pygame.FINGERDOWN:
+            posicao = (int(evento.x * janela.get_width()), int(evento.y * janela.get_height()))
+        elif evento.button == 1 and not getattr(evento, "touch", False):
+            posicao = evento.pos
+        else:
+            return None
+        ponto = posicao_logica(posicao, area)
+        for retangulo, acao in ui["botoes"]:
+            if retangulo.collidepoint(ponto):
+                return acao
+    return None
+
+
+async def main():
+    pygame.init()
+    janela = pygame.display.set_mode(c.TAMANHO, 0 if WEB else pygame.RESIZABLE)
+    pygame.display.set_caption(c.TITULO)
+    tela = pygame.Surface(c.TAMANHO)
+    telas.carregar_fontes()
+    estado = f.nova_partida(0 if WEB else f.ler_recorde())
+    ui = {"mouse": (-1, -1), "foco": None, "botoes": []}
+    relogio = pygame.time.Clock()
+
+    rodando = True
+    while rodando:
+        area = area_logica(janela.get_size())
+        ui["mouse"] = posicao_logica(pygame.mouse.get_pos(), area)
+        ui["botoes"] = []
+        telas.fundo(tela)
+        if estado["tela"] == "missao":
+            m.desenhar_missao(tela, ui, estado)
+        else:
+            telas.TELAS[estado["tela"]](tela, ui, estado)
+        if ui["foco"] is not None and ui["foco"] >= len(ui["botoes"]):
+            ui["foco"] = None
+
+        if janela.get_size() == c.TAMANHO:
+            janela.blit(tela, (0, 0))
+        else:
+            janela.fill("#0A1D1A")
+            janela.blit(pygame.transform.scale(tela, area.size), area)
+        pygame.display.flip()
+
+        mudou = False
+        for evento in pygame.event.get():
+            if evento.type == pygame.QUIT:
+                rodando = False
+            elif not mudou:
+                acao = acao_do_evento(evento, janela, area, ui, estado)
+                if acao is not None:
+                    acionar(estado, acao)
+                    ui["foco"] = None
+                    mudou = True
+        relogio.tick(c.FPS)
+        await asyncio.sleep(0)
+    pygame.quit()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
