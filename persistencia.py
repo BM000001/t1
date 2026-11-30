@@ -41,7 +41,7 @@ def carregar(armazenamento):
         for campo in estado:
             estado[campo] = dados[campo]
         if estado["tela"] not in ("menu", "prologo", "mapa", "missao",
-                                  "feedback", "resultado", "revisao", "ajuda", "creditos"):
+                                  "feedback", "final", "resultado", "revisao", "ajuda", "creditos"):
             return None
         for campo in ("inicial", "territorio"):
             if estado[campo] is not None and estado[campo] not in c.REGIOES:
@@ -79,7 +79,7 @@ def carregar(armazenamento):
             return None
         if bool(estado["resultado"]) != (len(estado["respostas"]) == len(POR_ID)):
             return None
-        if estado["tela"] in ("resultado", "revisao") and not estado["resultado"]:
+        if estado["tela"] in ("final", "resultado", "revisao") and not estado["resultado"]:
             return None
         if type(estado["recorde"]) is not int or not 0 <= estado["recorde"] <= f.PONTOS_MAXIMOS:
             return None
@@ -93,6 +93,9 @@ def carregar(armazenamento):
                 return None
         if type(estado["pagina"]) is not int or estado["pagina"] < 0:
             return None
+        if estado["tela"] == "final":
+            limite = 4 if estado["resultado"] == "Vitória" else 2
+            estado["pagina"] = min(estado["pagina"], limite)
         if estado["tela"] == "revisao":
             erros = sum(not r["acertou"] for r in estado["respostas"].values())
             estado["pagina"] = min(estado["pagina"], max(0, erros - 1))

@@ -8,6 +8,7 @@ import pygame
 
 import config as c
 import funcoes as f
+import final_cena
 import main
 import minigames
 import telas
@@ -32,6 +33,8 @@ class InterfaceTest(unittest.TestCase):
         telas.fundo(tela)
         if estado["tela"] == "missao":
             minigames.desenhar_missao(tela, ui, estado)
+        elif estado["tela"] == "final":
+            final_cena.desenhar(tela, ui, estado)
         else:
             telas.TELAS[estado["tela"]](tela, ui, estado)
         return ui
@@ -81,12 +84,26 @@ class InterfaceTest(unittest.TestCase):
                     self.assertEqual(estado["tela"], "missao" if esperada else "mapa")
         self.assertEqual(estado["resultado"], "Derrota")
         self.assertEqual(len(estado["respostas"]), 24)
+        self.assertEqual(estado["tela"], "final")
+        self.clicar(estado, ("pular_final", None))
         self.clicar(estado, ("tela", "revisao"))
         self.clicar(estado, ("pagina", 1))
         self.assertEqual(estado["pagina"], 1)
         self.clicar(estado, ("tela", "resultado"))
         self.clicar(estado, ("nova", None))
         self.assertEqual(estado["respostas"], {})
+
+    def test_quadros_finais_vitoria_e_derrota(self):
+        for resultado, total in (("Vitória", 5), ("Derrota", 3)):
+            estado = f.nova_partida()
+            estado["resultado"] = resultado
+            estado["tela"] = "final"
+            self.assertEqual(len(final_cena.quadros(estado)), total)
+            for indice in range(total):
+                self.assertEqual(estado["pagina"], indice)
+                self.clicar(estado, ("quadro_final", None))
+            self.assertEqual(estado["tela"], "resultado")
+            self.assertEqual(estado["pagina"], 0)
 
     def test_pausar_retomar_sem_voltar_ao_mapa(self):
         estado = f.nova_partida()
