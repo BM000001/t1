@@ -17,9 +17,9 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt pygbag==0.9.2
       - run: |
-          if ! command -v ffmpeg; then
+          if ! command -v espeak-ng || ! command -v ffmpeg; then
             sudo apt-get update
-            sudo apt-get install -y ffmpeg
+            sudo apt-get install -y espeak-ng ffmpeg
           fi
           python scripts/gerar_reacoes.py
       - run: python -m unittest discover -s tests -v

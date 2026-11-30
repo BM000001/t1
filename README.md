@@ -88,7 +88,7 @@ A trilha instrumental retrô original toca em repetição com volume baixo, redu
 
 ## Reações de meme
 
-Após confirmar, o jogo alterna quatro frases de acerto e quatro de erro, com reações especiais na apuração. A trilha diminui no feedback e na apuração. Efeitos de gravações licenciadas substituem as vozes sintetizadas nas reações e são preparados na CI para integrar a versão web. Para desktop, copie os WAVs do artefato `reacoes-audio-desktop` para `assets/audios/`, ou instale FFmpeg (a preparação inicial requer internet) e execute `python scripts/gerar_reacoes.py`. Sem esses WAVs, o desktop usa os efeitos sonoros básicos e mantém as frases na tela. Não há uso de gravações originais de memes.
+Após confirmar, o jogo alterna quatro frases de acerto e quatro de erro, com reações especiais na apuração. A trilha diminui no feedback e na apuração. As falas sintetizadas são geradas pela CI e já integram a versão web. Para desktop, copie os WAVs do artefato `reacoes-audio-desktop` para `assets/audios/`, ou instale eSpeak NG e FFmpeg e execute `python scripts/gerar_reacoes.py`. Sem esses WAVs, o desktop usa os efeitos sonoros básicos e mantém as frases na tela. Não há uso de gravações originais de memes.
 
 ## Epílogo
 
