@@ -83,3 +83,5 @@ O localStorage guarda automaticamente a campanha, as escolhas em andamento, o re
 ## Áudio e correção
 
 A versão web inclui áudio WAV via Web Audio, liberado no primeiro gesto do usuário; a compilação exige `ffmpeg`. Os botões, acertos e erros têm efeitos e as gravações permanecem disponíveis com transcrição. Ao errar, a tela mostra a opção selecionada, o gabarito completo e a explicação. A revisão final também apresenta a resposta correta.
+
+A trilha instrumental retrô original toca em repetição com volume baixo, reduzido nas missões de áudio. O controle de som silencia também a trilha.

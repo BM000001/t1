@@ -107,3 +107,7 @@ A versão 2 do salvamento preserva as respostas e a pontuação das antigas miss
 ## Correção explícita e som
 
 `formatar_resposta` percorre os índices selecionados e associa cada um ao texto ou número do cartão; `resposta_correta` lê o gabarito original. O feedback de erro e a revisão exibem a escolha, a resposta correta e a explicação. `tocar_efeito` reproduz WAVs curtos de acerto, erro e seleção; no desktop usa o mixer. No navegador o HTML usa Web Audio, liberado pelo toque real. O script de compilação converte OGG em WAV e incorpora os dados para compatibilidade com Safari. O mecanismo web fica separado das regras Python e não precisa de servidor extra.
+
+## Música de fundo
+
+`atualizar_musica` usa `pygame.mixer.music.play(-1)` para repetir a trilha no computador. Na web, a função `campanhaMusica` do HTML usa um buffer Web Audio com `loop = true`. A música é mais baixa nas missões de áudio e para quando o jogador desliga o som. O arquivo é carregado uma vez e não reinicia a cada clique.

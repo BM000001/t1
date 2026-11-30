@@ -458,6 +458,38 @@ frameborder="1"
     const campanhaBuffers = {};
     let campanhaVoz = null, campanhaEfeito = null;
     let campanhaPedido = 0, campanhaStatus = "parado";
+    let trilhaFonte = null, trilhaGanho = null;
+    let trilhaLigada = false, trilhaVolume = 0.18, trilhaCarregando = false;
+
+    function iniciarTrilha() {
+        if (!trilhaLigada || !campanhaContexto || campanhaContexto.state !== "running"
+                || trilhaFonte || trilhaCarregando || !campanhaArquivos["trilha.wav"]) return;
+        trilhaCarregando = true;
+        campanhaCarregar("trilha.wav").then(buffer => {
+            if (!trilhaLigada || trilhaFonte || campanhaContexto.state !== "running") return;
+            trilhaFonte = campanhaContexto.createBufferSource();
+            trilhaGanho = campanhaContexto.createGain();
+            trilhaFonte.buffer = buffer;
+            trilhaFonte.loop = true;
+            trilhaGanho.gain.value = trilhaVolume;
+            trilhaFonte.connect(trilhaGanho);
+            trilhaGanho.connect(campanhaContexto.destination);
+            trilhaFonte.start();
+        }).catch(() => {}).finally(() => { trilhaCarregando = false; });
+    }
+
+    window.campanhaMusica = function(ligada, volume) {
+        trilhaLigada = ligada;
+        trilhaVolume = volume;
+        if (!ligada && trilhaFonte) {
+            try { trilhaFonte.stop(); } catch (_) {}
+            trilhaFonte.disconnect();
+            trilhaGanho.disconnect();
+            trilhaFonte = trilhaGanho = null;
+        }
+        if (trilhaGanho) trilhaGanho.gain.value = volume;
+        if (ligada) iniciarTrilha();
+    };
 
     function campanhaLiberar() {
         try {
@@ -467,7 +499,9 @@ frameborder="1"
                 campanhaContexto = new Audio();
             }
             if (campanhaContexto.state !== "running") {
-                campanhaContexto.resume().catch(() => {});
+                campanhaContexto.resume().then(iniciarTrilha).catch(() => {});
+            } else {
+                iniciarTrilha();
             }
             for (const nome in campanhaArquivos) campanhaCarregar(nome).catch(() => {});
         } catch (_) {}

@@ -15,6 +15,31 @@ ATIVO = None
 FALHA_AUDIO = False
 
 
+def atualizar_musica(estado):
+    """Trilha em repetição, mais baixa nas missões de áudio."""
+    volume = 0.18
+    if estado["tela"] == "missao" and estado["missao"]["tipo"] == "audio":
+        volume = 0.035
+    try:
+        if WEB:
+            import platform
+            platform.window.campanhaMusica(not estado["mudo"], volume)
+        else:
+            if estado["mudo"]:
+                if pygame.mixer.get_init():
+                    pygame.mixer.music.stop()
+                return
+            if not pygame.mixer.get_init():
+                pygame.mixer.init()
+            pygame.mixer.music.set_volume(volume)
+            if not pygame.mixer.music.get_busy():
+                pygame.mixer.music.load(str(c.ASSETS / "audios" / "trilha.wav"))
+                pygame.mixer.music.play(-1)
+    except Exception:
+        # Se o áudio estiver indisponível, o jogo continua.
+        pass
+
+
 def parar_audio():
     global CANAL, ATIVO
     if WEB:

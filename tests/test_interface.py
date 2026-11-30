@@ -154,6 +154,19 @@ class InterfaceTest(unittest.TestCase):
             fonte, linhas = telas.ajustar_texto(correta, 826, 61, ("corpo", "menor", "compacto"))
             self.assertLessEqual(len(linhas) * fonte.get_linesize(), 61)
 
+    def test_trilha_repeticao_volume_e_mudo(self):
+        estado = f.nova_partida()
+        minigames.atualizar_musica(estado)
+        self.assertTrue(pygame.mixer.music.get_busy())
+        self.assertAlmostEqual(pygame.mixer.music.get_volume(), 0.18, delta=0.02)
+        estado["tela"] = "missao"
+        estado["missao"] = POR_ID["ND4"]
+        minigames.atualizar_musica(estado)
+        self.assertAlmostEqual(pygame.mixer.music.get_volume(), 0.035, delta=0.02)
+        estado["mudo"] = True
+        minigames.atualizar_musica(estado)
+        self.assertFalse(pygame.mixer.music.get_busy())
+
     def test_efeitos_sonoros_e_mudo(self):
         for nome in ("acerto", "erro", "clique"):
             minigames.tocar_efeito(nome)

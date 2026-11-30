@@ -32,3 +32,7 @@ Os seis JPEGs abaixo substituem as ilustrações nas três missões. Fonte: Mirk
 | se1_b.jpg | [07_real.jpg](https://github.com/mirkocasu/a-mid-journey-through-reality/blob/main/stimuli/alpha/07_real.jpg) | Fotografia |
 
 Os rótulos vêm do manifesto do estudo. A aparência sozinha não comprova origem.
+
+## Trilha original
+
+`assets/audios/trilha.wav`: composição instrumental original criada para o projeto, com timbres de ondas quadradas suaves, baixo sintetizado e percussão eletrônica simples. Não reproduz temas de Mario ou de outros jogos comerciais. Loop de 16 compassos, 150 BPM. Uso autorizado no projeto.

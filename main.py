@@ -161,6 +161,7 @@ async def main():
         if recuperado is not None:
             estado = recuperado
         estado["salvamento_local"] = persistencia.salvar(estado, armazenamento)
+    m.atualizar_musica(estado)
     ui = {"mouse": (-1, -1), "foco": None, "botoes": []}
     relogio = pygame.time.Clock()
 
@@ -192,6 +193,7 @@ async def main():
                 acao = acao_do_evento(evento, janela, area, ui, estado)
                 if acao is not None:
                     acionar(estado, acao)
+                    m.atualizar_musica(estado)
                     if WEB:
                         estado["salvamento_local"] = persistencia.salvar(estado, armazenamento)
                     ui["foco"] = None
