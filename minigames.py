@@ -11,6 +11,7 @@ from telas import botao, cabecalho, imagem, painel, rodape, texto, texto_area
 
 AUDIOS = {}
 CANAL = None
+CANAL_EFEITO = None
 ATIVO = None
 FALHA_AUDIO = False
 
@@ -18,6 +19,8 @@ FALHA_AUDIO = False
 def atualizar_musica(estado):
     """Trilha em repetição, mais baixa nas missões de áudio."""
     volume = 0.18
+    if estado["tela"] in ("feedback", "resultado"):
+        volume = 0.07
     if estado["tela"] == "missao" and estado["missao"]["tipo"] == "audio":
         volume = 0.035
     try:
@@ -41,7 +44,7 @@ def atualizar_musica(estado):
 
 
 def parar_audio():
-    global CANAL, ATIVO
+    global CANAL, ATIVO, CANAL_EFEITO
     if WEB:
         try:
             import platform
@@ -51,6 +54,9 @@ def parar_audio():
     if CANAL is not None:
         CANAL.stop()
     CANAL = None
+    if CANAL_EFEITO is not None:
+        CANAL_EFEITO.stop()
+    CANAL_EFEITO = None
     ATIVO = None
 
 
@@ -95,7 +101,15 @@ def falha_web():
         return True
 
 
+def tocar_reacao(nome, alternativa):
+    if WEB or (c.ASSETS / "audios" / (nome + ".wav")).exists():
+        tocar_efeito(nome)
+    else:
+        tocar_efeito(alternativa)
+
+
 def tocar_efeito(nome):
+    global CANAL_EFEITO
     arquivo = nome + ".wav"
     try:
         if WEB:
@@ -106,7 +120,9 @@ def tocar_efeito(nome):
                 pygame.mixer.init()
             if arquivo not in AUDIOS:
                 AUDIOS[arquivo] = pygame.mixer.Sound(str(c.ASSETS / "audios" / arquivo))
-            AUDIOS[arquivo].play()
+            if CANAL_EFEITO is not None:
+                CANAL_EFEITO.stop()
+            CANAL_EFEITO = AUDIOS[arquivo].play()
     except Exception:
         # O som é opcional; a campanha permanece jogável.
         pass

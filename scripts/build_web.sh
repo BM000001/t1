@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+python scripts/gerar_reacoes.py
 estagio=$(mktemp -d)
 trap 'rm -rf "$estagio"' EXIT
 mkdir "$estagio/campanha"

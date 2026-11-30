@@ -36,3 +36,7 @@ Os rótulos vêm do manifesto do estudo. A aparência sozinha não comprova orig
 ## Trilha original
 
 `assets/audios/trilha.wav`: composição instrumental original criada para o projeto, com timbres de ondas quadradas suaves, baixo sintetizado e percussão eletrônica simples. Não reproduz temas de Mario ou de outros jogos comerciais. Loop de 16 compassos, 150 BPM. Uso autorizado no projeto.
+
+## Reações humorísticas
+
+Dez falas curtas (quatro de acerto, quatro de erro, vitória e derrota), sintetizadas com eSpeak NG em português brasileiro e convertidas para WAV pelo script `scripts/gerar_reacoes.py`. São novas gravações com voz sintética, não recortes de vídeos, memes ou vozes reais. O texto fica em `reacoes.py`. A CI inclui as falas no pacote web e oferece os WAVs como artefato para desktop.

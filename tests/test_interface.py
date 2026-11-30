@@ -167,6 +167,22 @@ class InterfaceTest(unittest.TestCase):
         minigames.atualizar_musica(estado)
         self.assertFalse(pygame.mixer.music.get_busy())
 
+    def test_reacoes_depois_da_confirmacao(self):
+        import reacoes
+        estado = f.nova_partida()
+        estado["tela"] = "mapa"
+        main.acionar(estado, ("regiao", "Norte"))
+        with patch.object(minigames, "tocar_reacao") as efeito:
+            main.acionar(estado, ("item", 1))
+            efeito.assert_not_called()
+            main.acionar(estado, ("confirmar", None))
+            efeito.assert_called_once_with("meme_erro_1", "erro")
+            main.acionar(estado, ("confirmar", None))
+            self.assertEqual(efeito.call_count, 1)
+        self.assertEqual(reacoes.da_missao(estado, False), reacoes.ERROS[0])
+        estado["respostas"]["exemplo"] = {"acertou": False}
+        self.assertEqual(reacoes.da_missao(estado, False), reacoes.ERROS[1])
+
     def test_efeitos_sonoros_e_mudo(self):
         for nome in ("acerto", "erro", "clique"):
             minigames.tocar_efeito(nome)

@@ -30,5 +30,5 @@ for arquivo in Path("assets/audios").iterdir():
 pagina = Path("build/web/index.html")
 html = pagina.read_text(encoding="utf-8")
 marcador = "const campanhaArquivos = {}; // CAMPANHA_AUDIO"
-assert marcador in html and len(arquivos) == 8
+assert marcador in html and len(arquivos) == 18
 pagina.write_text(html.replace(marcador, "const campanhaArquivos = " + json.dumps(arquivos) + ";"), encoding="utf-8")

@@ -111,3 +111,7 @@ A versão 2 do salvamento preserva as respostas e a pontuação das antigas miss
 ## Música de fundo
 
 `atualizar_musica` usa `pygame.mixer.music.play(-1)` para repetir a trilha no computador. Na web, a função `campanhaMusica` do HTML usa um buffer Web Audio com `loop = true`. A música é mais baixa nas missões de áudio e para quando o jogador desliga o som. O arquivo é carregado uma vez e não reinicia a cada clique.
+
+## Reações humorísticas
+
+`reacoes.py` possui duas listas de pares (arquivo, frase). A função `da_missao` conta os acertos ou erros registrados e usa o resto da divisão para alternar as quatro frases. `main.py` chama a reação só depois de registrar uma resposta ou ao abrir a apuração pela primeira vez. Não dispara durante o desenho da tela nem ao recarregar uma partida. O som é interrompido ao avançar, e respeita o botão de mudo. Os WAVs são produzidos antes da compilação; o Python do jogo só os reproduz.

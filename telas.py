@@ -304,6 +304,7 @@ def resposta_correta(missao):
 
 
 def desenhar_feedback(tela, ui, estado):
+    import reacoes
     missao = estado["missao"]
     registro = estado["respostas"][missao["id"]]
     acertou = registro["acertou"]
@@ -312,6 +313,9 @@ def desenhar_feedback(tela, ui, estado):
     cor = c.VERDE if acertou else "#F1A9A0"
     situacao = "Resposta correta" if acertou else "Resposta incorreta"
     texto(tela, f'{situacao}  ·  {registro["delta"]:+} pontos', 60, 142, "grande", cor)
+    if not registro.get("versao_anterior"):
+        nome, frase = reacoes.da_missao(estado, acertou)
+        texto_area(tela, frase, (620, 148, 278, 35), "rotulo", c.OURO)
     explicacao = missao["feedback"]
     if registro.get("versao_anterior"):
         explicacao = "Esta missão foi concluída na versão anterior. Seus pontos foram mantidos; o desafio foi substituído nesta atualização."
@@ -351,6 +355,7 @@ def desenhar_feedback(tela, ui, estado):
 
 
 def desenhar_resultado(tela, ui, estado):
+    import reacoes
     titulo = "Vitória na eleição" if estado["resultado"] == "Vitória" else "Derrota na eleição"
     cabecalho(tela, ui, estado, "Apuração fictícia", titulo)
     acertos = sum(registro["acertou"] for registro in estado["respostas"].values())
@@ -367,6 +372,8 @@ def desenhar_resultado(tela, ui, estado):
         pontos = estado["pontos_regionais"][regiao]
         texto(tela, f'{regiao} · {progresso(estado, regiao)} · {pontos} pts', 525, 173 + 32 * i)
     painel(tela, (36, 378, 888, 133))
+    nome, frase = reacoes.da_eleicao(estado)
+    texto_area(tela, frase, (570, 395, 330, 30), "rotulo", c.OURO)
     texto(tela, "LIÇÕES DA CAMPANHA", 58, 396, "rotulo", c.OURO)
     texto(tela, "Verificação de fontes e mídias, correção pública, privacidade, limites de CAPTCHA e chatbot, auditoria, formação e revisão humana.", 58, 428, largura=835)
     rodape(tela, ui, ("Menu", ("tela", "menu")), ("Jogar novamente", ("nova", None)))
