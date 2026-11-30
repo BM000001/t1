@@ -56,12 +56,19 @@ def acionar(estado, acao):
             selecao.remove(valor)
         else:
             selecao.append(valor)
+        if not estado["mudo"] and not m.audio_tocando():
+            m.tocar_efeito("clique")
     elif tipo == "confirmar" and estado["tela"] == "missao" and m.pode_confirmar(estado):
         resposta = estado["selecionadas"]
         registro = f.registrar_resposta(estado, estado["missao"], resposta)
         if registro is not None:
             m.parar_audio()
             estado["tela"] = "feedback"
+            if not estado["mudo"]:
+                if registro["acertou"]:
+                    m.tocar_efeito("acerto")
+                else:
+                    m.tocar_efeito("erro")
             if estado["resultado"]:
                 if WEB:
                     estado["recorde"] = max(estado["recorde"], estado["pontos"])
@@ -81,6 +88,8 @@ def acionar(estado, acao):
         estado["mudo"] = not estado["mudo"]
         if estado["mudo"]:
             m.parar_audio()
+        else:
+            m.tocar_efeito("clique")
     elif tipo == "audio" and not estado["mudo"]:
         m.tocar_audio(estado["missao"], valor)
     elif tipo == "parar":

@@ -452,6 +452,82 @@ frameborder="1"
 
     <script type="application/javascript">
 
+    // Ponte de áudio do jogo. O navegador exige um gesto real antes de liberar áudio.
+    const campanhaArquivos = {}; // CAMPANHA_AUDIO
+    let campanhaContexto = null;
+    const campanhaBuffers = {};
+    let campanhaVoz = null, campanhaEfeito = null;
+    let campanhaPedido = 0, campanhaStatus = "parado";
+
+    function campanhaLiberar() {
+        try {
+            if (!campanhaContexto) {
+                const Audio = window.AudioContext || window.webkitAudioContext;
+                if (!Audio) return;
+                campanhaContexto = new Audio();
+            }
+            if (campanhaContexto.state !== "running") {
+                campanhaContexto.resume().catch(() => {});
+            }
+            for (const nome in campanhaArquivos) campanhaCarregar(nome).catch(() => {});
+        } catch (_) {}
+    }
+
+    function campanhaCarregar(nome) {
+        if (!campanhaBuffers[nome]) {
+            const binario = atob(campanhaArquivos[nome]);
+            const dados = new Uint8Array(binario.length);
+            for (let i = 0; i < binario.length; i++) dados[i] = binario.charCodeAt(i);
+            campanhaBuffers[nome] = new Promise((resolve, reject) => {
+                campanhaContexto.decodeAudioData(dados.buffer, resolve, reject);
+            });
+        }
+        return campanhaBuffers[nome];
+    }
+
+    window.campanhaParar = function() {
+        campanhaPedido++;
+        for (const fonte of [campanhaVoz, campanhaEfeito]) {
+            if (fonte) { try { fonte.stop(); } catch (_) {} }
+        }
+        campanhaVoz = campanhaEfeito = null;
+        campanhaStatus = "parado";
+    };
+
+    window.campanhaEstadoAudio = () => campanhaStatus;
+
+    window.campanhaTocar = function(nome, efeito) {
+        if (!campanhaContexto || !campanhaArquivos[nome]) {
+            if (!efeito) campanhaStatus = "erro";
+            return false;
+        }
+        // Voz e efeito têm canais separados. Um pedido antigo não toca depois de parar.
+        const pedido = campanhaPedido;
+        if (!efeito) campanhaStatus = "tocando";
+        campanhaCarregar(nome).then(async buffer => {
+            if (pedido !== campanhaPedido) return;
+            if (campanhaContexto.state !== "running") await campanhaContexto.resume();
+            if (pedido !== campanhaPedido) return;
+            const anterior = efeito ? campanhaEfeito : campanhaVoz;
+            if (anterior) { try { anterior.stop(); } catch (_) {} }
+            const fonte = campanhaContexto.createBufferSource();
+            fonte.buffer = buffer;
+            fonte.connect(campanhaContexto.destination);
+            if (efeito) campanhaEfeito = fonte;
+            else campanhaVoz = fonte;
+            fonte.onended = () => {
+                if (campanhaVoz === fonte) { campanhaVoz = null; campanhaStatus = "parado"; }
+                if (campanhaEfeito === fonte) campanhaEfeito = null;
+            };
+            fonte.start();
+        }).catch(() => { if (!efeito && pedido === campanhaPedido) campanhaStatus = "erro"; });
+        return true;
+    };
+
+    for (const evento of ["pointerdown", "pointerup", "touchend", "click", "keydown"]) {
+        window.addEventListener(evento, campanhaLiberar, {capture: true, passive: true});
+    }
+
     async function custom_onload(debug_hidden) {
         // this is called before anything python is loaded
         // make your js customization here

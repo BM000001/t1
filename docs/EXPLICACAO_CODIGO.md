@@ -103,3 +103,7 @@ A função `imagem` mantém a proporção das fotografias com `min(largura/..., 
 `persistencia.py` transforma o dicionário de estado em texto JSON usando `json.dumps` e salva pelo `localStorage.setItem`. Guarda apenas o ID da missão, não os recursos gráficos. `carregar` usa `json.loads`, valida o formato e recupera a missão pelo ID. O loop chama `salvar` depois de cada ação, não a cada quadro. Falhas de armazenamento não impedem jogar. Recorde e preferências sobrevivem a uma nova partida.
 
 A versão 2 do salvamento preserva as respostas e a pontuação das antigas missões de orçamento, marcando-as como concluídas na versão anterior. Uma missão ainda não concluída é apresentada no novo formato.
+
+## Correção explícita e som
+
+`formatar_resposta` percorre os índices selecionados e associa cada um ao texto ou número do cartão; `resposta_correta` lê o gabarito original. O feedback de erro e a revisão exibem a escolha, a resposta correta e a explicação. `tocar_efeito` reproduz WAVs curtos de acerto, erro e seleção; no desktop usa o mixer. No navegador o HTML usa Web Audio, liberado pelo toque real. O script de compilação converte OGG em WAV e incorpora os dados para compatibilidade com Safari. O mecanismo web fica separado das regras Python e não precisa de servidor extra.

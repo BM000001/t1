@@ -141,6 +141,32 @@ class InterfaceTest(unittest.TestCase):
                     self.assertLessEqual(len(linhas) * fonte.get_linesize(), altura)
                     self.assertTrue(all(fonte.size(linha)[0] <= largura for linha in linhas))
 
+    def test_gabarito_explicito_em_todas_as_missoes(self):
+        for missao in MISSOES:
+            correta = telas.resposta_correta(missao)
+            self.assertTrue(correta)
+            if missao["validacao"] == "unica":
+                indice = missao["correta"]
+                self.assertEqual(correta, "ABCD"[indice] + ". " + missao["opcoes"][indice])
+            else:
+                for indice in missao["correta"]:
+                    self.assertIn(str(indice + 1) + ".", correta)
+            fonte, linhas = telas.ajustar_texto(correta, 826, 61, ("corpo", "menor", "compacto"))
+            self.assertLessEqual(len(linhas) * fonte.get_linesize(), 61)
+
+    def test_efeitos_sonoros_e_mudo(self):
+        for nome in ("acerto", "erro", "clique"):
+            minigames.tocar_efeito(nome)
+            self.assertIn(nome + ".wav", minigames.AUDIOS)
+        estado = f.nova_partida()
+        estado["mudo"] = True
+        estado["tela"] = "mapa"
+        main.acionar(estado, ("regiao", "Norte"))
+        with patch.object(minigames, "tocar_efeito") as efeito:
+            main.acionar(estado, ("item", 1))
+            main.acionar(estado, ("confirmar", None))
+            efeito.assert_not_called()
+
     def test_audios_abrem_e_interrompem(self):
         for id in ("ND4", "SE2"):
             for indice in range(2):
