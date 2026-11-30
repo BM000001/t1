@@ -29,10 +29,15 @@ MISSOES = [
             "Mara trouxe dois retratos de um estudo de autenticidade. Um é uma fotografia e o outro foi gerado por IA. Observe iluminação, textura e detalhes. Qual você considera sintético?",
             ["Quadro A", "Quadro B"], 0,
             "O quadro A foi gerado com Midjourney v6 (alpha_14); B é fotografia (alpha_01). O gabarito vem do registro do estudo, não de um defeito visual. Aparência não comprova origem."),
-    recursos("N2", "Norte", "Proteção das florestas", "Fácil",
-             "Você tem 100 créditos para testar alertas de incêndio. Use + e − para distribuir todo o valor entre as quatro áreas, respeitando o mínimo e o máximo de cada linha.",
-             [20, 20, 10, 20],
-             "A infraestrutura coleta sinais, a capacitação ajuda a interpretá-los, a proteção reduz exposição e a auditoria verifica alertas. Respeite também os tetos por categoria. Exemplo válido: 50 / 20 / 10 / 20."),
+    escolha("N2", "Norte", "debate", "Alerta de incêndio", "Fácil",
+            "Uma IA analisa imagens de satélite e aponta um possível incêndio. A imagem está coberta por nuvens. A equipe precisa decidir como verificar o alerta. O que fazer?",
+            [
+                "Cruzar o alerta com outras imagens e pedir verificação à equipe local.",
+                "Usar apenas a confiança indicada pela IA para confirmar o incêndio.",
+                "Esperar uma imagem sem nuvens antes de avisar a equipe local.",
+                "Anunciar um incêndio confirmado e corrigir depois se necessário."
+            ], 0,
+            "O alerta é uma hipótese. Cruzar fontes e consultar a equipe local reduz o risco de erro sem atrasar desnecessariamente a resposta ao possível incêndio."),
     selecao("N3", "Norte", "noticias", "Notícia sobre enchentes", "Intermediária",
             "Um boletim viral anuncia que um sistema prevê toda enchente. Marque os trechos que exigem investigação adicional.",
             ["Fonte citada apenas como ‘especialistas’", "‘100% de precisão em qualquer cidade’",
@@ -52,10 +57,15 @@ MISSOES = [
             ["antena", "cacto", "moinho", "casa", "antena", "nuvem", "moinho", "casa", "antena"],
             [0, 4, 8],
             "As antenas têm um prato inclinado. CAPTCHAs tentam distinguir humanos de sistemas automatizados. Podem falhar e precisam de alternativas acessíveis."),
-    recursos("ND2", "Nordeste", "IA no combate à seca", "Intermediária",
-             "Você tem 100 créditos para testar previsões de seca. Distribua todo o valor com + e −. Cada área deve ficar entre os limites mostrados na tela.",
-             [30, 20, 10, 20],
-             "Sem estações e técnicos, os dados ficam incompletos. Proteção e auditoria ajudam a verificar o uso das coordenadas e a qualidade das previsões. Os tetos evitam concentrar demais os créditos. Exemplo: 30 / 40 / 10 / 20."),
+    escolha("ND2", "Nordeste", "debate", "Uma previsão para a seca", "Intermediária",
+            "Uma IA prevê chuva para a próxima semana, mas foi treinada com dados de cidades litorâneas. Uma comunidade do sertão precisa decidir se mantém suas reservas de água. Qual é a melhor orientação?",
+            [
+                "Reduzir as reservas com base na previsão mais recente.",
+                "Usar a previsão litorânea se o modelo apresentar alta precisão.",
+                "Descartar toda previsão por IA e usar apenas o calendário.",
+                "Consultar previsões locais e manter as reservas até confirmar a chuva."
+            ], 3,
+            "Um modelo treinado em outra região pode errar quando as condições mudam. Dados locais e reservas de segurança ajudam a tomar uma decisão responsável."),
     escolha("ND3", "Nordeste", "social", "A promessa viral", "Fácil",
             "Uma postagem diz que um aplicativo acabará com a seca em 30 dias. A equipe encontrou apenas um teste em laboratório. O que vai para a Rede Farol?",
             [
@@ -210,9 +220,6 @@ POR_ID["SE5"]["fonte_chat"] = "Inscrição gratuita; RG após seleção."
 POR_ID["CO3"]["fonte_chat"] = "Piloto em dois bairros."
 POR_ID["SE5"]["fala_eco"] = "Eco: pague e envie RG."
 POR_ID["CO3"]["fala_eco"] = "Eco: toda a cidade."
-
-POR_ID["N2"]["limites"] = [50, 30, 30, 40]
-POR_ID["ND2"]["limites"] = [50, 40, 20, 30]
 
 POR_ID["N1"]["imagens"] = ["n1_a.jpg", "n1_b.jpg"]
 POR_ID["S3"]["imagens"] = ["s3_a.jpg", "s3_b.jpg"]

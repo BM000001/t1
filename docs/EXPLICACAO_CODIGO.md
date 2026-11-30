@@ -30,7 +30,7 @@ if ativo:
 
 `dados.py` tem uma lista de 24 dicionários. Cada missão usa campos comuns, incluindo título, ID, território, contexto e feedback. Campos específicos guardam os elementos selecionáveis, as mídias ou os mínimos de orçamento. Um laço constrói `POR_ID` para consultar o dicionário de uma missão pelo seu código. Índices começam em zero. Assim, a alternativa C corresponde ao índice 2.
 
-## Três validadores
+## Dois validadores em uso
 
 ```python
 def validar_unica(selecionadas, correta):
@@ -41,18 +41,18 @@ def validar_multipla(selecionadas, correta):
     return sorted(selecionadas) == sorted(correta)
 ```
 
-A escolha única compara a lista de um item com o gabarito. `sorted` produz novas listas. A comparação aceita qualquer ordem e mantém os gabaritos intactos. Na validação numérica, uma condição verifica quantidade de categorias e total. Depois, `enumerate` fornece índice e mínimo para verificar cada categoria. `%` retorna o resto, que deve ser zero para múltiplos de dez.
+A escolha única compara a lista de um item com o gabarito. `sorted` produz novas listas. A comparação aceita qualquer ordem e mantém os gabaritos intactos.
 
 | Mecânica | Como interage e como corrige |
 | --- | --- |
 | CAPTCHA | O laço usa resto e divisão inteira para posicionar os cartões numa grade 3 × 3. Um segundo toque desmarca. O validador múltiplo confere os índices. |
-| Imagens | Dois quadros mostram seus códigos de arquivo. Uma escolha é comparada com o gabarito, e a explicação aponta a origem. |
-| Rede Farol | Três textos propõem publicações. O índice também identifica o comentário fictício no feedback. A nota é calculada pela regra geral. |
+| Imagens | Dois quadros mostram fotografias de origem documentada. Uma escolha é comparada com o gabarito, e a explicação aponta a origem. |
+| Rede Farol | Quatro textos propõem publicações. O índice também identifica o comentário fictício no feedback. A nota é calculada pela regra geral. |
 | Notícias | Cada pista funciona como cartão de seleção múltipla. O relatório do CO2 exibe o gráfico incoerente junto das pistas. |
 | Debate | O estúdio mostra candidato e apresentador. As falas propostas passam pelo validador de escolha única. O ID CO6 tem uma condição extra de abertura. |
-| Assistente Eco | Uma resposta fictícia aparece com uma fonte de referência. A correção é escolhida entre três opções. |
+| Assistente Eco | Uma resposta fictícia aparece com uma fonte de referência. A correção é escolhida entre quatro opções. |
 | Áudios | Cada gravação pode ser tocada, repetida e interrompida. Transcrição e procedência permitem escolher a alternativa mesmo com o som desligado. |
-| Créditos | A lista tem quatro valores. Os botões alteram valores de dez em dez. A confirmação fica disponível quando a soma chega a 100 e verifica todos os mínimos. |
+
 
 ## Pontos, regiões e apuração
 
@@ -79,15 +79,14 @@ A expansão nacional ocorre por desempenho ou pela conclusão da rota inicial. N
 
 As fontes são carregadas antes do laço. Uma imagem é carregada e redimensionada no primeiro uso de cada tamanho. Depois, seu `Surface` fica no cache `IMAGENS`. As falas são lidas no primeiro toque em reproduzir e guardadas em `AUDIOS`. O mixer devolve um canal para consultar se a faixa toca e para interrompê-la. Uma falha de áudio mantém a missão acessível pelo texto.
 
-`ler_recorde` usa `read_text` e `int` uma vez na inicialização desktop. Arquivos ausentes ou inválidos dão recorde zero. Ao fim, `salvar_resultado` escreve o recorde num temporário e o substitui. Abre o histórico com modo `"a"`, que acrescenta uma partida e suas respostas ao final do TXT. O tratamento de `OSError` mantém o recorde em memória se o disco falhar. Na web a sessão usa apenas a memória.
+`ler_recorde` usa `read_text` e `int` uma vez na inicialização desktop. Arquivos ausentes ou inválidos dão recorde zero. Ao fim, `salvar_resultado` escreve o recorde num temporário e o substitui. Abre o histórico com modo `"a"`, que acrescenta uma partida e suas respostas ao final do TXT. O tratamento de `OSError` mantém o recorde em memória se o disco falhar. Na web a campanha usa localStorage.
 
 ## Polimento das missões
 
 O CAPTCHA começa com cartões numerados. A ação `descricoes` altera um booleano do estado para exibir descrições textuais quando necessário. `imagem` usa a chave de cache também para versões espelhadas dos cartões. O desenho e o gabarito permanecem separados.
 
-O orçamento mantém o validador compartilhado: soma de 100, passo de 10, mínimo e, quando a missão define `limites`, máximo por categoria. `registrar_resposta` passa os limites da missão. Os três tipos de validação e o loop principal continuam os mesmos.
 
-Na comparação de imagens, os cartões têm rótulos neutros; a identificação é explicada pelo registro fictício de edição após a escolha. As três comparações ainda utilizam ilustrações didáticas, não fotografias reais e imagens de IA autenticadas.
+Na comparação de imagens, os cartões têm rótulos neutros; a identificação é explicada pelo registro fictício de edição após a escolha. As três comparações usam fotografias e imagens de IA com origem documentada.
 
 ## Sequência regional
 
@@ -97,8 +96,10 @@ A função `imagem` mantém a proporção das fotografias com `min(largura/..., 
 
 ## Legibilidade
 
-`ajustar_texto` experimenta fontes já carregadas, mede a largura de cada linha e verifica a altura total antes de desenhar. `texto_area` usa essa lógica para manter o conteúdo nos painéis. Os botões usam a mesma função. A comparação de dados em S4 e a decisão agrícola em CO1 reutilizam o validador de escolha única; o orçamento continua em N2 e ND2.
+`ajustar_texto` experimenta fontes já carregadas, mede a largura de cada linha e verifica a altura total antes de desenhar. `texto_area` usa essa lógica para manter o conteúdo nos painéis. Os botões usam a mesma função. A comparação de dados em S4 e a decisão agrícola em CO1 reutilizam o validador de escolha única; N2 e ND2 também reutilizam a escolha única.
 
 ## Persistência no navegador
 
 `persistencia.py` transforma o dicionário de estado em texto JSON usando `json.dumps` e salva pelo `localStorage.setItem`. Guarda apenas o ID da missão, não os recursos gráficos. `carregar` usa `json.loads`, valida o formato e recupera a missão pelo ID. O loop chama `salvar` depois de cada ação, não a cada quadro. Falhas de armazenamento não impedem jogar. Recorde e preferências sobrevivem a uma nova partida.
+
+A versão 2 do salvamento preserva as respostas e a pontuação das antigas missões de orçamento, marcando-as como concluídas na versão anterior. Uma missão ainda não concluída é apresentada no novo formato.

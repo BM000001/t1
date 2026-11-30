@@ -183,7 +183,7 @@ def desenhar_info(tela, ui, estado):
         titulo = "Como jogar"
         blocos = [
             "Escolha uma região. Responda à sequência inteira; o mapa volta ao terminar a rota. O debate final abre após 23 missões.",
-            "Marque a resposta, as pistas ou as figuras solicitadas. No orçamento, distribua 100 créditos com + e −, respeitando os valores de cada linha. Confirme para ver a explicação.",
+            "Marque a resposta, as pistas ou as figuras solicitadas. Confirme para ver a explicação.",
             "Acertos valem +20 e erros valem −10. Complete todas as missões para disputar a eleição. A meta é 55% de apoio fictício.",
             "Use mouse ou toque. No teclado, Tab percorre os botões, Espaço aciona, Enter confirma e Esc volta.",
         ]
@@ -293,7 +293,10 @@ def desenhar_feedback(tela, ui, estado):
     cor = c.VERDE if acertou else "#F1A9A0"
     situacao = "Resposta correta" if acertou else "Resposta incorreta"
     texto(tela, f'{situacao}  ·  {registro["delta"]:+} pontos', 60, 142, "grande", cor)
-    texto_area(tela, missao["feedback"], (60, 209, 815, 109))
+    explicacao = missao["feedback"]
+    if registro.get("versao_anterior"):
+        explicacao = "Esta missão foi concluída na versão anterior. Seus pontos foram mantidos; o desafio foi substituído nesta atualização."
+    texto_area(tela, explicacao, (60, 209, 815, 109))
     if "reacoes" in missao:
         pygame.draw.line(tela, "#547267", (60, 328), (894, 328), 2)
         texto(tela, "REDE FAROL  /  REAÇÃO FICTÍCIA", 60, 354, "rotulo", c.OURO)
@@ -352,14 +355,19 @@ def desenhar_revisao(tela, ui, estado):
         texto(tela, f'{indice + 1}/{len(erros)}  ·  {missao["id"]}', 57, 137, "rotulo", c.OURO)
         texto(tela, missao["titulo"], 57, 172, "grande")
         escolhida = estado["respostas"][missao["id"]]["resposta"]
-        if missao["validacao"] == "unica":
+        registro = estado["respostas"][missao["id"]]
+        explicacao = missao["feedback"]
+        if registro.get("versao_anterior"):
+            resposta = "Missão da versão anterior"
+            explicacao = "Sua pontuação original foi preservada. Esta missão foi substituída."
+        elif missao["validacao"] == "unica":
             resposta = missao["opcoes"][escolhida[0]]
         elif missao["validacao"] == "numerica":
             resposta = " / ".join(str(valor) for valor in escolhida)
         else:
             resposta = "; ".join(missao["elementos"][i] for i in escolhida) or "Nenhum item"
         y = texto(tela, "Você marcou: " + resposta, 57, 231, largura=836)
-        texto(tela, missao["feedback"], 57, y + 24, largura=836)
+        texto(tela, explicacao, 57, y + 24, largura=836)
         botao(tela, ui, (438, 570, 216, 50), "Anterior", ("pagina", -1), indice > 0)
         botao(tela, ui, (676, 570, 248, 50), "Próxima", ("pagina", 1), indice < len(erros) - 1)
     else:

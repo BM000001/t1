@@ -24,7 +24,7 @@ Após a instalação, o jogo desktop funciona sem internet. Recorde e histórico
 ## Jogar
 
 - Escolha qualquer região inicial. As demais abrem ao alcançar 40% dos pontos máximos da região inicial ou concluir as missões regulares dela.
-- Selecione as respostas ou distribua os créditos e confirme. Em desafios de orçamento, distribua os 100 créditos antes de confirmar. O feedback explica o gabarito.
+- Selecione a resposta ou os elementos solicitados e confirme. O feedback explica o gabarito.
 - Acerto dá +20 pontos e erro dá −10. O debate final abre após 23 missões. A eleição é apurada na 24ª, com meta de 264 dos 480 pontos possíveis.
 - Use mouse ou toque. Tab e Shift+Tab movem o foco, Espaço aciona, Enter confirma ou avança do feedback e Esc retorna. O botão de som fica no cabeçalho. As duas missões sonoras têm transcrição e contexto.
 - O apoio é um indicador fictício calculado a partir dos pontos. Os candidatos, casos, marcas e resultados são fictícios.
@@ -48,7 +48,7 @@ Execute a suíte com `python -m unittest discover -s tests -v`. Para o ensaio op
 | `main.py` | Inicialização, eventos, navegação e loop |
 | `config.py`, `dados.py` | Constantes e banco de missões |
 | `funcoes.py` | Validação, progressão, pontuação e arquivos TXT |
-| `telas.py`, `minigames.py` | Interface, oito mecânicas e reprodução de áudio |
+| `telas.py`, `minigames.py` | Interface, sete mecânicas e reprodução de áudio |
 | `assets/`, `tests/`, `scripts/` | Mídias, testes e compilação web |
 
 - [Explicação do código](docs/EXPLICACAO_CODIGO.md)
@@ -60,7 +60,7 @@ Execute a suíte com `python -m unittest discover -s tests -v`. Para o ensaio op
 
 ## Recursos de acesso e desafios
 
-No CAPTCHA, use **Exibir descrições** se precisar dos rótulos dos cartões. Os desafios de orçamento exigem mínimos e tetos indicados na tela, além da soma de 100 créditos. Os pares de comparação atuais são ilustrações editadas com registro fictício de procedência; não são testes de detecção real de IA.
+No CAPTCHA, use **Exibir descrições** se precisar dos rótulos dos cartões. Os pares de comparação têm procedência acadêmica documentada.
 
 ## Homologação da candidata
 
@@ -68,13 +68,13 @@ A CI da branch `feature/final-game` compila o pacote candidato e publica exclusi
 
 ## Fluxo regional contínuo
 
-Escolher uma região abre a primeira missão disponível. Depois do feedback, Próxima missão abre automaticamente a seguinte. O mapa volta apenas ao concluir as missões disponíveis da região. Se Centro-Oeste for visitado antes das outras regiões, o debate final fica separado até as 23 missões regulares terminarem. Pausar permite voltar ao menu e retomar sem perda de progresso. As questões textuais de escolha única têm quatro alternativas; as comparações têm duas imagens; seleção múltipla e orçamento conservam a sua mecânica.
+Escolher uma região abre a primeira missão disponível. Depois do feedback, Próxima missão abre automaticamente a seguinte. O mapa volta apenas ao concluir as missões disponíveis da região. Se Centro-Oeste for visitado antes das outras regiões, o debate final fica separado até as 23 missões regulares terminarem. Pausar permite voltar ao menu e retomar sem perda de progresso. As questões textuais de escolha única têm quatro alternativas; as comparações têm duas imagens; seleção múltipla conserva a sua mecânica.
 
 Os três desafios de imagens agora usam seis JPEGs de estudo acadêmico, três fotografias e três imagens geradas por IA, com rótulos revelados no feedback e atribuição em docs/RECURSOS.md. A dificuldade das três comparações é marcada como Difícil.
 
 ## Revisão após teste no celular
 
-A missão CO1 de orçamento foi substituída por um debate sobre alertas de IA na agricultura. Restam dois desafios de orçamento com instruções mais explícitas. A missão S4 agora compara um relatório com o número inventado pelo chatbot. A tela de chat mostra a fonte e a resposta lado a lado, com quatro opções abaixo. O ajuste de texto usa fontes menores apenas quando necessário para respeitar o espaço disponível.
+Todas as missões de distribuição de créditos foram substituídas por decisões práticas sobre IA (CO1, N2 e ND2). O jogo mantém 24 missões e sete mecânicas. A missão S4 agora compara um relatório com o número inventado pelo chatbot. A tela de chat mostra a fonte e a resposta lado a lado, com quatro opções abaixo. O ajuste de texto usa fontes menores apenas quando necessário para respeitar o espaço disponível.
 
 ## Salvamento no navegador
 

@@ -22,26 +22,16 @@ class PolimentoTest(unittest.TestCase):
                 self.assertEqual(missao["opcoes"], ["Quadro A", "Quadro B"])
                 self.assertNotIn("AM-R0", missao["contexto"])
 
-    def test_limites_de_orcamento(self):
-        missao = POR_ID["N2"]
-        self.assertTrue(f.validar_orcamento([50, 20, 10, 20],
-                         missao["requisitos"], missao["limites"]))
-        self.assertFalse(f.validar_orcamento([20, 40, 20, 20],
-                          missao["requisitos"], missao["limites"]))
-        estado = f.nova_partida()
-        f.escolher_regiao(estado, "Norte")
-        registro = f.registrar_resposta(estado, missao, [20, 40, 20, 20])
-        self.assertEqual(registro["delta"], -10)
+    def test_sem_missoes_de_orcamento(self):
+        for missao in MISSOES:
+            self.assertIn(missao["validacao"], ("unica", "multipla"))
+            self.assertNotEqual(missao["tipo"], "recursos")
 
-    def test_exemplo_viavel_por_missao(self):
-        exemplos = {"N2": [50, 20, 10, 20], "ND2": [30, 40, 10, 20]}
-        for id, valores in exemplos.items():
-            missao = POR_ID[id]
-            self.assertTrue(f.validar_orcamento(valores, missao["requisitos"], missao["limites"]))
-
-    def test_confirmacao_requer_orcamento_completo(self):
-        estado = f.nova_partida()
-        estado["missao"] = POR_ID["N2"]
-        self.assertFalse(m.pode_confirmar(estado))
-        estado["orcamento"] = [50, 20, 10, 20]
-        self.assertTrue(m.pode_confirmar(estado))
+    def test_novas_missoes_exigem_escolha(self):
+        for id in ("N2", "ND2"):
+            estado = f.nova_partida()
+            estado["missao"] = POR_ID[id]
+            self.assertFalse(m.pode_confirmar(estado))
+            estado["selecionadas"] = [0]
+            self.assertTrue(m.pode_confirmar(estado))
+            self.assertEqual(len(POR_ID[id]["opcoes"]), 4)

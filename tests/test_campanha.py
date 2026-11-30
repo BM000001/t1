@@ -51,7 +51,7 @@ class BancoTest(unittest.TestCase):
         self.assertEqual(len(POR_ID), 24)
         self.assertEqual(Counter(m["tipo"] for m in MISSOES), {
             "captcha": 2, "imagens": 3, "social": 4, "noticias": 3,
-            "debate": 5, "chat": 3, "audio": 2, "recursos": 2,
+            "debate": 7, "chat": 3, "audio": 2,
         })
         self.assertEqual(Counter(m["territorio"] for m in MISSOES), {
             "Norte": 4, "Nordeste": 4, "Sul": 5, "Sudeste": 5, "Centro-Oeste": 6,
@@ -92,7 +92,7 @@ class BancoTest(unittest.TestCase):
                     self.assertEqual(len(missao["requisitos"]), len(c.CATEGORIAS))
                     self.assertTrue(all(valor >= 0 for valor in missao["requisitos"]))
                     self.assertTrue(f.validar_orcamento(gabarito(missao), missao["requisitos"]))
-        self.assertEqual(sorted(letras.values()), [3, 3, 4, 4])
+        self.assertEqual(sorted(letras.values()), [4, 4, 4, 4])
         self.assertEqual(imagens, [0, 1, 0])
 
     def test_arquivos_referenciados(self):

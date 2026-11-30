@@ -5,7 +5,7 @@ import funcoes as f
 from dados import POR_ID
 
 CHAVE = "campanha_presidencial_partida_v1"
-VERSAO = 1
+VERSAO = 2
 
 
 def salvar(estado, armazenamento):
@@ -26,9 +26,18 @@ def carregar(armazenamento):
         if not bruto:
             return None
         pacote = json.loads(str(bruto))
-        if pacote["versao"] != VERSAO:
+        if pacote["versao"] not in (1, VERSAO):
             return None
         dados = pacote["estado"]
+        if pacote["versao"] == 1:
+            # Preserva os pontos das antigas missões de orçamento.
+            for id in ("N2", "ND2"):
+                registro = dados["respostas"].get(id)
+                if registro is not None and len(registro["resposta"]) == 4:
+                    registro["versao_anterior"] = True
+            if dados["missao"] in ("N2", "ND2"):
+                dados["selecionadas"] = []
+                dados["orcamento"] = [0, 0, 0, 0]
         estado = f.nova_partida()
         for campo in estado:
             estado[campo] = dados[campo]

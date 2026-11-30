@@ -16,10 +16,10 @@
 14. **Como calcula posição de um cartão?** `indice % 3` informa a coluna e `indice // 3` a linha.
 15. **Como desmarca um cartão?** Quando o índice já está na lista, `remove` apaga sua ocorrência.
 16. **Como corrige escolhas fora de ordem?** `sorted` cria listas ordenadas para comparar; as listas originais permanecem intactas.
-17. **Quais três validadores o jogo usa?** Escolha única, seleção múltipla e orçamento.
-18. **Como evita crédito negativo?** `ajustar_orcamento` verifica a categoria e o total antes de alterar o valor.
-19. **Como usa o operador módulo no orçamento?** Exige resto zero ao dividir o valor pelo passo de dez.
-20. **Como verifica mínimo de cada categoria?** `enumerate` fornece índice e mínimo para comparar com o valor naquela posição.
+17. **Quais dois validadores o jogo usa?** Escolha única e seleção múltipla.
+18. **Como evita selecionar duas alternativas numa escolha única?** Substitui a lista de seleção por uma lista com um único índice.
+19. **Como usa o operador módulo no CAPTCHA?** O resto da divisão por três determina a coluna.
+20. **Como desenha as quatro alternativas?** `enumerate` fornece índice e texto de cada alternativa para posicionar o botão.
 21. **Qual o máximo de pontos?** `len(MISSOES) * PONTOS_ACERTO`, que vale 480 com 24 missões.
 22. **Como evita nota duplicada?** `disponivel` impede confirmar um ID já presente em `estado["respostas"]`.
 23. **Por que copiar a lista da resposta?** Para que alterações futuras da seleção não mudem o histórico daquela missão.

@@ -41,13 +41,29 @@ class PersistenciaTest(unittest.TestCase):
         main.acionar(estado, ("continuar", None))
         self.assertEqual(estado["missao"]["id"], "N2")
 
-    def test_orcamento_parcial(self):
+    def test_migrar_missao_antiga_sem_apagar_pontos(self):
         estado = self.partida()
         main.acionar(estado, ("confirmar", None))
         main.acionar(estado, ("continuar", None))
-        main.acionar(estado, ("ajustar", (0, 10)))
         p.salvar(estado, self.storage)
-        self.assertEqual(p.carregar(self.storage)["orcamento"], [10, 0, 0, 0])
+        pacote = json.loads(self.dados[p.CHAVE])
+        pacote["versao"] = 1
+        pacote["estado"]["orcamento"] = [10, 0, 0, 0]
+        self.dados[p.CHAVE] = json.dumps(pacote)
+        recuperado = p.carregar(self.storage)
+        self.assertEqual(recuperado["pontos"], 20)
+        self.assertEqual(recuperado["missao"]["id"], "N2")
+        self.assertEqual(recuperado["selecionadas"], [])
+        main.acionar(recuperado, ("item", 0))
+        main.acionar(recuperado, ("confirmar", None))
+        p.salvar(recuperado, self.storage)
+        pacote = json.loads(self.dados[p.CHAVE])
+        pacote["versao"] = 1
+        pacote["estado"]["respostas"]["N2"]["resposta"] = [50, 20, 10, 20]
+        self.dados[p.CHAVE] = json.dumps(pacote)
+        recuperado = p.carregar(self.storage)
+        self.assertEqual(recuperado["pontos"], 40)
+        self.assertTrue(recuperado["respostas"]["N2"]["versao_anterior"])
 
     def test_resultado_recorde_e_nova_partida(self):
         estado = campanha("Sul", 17)
