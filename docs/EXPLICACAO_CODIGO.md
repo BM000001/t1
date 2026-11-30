@@ -119,5 +119,3 @@ A versão 2 do salvamento preserva as respostas e a pontuação das antigas miss
 ## Epílogo em quadrinhos
 
 `final_cena.py` usa duas listas de tuplas (título, legenda, cenário). O índice `pagina` indica o quadro atual. O loop compara `pygame.time.get_ticks()` com o início do quadro; após 5500 ms chama a mesma ação do botão Próximo quadro. Os sprites são reaproveitados, e os confetes usam retângulos e resto da divisão. Nenhuma classe ou vídeo externo é necessário. O placar permanece separado da história.
-
-As reações agora reproduzem gravações reais de efeitos sonoros, com frases humorísticas somente na interface. O script de preparação baixa e recorta os arquivos antes da compilação; não há download durante o jogo.
