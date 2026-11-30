@@ -39,4 +39,15 @@ Os rótulos vêm do manifesto do estudo. A aparência sozinha não comprova orig
 
 ## Reações humorísticas
 
-Dez falas curtas (quatro de acerto, quatro de erro, vitória e derrota), sintetizadas com eSpeak NG em português brasileiro e convertidas para WAV pelo script `scripts/gerar_reacoes.py`. São novas gravações com voz sintética, não recortes de vídeos, memes ou vozes reais. O texto fica em `reacoes.py`. A CI inclui as falas no pacote web e oferece os WAVs como artefato para desktop.
+Dez efeitos curtos preparados a partir das gravações abaixo. O script `scripts/gerar_reacoes.py` baixa os originais na compilação, recorta, ajusta volume e converte para WAV mono. As frases de meme permanecem como legendas, não são faladas. Nenhum áudio original de meme cuja licença não esteja confirmada é usado.
+
+| Fonte | Autor | Licença |
+|---|---|---|
+| [Applause II](https://commons.wikimedia.org/wiki/File:Applause_ii.ogg) | thore | Domínio público |
+| [Small group laughter](https://commons.wikimedia.org/wiki/File:Small_group_laughter.ogg) | Ch0cchi | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Sad Trombone](https://commons.wikimedia.org/wiki/File:Sad_Trombone.wav) | Sad Tromboner | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Ahhh](https://commons.wikimedia.org/wiki/File:UncleSigmund_-_ahhh_(cc0)_(freesound).mp3) | UncleSigmund | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Whoot](https://commons.wikimedia.org/wiki/File:Whoot_sound.ogg) | MJL | Domínio público |
+| [Cartoon Laugh](https://commons.wikimedia.org/wiki/File:Cartoon_Laugh.ogg) | JohnsonBrandEditing | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+Atribuições também constam neste repositório. Os quatro áudios didáticos das missões não foram modificados.
