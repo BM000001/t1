@@ -8,6 +8,7 @@ import config as c
 import funcoes as f
 import minigames as m
 import persistencia
+import reacoes
 import telas
 
 WEB = sys.platform == "emscripten"
@@ -27,6 +28,7 @@ def abrir_proxima_missao(estado):
 def acionar(estado, acao):
     tipo, valor = acao
     if tipo == "nova":
+        m.parar_audio()
         recorde, mudo = estado["recorde"], estado["mudo"]
         descricoes = estado["descricoes"]
         estado.clear()
@@ -56,21 +58,34 @@ def acionar(estado, acao):
             selecao.remove(valor)
         else:
             selecao.append(valor)
+        if not estado["mudo"] and not m.audio_tocando():
+            m.tocar_efeito("clique")
     elif tipo == "confirmar" and estado["tela"] == "missao" and m.pode_confirmar(estado):
         resposta = estado["selecionadas"]
         registro = f.registrar_resposta(estado, estado["missao"], resposta)
         if registro is not None:
             m.parar_audio()
             estado["tela"] = "feedback"
+            if not estado["mudo"]:
+                nome, frase = reacoes.da_missao(estado, registro["acertou"])
+                if registro["acertou"]:
+                    m.tocar_reacao(nome, "acerto")
+                else:
+                    m.tocar_reacao(nome, "erro")
             if estado["resultado"]:
                 if WEB:
                     estado["recorde"] = max(estado["recorde"], estado["pontos"])
                 else:
                     f.salvar_resultado(estado)
     elif tipo == "continuar" and estado["tela"] == "feedback":
+        m.parar_audio()
         if estado["resultado"]:
             estado["tela"] = "resultado"
             estado["missao"] = None
+            if not estado["mudo"]:
+                nome, frase = reacoes.da_eleicao(estado)
+                alternativa = "acerto" if estado["resultado"] == "Vitória" else "erro"
+                m.tocar_reacao(nome, alternativa)
         else:
             abrir_proxima_missao(estado)
     elif tipo == "pagina":
@@ -81,6 +96,8 @@ def acionar(estado, acao):
         estado["mudo"] = not estado["mudo"]
         if estado["mudo"]:
             m.parar_audio()
+        else:
+            m.tocar_efeito("clique")
     elif tipo == "audio" and not estado["mudo"]:
         m.tocar_audio(estado["missao"], valor)
     elif tipo == "parar":
@@ -152,6 +169,7 @@ async def main():
         if recuperado is not None:
             estado = recuperado
         estado["salvamento_local"] = persistencia.salvar(estado, armazenamento)
+    m.atualizar_musica(estado)
     ui = {"mouse": (-1, -1), "foco": None, "botoes": []}
     relogio = pygame.time.Clock()
 
@@ -183,6 +201,7 @@ async def main():
                 acao = acao_do_evento(evento, janela, area, ui, estado)
                 if acao is not None:
                     acionar(estado, acao)
+                    m.atualizar_musica(estado)
                     if WEB:
                         estado["salvamento_local"] = persistencia.salvar(estado, armazenamento)
                     ui["foco"] = None

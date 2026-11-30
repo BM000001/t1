@@ -79,3 +79,13 @@ Todas as missões de distribuição de créditos foram substituídas por decisõ
 ## Salvamento no navegador
 
 O localStorage guarda automaticamente a campanha, as escolhas em andamento, o resultado, o recorde e as preferências de som e descrições. Ao recarregar o mesmo endereço no mesmo navegador, a partida é retomada na tela salva. Uma nova partida substitui o progresso anterior, preservando o recorde e as preferências. Não há sincronização entre aparelhos ou endereços. Limpar os dados do site ou usar navegação privada pode apagar ou impedir o salvamento. No desktop continuam os arquivos TXT de recorde e histórico.
+
+## Áudio e correção
+
+A versão web inclui áudio WAV via Web Audio, liberado no primeiro gesto do usuário; a compilação exige `ffmpeg`. Os botões, acertos e erros têm efeitos e as gravações permanecem disponíveis com transcrição. Ao errar, a tela mostra a opção selecionada, o gabarito completo e a explicação. A revisão final também apresenta a resposta correta.
+
+A trilha instrumental retrô original toca em repetição com volume baixo, reduzido nas missões de áudio. O controle de som silencia também a trilha.
+
+## Reações de meme
+
+Após confirmar, o jogo alterna quatro frases de acerto e quatro de erro, com reações especiais na apuração. A trilha diminui no feedback e na apuração. As falas sintetizadas são geradas pela CI e já integram a versão web. Para desktop, copie os WAVs do artefato `reacoes-audio-desktop` para `assets/audios/`, ou instale eSpeak NG e FFmpeg e execute `python scripts/gerar_reacoes.py`. Sem esses WAVs, o desktop usa os efeitos sonoros básicos e mantém as frases na tela. Não há uso de gravações originais de memes.

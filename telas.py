@@ -284,7 +284,27 @@ def desenhar_regiao(tela, ui, estado):
     rodape(tela, ui, ("Voltar ao mapa", ("tela", "mapa")))
 
 
+def formatar_resposta(missao, indices):
+    partes = []
+    for indice in indices:
+        if missao["validacao"] == "unica":
+            partes.append("ABCD"[indice] + ". " + missao["opcoes"][indice])
+        else:
+            partes.append(str(indice + 1) + ". " + missao["elementos"][indice])
+    if not partes:
+        return "Nenhum item"
+    return "; ".join(partes)
+
+
+def resposta_correta(missao):
+    indices = missao["correta"]
+    if missao["validacao"] == "unica":
+        indices = [indices]
+    return formatar_resposta(missao, indices)
+
+
 def desenhar_feedback(tela, ui, estado):
+    import reacoes
     missao = estado["missao"]
     registro = estado["respostas"][missao["id"]]
     acertou = registro["acertou"]
@@ -293,11 +313,22 @@ def desenhar_feedback(tela, ui, estado):
     cor = c.VERDE if acertou else "#F1A9A0"
     situacao = "Resposta correta" if acertou else "Resposta incorreta"
     texto(tela, f'{situacao}  ·  {registro["delta"]:+} pontos', 60, 142, "grande", cor)
+    if not registro.get("versao_anterior"):
+        nome, frase = reacoes.da_missao(estado, acertou)
+        texto_area(tela, frase, (620, 148, 278, 35), "rotulo", c.OURO)
     explicacao = missao["feedback"]
     if registro.get("versao_anterior"):
         explicacao = "Esta missão foi concluída na versão anterior. Seus pontos foram mantidos; o desafio foi substituído nesta atualização."
-    texto_area(tela, explicacao, (60, 209, 815, 109))
-    if "reacoes" in missao:
+    if not acertou and not registro.get("versao_anterior"):
+        texto(tela, "VOCÊ MARCOU", 60, 191, "rotulo", "#F1A9A0")
+        texto_area(tela, formatar_resposta(missao, registro["resposta"]), (60, 215, 815, 68))
+        painel(tela, (52, 285, 856, 100), "#29483B", c.VERDE)
+        texto(tela, "RESPOSTA CORRETA", 66, 294, "rotulo", c.VERDE)
+        texto_area(tela, resposta_correta(missao), (66, 318, 826, 61))
+        texto(tela, "ENTENDA O MOTIVO", 60, 397, "rotulo", c.OURO)
+        texto_area(tela, explicacao, (60, 421, 815, 101))
+    elif "reacoes" in missao:
+        texto_area(tela, explicacao, (60, 209, 815, 109))
         pygame.draw.line(tela, "#547267", (60, 328), (894, 328), 2)
         texto(tela, "REDE FAROL  /  REAÇÃO FICTÍCIA", 60, 354, "rotulo", c.OURO)
         painel(tela, (60, 382, 825, 112), "#263C36")
@@ -305,6 +336,7 @@ def desenhar_feedback(tela, ui, estado):
         texto(tela, "Comentário", 117, 396, "rotulo", c.SUAVE)
         texto(tela, missao["reacoes"][registro["resposta"][0]], 117, 426, largura=741)
     else:
+        texto_area(tela, explicacao, (60, 209, 815, 109))
         pygame.draw.line(tela, "#547267", (60, 338), (894, 338), 2)
         texto(tela, "PLACAR DA CAMPANHA", 60, 358, "rotulo", c.OURO)
         texto(tela, f'{estado["pontos"]} pontos  ·  {len(estado["respostas"])}/{len(MISSOES)} missões concluídas', 60, 389, "grande")
@@ -323,6 +355,7 @@ def desenhar_feedback(tela, ui, estado):
 
 
 def desenhar_resultado(tela, ui, estado):
+    import reacoes
     titulo = "Vitória na eleição" if estado["resultado"] == "Vitória" else "Derrota na eleição"
     cabecalho(tela, ui, estado, "Apuração fictícia", titulo)
     acertos = sum(registro["acertou"] for registro in estado["respostas"].values())
@@ -339,6 +372,8 @@ def desenhar_resultado(tela, ui, estado):
         pontos = estado["pontos_regionais"][regiao]
         texto(tela, f'{regiao} · {progresso(estado, regiao)} · {pontos} pts', 525, 173 + 32 * i)
     painel(tela, (36, 378, 888, 133))
+    nome, frase = reacoes.da_eleicao(estado)
+    texto_area(tela, frase, (570, 395, 330, 30), "rotulo", c.OURO)
     texto(tela, "LIÇÕES DA CAMPANHA", 58, 396, "rotulo", c.OURO)
     texto(tela, "Verificação de fontes e mídias, correção pública, privacidade, limites de CAPTCHA e chatbot, auditoria, formação e revisão humana.", 58, 428, largura=835)
     rodape(tela, ui, ("Menu", ("tela", "menu")), ("Jogar novamente", ("nova", None)))
@@ -364,8 +399,15 @@ def desenhar_revisao(tela, ui, estado):
             resposta = missao["opcoes"][escolhida[0]]
         else:
             resposta = "; ".join(missao["elementos"][i] for i in escolhida) or "Nenhum item"
-        y = texto(tela, "Você marcou: " + resposta, 57, 231, largura=836)
-        texto(tela, explicacao, 57, y + 24, largura=836)
+        if not registro.get("versao_anterior"):
+            resposta = formatar_resposta(missao, escolhida)
+        texto(tela, "VOCÊ MARCOU", 57, 216, "rotulo", "#F1A9A0")
+        texto_area(tela, resposta, (57, 241, 836, 62))
+        if not registro.get("versao_anterior"):
+            texto(tela, "RESPOSTA CORRETA", 57, 310, "rotulo", c.VERDE)
+            texto_area(tela, resposta_correta(missao), (57, 335, 836, 62))
+        texto(tela, "EXPLICAÇÃO", 57, 405, "rotulo", c.OURO)
+        texto_area(tela, explicacao, (57, 430, 836, 91))
         botao(tela, ui, (438, 570, 216, 50), "Anterior", ("pagina", -1), indice > 0)
         botao(tela, ui, (676, 570, 248, 50), "Próxima", ("pagina", 1), indice < len(erros) - 1)
     else:

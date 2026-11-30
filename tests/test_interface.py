@@ -141,6 +141,61 @@ class InterfaceTest(unittest.TestCase):
                     self.assertLessEqual(len(linhas) * fonte.get_linesize(), altura)
                     self.assertTrue(all(fonte.size(linha)[0] <= largura for linha in linhas))
 
+    def test_gabarito_explicito_em_todas_as_missoes(self):
+        for missao in MISSOES:
+            correta = telas.resposta_correta(missao)
+            self.assertTrue(correta)
+            if missao["validacao"] == "unica":
+                indice = missao["correta"]
+                self.assertEqual(correta, "ABCD"[indice] + ". " + missao["opcoes"][indice])
+            else:
+                for indice in missao["correta"]:
+                    self.assertIn(str(indice + 1) + ".", correta)
+            fonte, linhas = telas.ajustar_texto(correta, 826, 61, ("corpo", "menor", "compacto"))
+            self.assertLessEqual(len(linhas) * fonte.get_linesize(), 61)
+
+    def test_trilha_repeticao_volume_e_mudo(self):
+        estado = f.nova_partida()
+        minigames.atualizar_musica(estado)
+        self.assertTrue(pygame.mixer.music.get_busy())
+        self.assertAlmostEqual(pygame.mixer.music.get_volume(), 0.18, delta=0.02)
+        estado["tela"] = "missao"
+        estado["missao"] = POR_ID["ND4"]
+        minigames.atualizar_musica(estado)
+        self.assertAlmostEqual(pygame.mixer.music.get_volume(), 0.035, delta=0.02)
+        estado["mudo"] = True
+        minigames.atualizar_musica(estado)
+        self.assertFalse(pygame.mixer.music.get_busy())
+
+    def test_reacoes_depois_da_confirmacao(self):
+        import reacoes
+        estado = f.nova_partida()
+        estado["tela"] = "mapa"
+        main.acionar(estado, ("regiao", "Norte"))
+        with patch.object(minigames, "tocar_reacao") as efeito:
+            main.acionar(estado, ("item", 1))
+            efeito.assert_not_called()
+            main.acionar(estado, ("confirmar", None))
+            efeito.assert_called_once_with("meme_erro_1", "erro")
+            main.acionar(estado, ("confirmar", None))
+            self.assertEqual(efeito.call_count, 1)
+        self.assertEqual(reacoes.da_missao(estado, False), reacoes.ERROS[0])
+        estado["respostas"]["exemplo"] = {"acertou": False}
+        self.assertEqual(reacoes.da_missao(estado, False), reacoes.ERROS[1])
+
+    def test_efeitos_sonoros_e_mudo(self):
+        for nome in ("acerto", "erro", "clique"):
+            minigames.tocar_efeito(nome)
+            self.assertIn(nome + ".wav", minigames.AUDIOS)
+        estado = f.nova_partida()
+        estado["mudo"] = True
+        estado["tela"] = "mapa"
+        main.acionar(estado, ("regiao", "Norte"))
+        with patch.object(minigames, "tocar_efeito") as efeito:
+            main.acionar(estado, ("item", 1))
+            main.acionar(estado, ("confirmar", None))
+            efeito.assert_not_called()
+
     def test_audios_abrem_e_interrompem(self):
         for id in ("ND4", "SE2"):
             for indice in range(2):

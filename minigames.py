@@ -1,5 +1,8 @@
 """Apresentações dos minigames. A confirmação passa pelas regras de funcoes.py."""
 import pygame
+import sys
+
+WEB = sys.platform == "emscripten"
 
 import config as c
 from dados import AMBIENTES, QUADROS_DIALOGO
@@ -8,15 +11,52 @@ from telas import botao, cabecalho, imagem, painel, rodape, texto, texto_area
 
 AUDIOS = {}
 CANAL = None
+CANAL_EFEITO = None
 ATIVO = None
 FALHA_AUDIO = False
 
 
+def atualizar_musica(estado):
+    """Trilha em repetição, mais baixa nas missões de áudio."""
+    volume = 0.18
+    if estado["tela"] in ("feedback", "resultado"):
+        volume = 0.07
+    if estado["tela"] == "missao" and estado["missao"]["tipo"] == "audio":
+        volume = 0.035
+    try:
+        if WEB:
+            import platform
+            platform.window.campanhaMusica(not estado["mudo"], volume)
+        else:
+            if estado["mudo"]:
+                if pygame.mixer.get_init():
+                    pygame.mixer.music.stop()
+                return
+            if not pygame.mixer.get_init():
+                pygame.mixer.init()
+            pygame.mixer.music.set_volume(volume)
+            if not pygame.mixer.music.get_busy():
+                pygame.mixer.music.load(str(c.ASSETS / "audios" / "trilha.wav"))
+                pygame.mixer.music.play(-1)
+    except Exception:
+        # Se o áudio estiver indisponível, o jogo continua.
+        pass
+
+
 def parar_audio():
-    global CANAL, ATIVO
+    global CANAL, ATIVO, CANAL_EFEITO
+    if WEB:
+        try:
+            import platform
+            platform.window.campanhaParar()
+        except Exception:
+            pass
     if CANAL is not None:
         CANAL.stop()
     CANAL = None
+    if CANAL_EFEITO is not None:
+        CANAL_EFEITO.stop()
+    CANAL_EFEITO = None
     ATIVO = None
 
 
@@ -24,17 +64,68 @@ def tocar_audio(missao, indice):
     global CANAL, ATIVO, FALHA_AUDIO
     parar_audio()
     try:
+        arquivo = missao["audios"][indice]
+        if WEB:
+            import platform
+            FALHA_AUDIO = not bool(platform.window.campanhaTocar(arquivo, False))
+            if not FALHA_AUDIO:
+                ATIVO = indice
+            return
         if not pygame.mixer.get_init():
             pygame.mixer.init()
-        arquivo = missao["audios"][indice]
         if arquivo not in AUDIOS:
             AUDIOS[arquivo] = pygame.mixer.Sound(str(c.ASSETS / "audios" / arquivo))
         CANAL = AUDIOS[arquivo].play()
         FALHA_AUDIO = CANAL is None
         if not FALHA_AUDIO:
             ATIVO = indice
-    except (pygame.error, OSError):
+    except Exception:
         FALHA_AUDIO = True
+
+
+def audio_tocando():
+    if WEB:
+        try:
+            import platform
+            return str(platform.window.campanhaEstadoAudio()) == "tocando"
+        except Exception:
+            return False
+    return CANAL is not None and CANAL.get_busy()
+
+
+def falha_web():
+    try:
+        import platform
+        return str(platform.window.campanhaEstadoAudio()) == "erro"
+    except Exception:
+        return True
+
+
+def tocar_reacao(nome, alternativa):
+    if WEB or (c.ASSETS / "audios" / (nome + ".wav")).exists():
+        tocar_efeito(nome)
+    else:
+        tocar_efeito(alternativa)
+
+
+def tocar_efeito(nome):
+    global CANAL_EFEITO
+    arquivo = nome + ".wav"
+    try:
+        if WEB:
+            import platform
+            platform.window.campanhaTocar(arquivo, True)
+        else:
+            if not pygame.mixer.get_init():
+                pygame.mixer.init()
+            if arquivo not in AUDIOS:
+                AUDIOS[arquivo] = pygame.mixer.Sound(str(c.ASSETS / "audios" / arquivo))
+            if CANAL_EFEITO is not None:
+                CANAL_EFEITO.stop()
+            CANAL_EFEITO = AUDIOS[arquivo].play()
+    except Exception:
+        # O som é opcional; a campanha permanece jogável.
+        pass
 
 
 def desenhar_grade(tela, ui, estado, missao):
@@ -85,7 +176,7 @@ def desenhar_opcoes(tela, ui, estado, missao, y, x=36, largura=888):
 
 
 def desenhar_audio(tela, ui, estado, missao):
-    tocando = CANAL is not None and CANAL.get_busy()
+    tocando = audio_tocando()
     # Indicador visual de arquivo sonoro, não uma forma de onda medida.
     for i in range(36):
         altura = 3 + (i * 7 % 13)
@@ -100,7 +191,7 @@ def desenhar_audio(tela, ui, estado, missao):
     aviso = "Transcrição no dossiê acima."
     if estado["mudo"]:
         aviso = "Som desligado. Use a transcrição acima."
-    elif FALHA_AUDIO:
+    elif FALHA_AUDIO or (WEB and ATIVO is not None and not tocando and falha_web()):
         aviso = "Áudio indisponível. Use a transcrição acima."
     texto(tela, aviso, 36, 284, "rotulo", c.SUAVE)
     desenhar_opcoes(tela, ui, estado, missao, 309)
