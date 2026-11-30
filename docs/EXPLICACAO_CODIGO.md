@@ -115,3 +115,9 @@ A versão 2 do salvamento preserva as respostas e a pontuação das antigas miss
 ## Reações humorísticas
 
 `reacoes.py` possui duas listas de pares (arquivo, frase). A função `da_missao` conta os acertos ou erros registrados e usa o resto da divisão para alternar as quatro frases. `main.py` chama a reação só depois de registrar uma resposta ou ao abrir a apuração pela primeira vez. Não dispara durante o desenho da tela nem ao recarregar uma partida. O som é interrompido ao avançar, e respeita o botão de mudo. Os WAVs são produzidos antes da compilação; o Python do jogo só os reproduz.
+
+## Epílogo em quadrinhos
+
+`final_cena.py` usa duas listas de tuplas (título, legenda, cenário). O índice `pagina` indica o quadro atual. O loop compara `pygame.time.get_ticks()` com o início do quadro; após 5500 ms chama a mesma ação do botão Próximo quadro. Os sprites são reaproveitados, e os confetes usam retângulos e resto da divisão. Nenhuma classe ou vídeo externo é necessário. O placar permanece separado da história.
+
+As reações agora reproduzem gravações reais de efeitos sonoros, com frases humorísticas somente na interface. O script de preparação baixa e recorta os arquivos antes da compilação; não há download durante o jogo.

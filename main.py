@@ -6,6 +6,7 @@ import pygame
 
 import config as c
 import funcoes as f
+import final_cena
 import minigames as m
 import persistencia
 import reacoes
@@ -80,7 +81,8 @@ def acionar(estado, acao):
     elif tipo == "continuar" and estado["tela"] == "feedback":
         m.parar_audio()
         if estado["resultado"]:
-            estado["tela"] = "resultado"
+            estado["tela"] = "final"
+            estado["pagina"] = 0
             estado["missao"] = None
             if not estado["mudo"]:
                 nome, frase = reacoes.da_eleicao(estado)
@@ -88,6 +90,15 @@ def acionar(estado, acao):
                 m.tocar_reacao(nome, alternativa)
         else:
             abrir_proxima_missao(estado)
+    elif tipo == "quadro_final" and estado["tela"] == "final":
+        if estado["pagina"] + 1 < len(final_cena.quadros(estado)):
+            estado["pagina"] += 1
+        else:
+            estado["tela"] = "resultado"
+            estado["pagina"] = 0
+    elif tipo == "pular_final" and estado["tela"] == "final":
+        estado["tela"] = "resultado"
+        estado["pagina"] = 0
     elif tipo == "pagina":
         estado["pagina"] += valor
     elif tipo == "descricoes":
@@ -123,6 +134,8 @@ def posicao_logica(posicao, area):
 def acao_do_evento(evento, janela, area, ui, estado):
     if evento.type == pygame.KEYDOWN:
         if evento.key == pygame.K_ESCAPE:
+            if estado["tela"] == "final":
+                return ("pular_final", None)
             if estado["tela"] in VOLTAR:
                 return ("tela", VOLTAR[estado["tela"]])
         elif evento.key == pygame.K_TAB and ui["botoes"]:
@@ -135,7 +148,7 @@ def acao_do_evento(evento, janela, area, ui, estado):
             return ui["botoes"][ui["foco"]][1]
         elif evento.key == pygame.K_RETURN:
             for retangulo, acao in ui["botoes"]:
-                if acao[0] in ("confirmar", "continuar"):
+                if acao[0] in ("confirmar", "continuar", "quadro_final"):
                     return acao
     elif evento.type in (pygame.MOUSEBUTTONDOWN, pygame.FINGERDOWN):
         if evento.type == pygame.FINGERDOWN:
@@ -174,6 +187,7 @@ async def main():
     relogio = pygame.time.Clock()
 
     rodando = True
+    inicio_quadro = pygame.time.get_ticks()
     while rodando:
         area = area_logica(janela.get_size())
         ui["mouse"] = posicao_logica(pygame.mouse.get_pos(), area)
@@ -181,6 +195,8 @@ async def main():
         telas.fundo(tela)
         if estado["tela"] == "missao":
             m.desenhar_missao(tela, ui, estado)
+        elif estado["tela"] == "final":
+            final_cena.desenhar(tela, ui, estado)
         else:
             telas.TELAS[estado["tela"]](tela, ui, estado)
         if ui["foco"] is not None and ui["foco"] >= len(ui["botoes"]):
@@ -200,12 +216,23 @@ async def main():
             elif not mudou:
                 acao = acao_do_evento(evento, janela, area, ui, estado)
                 if acao is not None:
+                    anterior = (estado["tela"], estado["pagina"])
                     acionar(estado, acao)
+                    if anterior != (estado["tela"], estado["pagina"]):
+                        inicio_quadro = pygame.time.get_ticks()
                     m.atualizar_musica(estado)
                     if WEB:
                         estado["salvamento_local"] = persistencia.salvar(estado, armazenamento)
                     ui["foco"] = None
                     mudou = True
+        if not mudou and estado["tela"] == "final":
+            if pygame.time.get_ticks() - inicio_quadro >= final_cena.DURACAO:
+                acionar(estado, ("quadro_final", None))
+                inicio_quadro = pygame.time.get_ticks()
+                m.atualizar_musica(estado)
+                if WEB:
+                    estado["salvamento_local"] = persistencia.salvar(estado, armazenamento)
+                ui["foco"] = None
         relogio.tick(c.FPS)
         await asyncio.sleep(0)
     pygame.quit()

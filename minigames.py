@@ -19,7 +19,7 @@ FALHA_AUDIO = False
 def atualizar_musica(estado):
     """Trilha em repetição, mais baixa nas missões de áudio."""
     volume = 0.18
-    if estado["tela"] in ("feedback", "resultado"):
+    if estado["tela"] in ("feedback", "resultado", "final"):
         volume = 0.07
     if estado["tela"] == "missao" and estado["missao"]["tipo"] == "audio":
         volume = 0.035
