@@ -5,7 +5,7 @@ Base inspecionada em 29 de novembro de 2026 — `157ef4008cbbe7601bf2636d86e5d36
 | Achado no pacote anterior | Mudança na candidata |
 | --- | --- |
 | ND1 a ND4 repetiam contexto, título e opções de N1 a N4. | 24 enunciados distintos, com quatro missões próprias do Nordeste. |
-| A aparecia 10 vezes como gabarito e B, 14; C, zero. | Nas 13 questões de três opções, A e B aparecem quatro vezes cada, e C cinco. Comparações alternam A/B/A. |
+| As questões textuais repetiam conteúdos e tinham poucas alternativas. | As questões textuais foram revisadas para apresentar quatro opções; as comparações de imagem mantêm duas opções visuais. |
 | Python disponível dentro do APK. | Seis módulos Python na raiz com compilação web reproduzível. |
 | Trechos antigos comentados em `funcoes.py`, `config.py` e `sprites.py`. | Módulos ativos e comentários ligados à execução. |
 | `main.py` e `jogo.executar_jogo` continham laços. O primeiro era o ponto de entrada do APK. | Um único laço principal. |

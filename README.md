@@ -58,6 +58,16 @@ Execute a suíte com `python -m unittest discover -s tests -v`. Para o ensaio op
 - [Auditoria e comparação com a versão publicada](docs/AUDITORIA.md)
 - [Capturas das interfaces, incluindo a edição anterior](docs/capturas/interfaces.webp)
 
+## Preparar a entrega final no Canvas
+
+1. Confirme os nomes de todos os integrantes em [`docs/proposta.md`](docs/proposta.md).
+2. Abra o jogo com os passos de instalação acima e confira o percurso até a tela de resultado. O código-fonte, as mídias, os documentos e os testes estão incluídos neste repositório.
+3. Na página do GitHub, selecione **Code → Download ZIP** para baixar o repositório completo. Não envie apenas o arquivo HTML da demonstração nem o APK antigo.
+4. Envie o ZIP na tarefa **Trabalho Prático – PC03** do curso de Introdução à Algoritmos. A tarefa aceita `.zip` ou `.rar`.
+5. Para a apresentação, use o roteiro em [`docs/APRESENTACAO.md`](docs/APRESENTACAO.md). Todos os integrantes devem saber explicar as partes que desenvolveram.
+
+O ZIP deve manter, pelo menos, `main.py`, os módulos Python, `assets/`, `tests/`, `docs/`, `README.md` e `requirements.txt`. A pasta `.git` não é necessária para executar o jogo.
+
 ## Recursos de acesso e desafios
 
 No CAPTCHA, use **Exibir descrições** se precisar dos rótulos dos cartões. Os pares de comparação têm procedência acadêmica documentada.

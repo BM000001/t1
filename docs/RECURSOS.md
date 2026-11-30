@@ -14,11 +14,7 @@ A transcrição e o contexto dos arquivos estão em `dados.py`. As referências 
 
 Referências técnicas de procedência — [repositório original](https://github.com/BM000001/t1) · [Noto](https://github.com/notofonts/latin-greek-cyrillic) · [eSpeak](https://espeak.sourceforge.net/) · [FFmpeg](https://ffmpeg.org/)
 
-## Polimento
-
-As variantes espelhadas dos cartões CAPTCHA são transformações locais das artes originais, armazenadas no cache. Os painéis de transmissão, conversa, dossiê e comentários são desenhados com formas do Pygame. O indicador de áudio é decorativo, não uma forma de onda analisada. Ainda não foram incorporadas fotografias de procedência verificada ou imagens geradas por IA: as comparações continuam sendo ilustrações editadas, sem atribuição falsa de origem.
-
-## Fotografias e imagens sintéticas (revisão atual)
+## Fotografias e imagens sintéticas
 
 Os seis JPEGs abaixo substituem as ilustrações nas três missões. Fonte: Mirko Casu, Luca Guarnera, Ignazio Zangara, Pasquale Caponnetto e Sebastiano Battiato (2025), *A (Mid)journey Through Reality: Assessing Accuracy, Impostor Bias, and Automation Bias in Human Detection of AI-Generated Images*, DOI https://doi.org/10.1155/hbe2/9977058. Acervo https://github.com/mirkocasu/a-mid-journey-through-reality, licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), conforme README e manifesto. Arquivos copiados sem alterar pixels, renomeados e exibidos em escala proporcional. Pessoas das fotografias não representam candidatos, apoiadores ou eventos da campanha; são estímulos de treinamento de mídia.
 
