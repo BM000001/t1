@@ -9,18 +9,12 @@ from dados import MISSOES, POR_ID
 
 
 def gabarito(missao):
-    if missao["validacao"] == "numerica":
-        valores = missao["requisitos"].copy()
-        valores[0] += c.ORCAMENTO - sum(valores)
-        return valores
     if missao["validacao"] == "multipla":
         return missao["correta"].copy()
     return [missao["correta"]]
 
 
 def erro(missao):
-    if missao["validacao"] == "numerica":
-        return [100, 0, 0, 0]
     if missao["validacao"] == "multipla":
         return []
     return [(missao["correta"] + 1) % len(missao["opcoes"])]
@@ -89,9 +83,7 @@ class BancoTest(unittest.TestCase):
                     for indice in correta:
                         self.assertIn(indice, range(len(missao["elementos"])))
                 else:
-                    self.assertEqual(len(missao["requisitos"]), len(c.CATEGORIAS))
-                    self.assertTrue(all(valor >= 0 for valor in missao["requisitos"]))
-                    self.assertTrue(f.validar_orcamento(gabarito(missao), missao["requisitos"]))
+                    self.fail("Tipo de validação não reconhecido")
         self.assertEqual(sorted(letras.values()), [4, 4, 4, 4])
         self.assertEqual(imagens, [0, 1, 0])
 
@@ -120,20 +112,6 @@ class RegrasTest(unittest.TestCase):
         self.assertFalse(f.validar_multipla([0], correta))
         self.assertFalse(f.validar_multipla([0, 2, 2], correta))
         self.assertEqual(correta, [2, 0])
-
-    def test_orcamento(self):
-        minimos = [20, 20, 10, 20]
-        self.assertTrue(f.validar_orcamento([50, 20, 10, 20], minimos))
-        self.assertTrue(f.validar_orcamento([20, 20, 40, 20], minimos))
-        self.assertFalse(f.validar_orcamento([40, 20, 10, 20], minimos))
-        self.assertFalse(f.validar_orcamento([60, 10, 10, 20], minimos))
-        self.assertFalse(f.validar_orcamento([45, 25, 10, 20], minimos))
-        self.assertFalse(f.validar_orcamento([120, -50, 10, 20], minimos))
-        valores = [90, 0, 0, 0]
-        f.ajustar_orcamento(valores, 1, -10)
-        f.ajustar_orcamento(valores, 3, 10)
-        f.ajustar_orcamento(valores, 2, 10)
-        self.assertEqual(valores, [90, 0, 0, 10])
 
     def test_pontuacao_e_confirmacao_duplicada(self):
         estado = f.nova_partida()

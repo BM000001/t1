@@ -65,10 +65,7 @@ class InterfaceTest(unittest.TestCase):
                 self.assertEqual(estado["tela"], "missao")
                 self.assertEqual(estado["missao"]["id"], missao["id"])
                 resposta = erro(missao)
-                if missao["validacao"] == "numerica":
-                    for i in range(10):
-                        self.clicar(estado, ("ajustar", (0, 10)))
-                elif missao["tipo"] == "captcha":
+                if missao["tipo"] == "captcha":
                     self.clicar(estado, ("item", 0), toque=True)
                     self.clicar(estado, ("item", 0), toque=True)
                     self.assertEqual(estado["selecionadas"], [])
@@ -112,10 +109,7 @@ class InterfaceTest(unittest.TestCase):
         main.acionar(estado, ("regiao", "Centro-Oeste"))
         for missao in f.missoes_da_regiao("Centro-Oeste")[:-1]:
             self.assertEqual(estado["missao"]["id"], missao["id"])
-            if missao["validacao"] == "numerica":
-                estado["orcamento"] = [100, 0, 0, 0]
-            else:
-                estado["selecionadas"] = erro(missao)
+            estado["selecionadas"] = erro(missao)
             main.acionar(estado, ("confirmar", None))
             main.acionar(estado, ("continuar", None))
         self.assertEqual(estado["tela"], "mapa")

@@ -37,7 +37,6 @@ def carregar(armazenamento):
                     registro["versao_anterior"] = True
             if dados["missao"] in ("N2", "ND2"):
                 dados["selecionadas"] = []
-                dados["orcamento"] = [0, 0, 0, 0]
         estado = f.nova_partida()
         for campo in estado:
             estado[campo] = dados[campo]
@@ -87,11 +86,6 @@ def carregar(armazenamento):
         if not all(type(estado[k]) is bool for k in ("mudo", "descricoes")):
             return None
         if not isinstance(estado["selecionadas"], list) or any(type(i) is not int or i < 0 for i in estado["selecionadas"]):
-            return None
-        valores = estado["orcamento"]
-        if not isinstance(valores, list) or len(valores) != len(c.CATEGORIAS):
-            return None
-        if any(type(v) is not int or v < 0 or v % c.PASSO for v in valores) or sum(valores) > c.ORCAMENTO:
             return None
         if estado["missao"]:
             itens = estado["missao"].get("opcoes", estado["missao"].get("elementos", []))

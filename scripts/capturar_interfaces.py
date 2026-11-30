@@ -53,17 +53,12 @@ def main():
     estado = f.nova_partida()
     f.escolher_regiao(estado, "Norte")
     for indice, missao in enumerate(MISSOES):
-        if missao["validacao"] == "numerica":
-            valores = missao["requisitos"].copy()
-            valores[0] += c.ORCAMENTO - sum(valores)
-        elif missao["validacao"] == "multipla":
+        if missao["validacao"] == "multipla":
             valores = missao["correta"].copy()
         else:
             valores = [missao["correta"]]
         if indice in (2, 7, 12, 16, 21):
-            if missao["validacao"] == "numerica":
-                valores = [100, 0, 0, 0]
-            elif missao["validacao"] == "multipla":
+            if missao["validacao"] == "multipla":
                 valores = []
             else:
                 valores = [(missao["correta"] + 1) % len(missao["opcoes"])]

@@ -362,8 +362,6 @@ def desenhar_revisao(tela, ui, estado):
             explicacao = "Sua pontuação original foi preservada. Esta missão foi substituída."
         elif missao["validacao"] == "unica":
             resposta = missao["opcoes"][escolhida[0]]
-        elif missao["validacao"] == "numerica":
-            resposta = " / ".join(str(valor) for valor in escolhida)
         else:
             resposta = "; ".join(missao["elementos"][i] for i in escolhida) or "Nenhum item"
         y = texto(tela, "Você marcou: " + resposta, 57, 231, largura=836)

@@ -13,9 +13,6 @@ PONTOS_ACERTO = 20
 PONTOS_ERRO = -10
 META_PERCENTUAL = 55
 LIMIAR_REGIONAL = 40
-ORCAMENTO = 100
-PASSO = 10
-CATEGORIAS = ["Infraestrutura", "Capacitação", "Proteção de dados", "Auditoria"]
 
 FUNDO = "#142D29"
 PAINEL = "#203B35"

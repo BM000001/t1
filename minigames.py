@@ -78,24 +78,6 @@ def desenhar_pistas(tela, ui, estado, missao):
               ("item", indice), selecionado=indice in estado["selecionadas"])
 
 
-def desenhar_orcamento(tela, ui, estado, missao):
-    valores = estado["orcamento"]
-    for indice, categoria in enumerate(c.CATEGORIAS):
-        y = 221 + indice * 69
-        valor = valores[indice]
-        painel(tela, (36, y, 888, 59))
-        texto(tela, categoria, 56, y + 13, "botao")
-        minimo = missao["requisitos"][indice]
-        maximo = missao["limites"][indice]
-        texto(tela, f"De {minimo} a {maximo}", 316, y + 16, "rotulo", c.SUAVE)
-        botao(tela, ui, (575, y + 6, 75, 45), "-10", ("ajustar", (indice, -c.PASSO)),
-              valor >= c.PASSO)
-        texto(tela, f"{valor:3} cr.", 684, y + 15, "rotulo", c.OURO)
-        botao(tela, ui, (814, y + 6, 86, 45), "+10", ("ajustar", (indice, c.PASSO)),
-              sum(valores) < c.ORCAMENTO)
-    texto(tela, f'Faltam distribuir {c.ORCAMENTO - sum(valores)} de {c.ORCAMENTO} créditos', 36, 512, "botao", c.OURO)
-
-
 def desenhar_opcoes(tela, ui, estado, missao, y, x=36, largura=888):
     for indice, opcao in enumerate(missao["opcoes"]):
         botao(tela, ui, (x, y + 61 * indice, largura, 55), f'{"ABCD"[indice]}. {opcao}',
@@ -172,8 +154,6 @@ def desenhar_dialogo(tela, ui, estado, missao):
 
 def pode_confirmar(estado):
     validacao = estado["missao"]["validacao"]
-    if validacao == "numerica":
-        return sum(estado["orcamento"]) == c.ORCAMENTO
     return validacao == "multipla" or bool(estado["selecionadas"])
 
 
@@ -192,8 +172,6 @@ def desenhar_missao(tela, ui, estado):
         desenhar_comparacao(tela, ui, estado, missao)
     elif tipo == "noticias":
         desenhar_pistas(tela, ui, estado, missao)
-    elif tipo == "recursos":
-        desenhar_orcamento(tela, ui, estado, missao)
     elif tipo == "audio":
         desenhar_audio(tela, ui, estado, missao)
     else:

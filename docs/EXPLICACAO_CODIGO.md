@@ -26,11 +26,11 @@ if ativo:
 
 ## Estado e banco de missões
 
-`nova_partida` devolve um dicionário novo. Ele guarda a tela, a missão ativa, a região inicial, regiões liberadas, pontos por região, seleção, orçamento, som e recorde. `respostas` é um dicionário em que a chave é o ID da missão. Cada registro guarda acerto, variação de pontos e a resposta. Reiniciar cria listas e dicionários novos, preservando o recorde e a preferência de som.
+`nova_partida` devolve um dicionário novo. Ele guarda a tela, a missão ativa, a região inicial, regiões liberadas, pontos por região, seleção, som e recorde. `respostas` é um dicionário em que a chave é o ID da missão. Cada registro guarda acerto, variação de pontos e a resposta. Reiniciar cria listas e dicionários novos, preservando o recorde e a preferência de som.
 
-`dados.py` tem uma lista de 24 dicionários. Cada missão usa campos comuns, incluindo título, ID, território, contexto e feedback. Campos específicos guardam os elementos selecionáveis, as mídias ou os mínimos de orçamento. Um laço constrói `POR_ID` para consultar o dicionário de uma missão pelo seu código. Índices começam em zero. Assim, a alternativa C corresponde ao índice 2.
+`dados.py` tem uma lista de 24 dicionários. Cada missão usa campos comuns, incluindo título, ID, território, contexto e feedback. Campos específicos guardam os elementos selecionáveis, as mídias. Um laço constrói `POR_ID` para consultar o dicionário de uma missão pelo seu código. Índices começam em zero. Assim, a alternativa C corresponde ao índice 2.
 
-## Dois validadores em uso
+## Dois validadores
 
 ```python
 def validar_unica(selecionadas, correta):
@@ -90,7 +90,7 @@ Na comparação de imagens, os cartões têm rótulos neutros; a identificação
 
 ## Sequência regional
 
-`proxima_missao(estado, regiao)` percorre a lista com `for` e retorna a primeira missão disponível. `abrir_proxima_missao` limpa a seleção e o orçamento e abre essa missão. Quando não há mais missões disponíveis, a função retorna ao mapa. O debate final permanece condicionado às 23 missões anteriores.
+`proxima_missao(estado, regiao)` percorre a lista com `for` e retorna a primeira missão disponível. `abrir_proxima_missao` limpa a seleção e abre essa missão. Quando não há mais missões disponíveis, a função retorna ao mapa. O debate final permanece condicionado às 23 missões anteriores.
 
 A função `imagem` mantém a proporção das fotografias com `min(largura/..., altura/...)`. O parâmetro `conter` é usado apenas nas comparações; a imagem redimensionada é guardada em cache. As questões textuais têm quatro alternativas A–D; a comparação tem A e B.
 

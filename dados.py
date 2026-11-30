@@ -16,14 +16,6 @@ def selecao(id, territorio, tipo, titulo, dificuldade, contexto, elementos, corr
     }
 
 
-def recursos(id, territorio, titulo, dificuldade, contexto, requisitos, feedback):
-    return {
-        "id": id, "territorio": territorio, "tipo": "recursos", "titulo": titulo,
-        "dificuldade": dificuldade, "contexto": contexto, "requisitos": requisitos,
-        "feedback": feedback, "validacao": "numerica",
-    }
-
-
 MISSOES = [
     escolha("N1", "Norte", "imagens", "Fotografia ou IA? I", "Difícil",
             "Mara trouxe dois retratos de um estudo de autenticidade. Um é uma fotografia e o outro foi gerado por IA. Observe iluminação, textura e detalhes. Qual você considera sintético?",
@@ -236,7 +228,7 @@ POR_ID["SE4"]["reacoes"] = ["Lia: Meu bairro teve apenas uma pessoa.","Beto: Vej
 POR_ID["CO4"]["reacoes"] = ["Beto: Recebi a imagem sem a legenda.","Lia: Ainda fiquei em dúvida sobre a nota.","Beto: Qual documento está correto?","Beto: Conferi o boletim e a correção."]
 
 AMBIENTES = {
-    "imagens": "Laboratório de imagem", "recursos": "Sala de planejamento",
+    "imagens": "Laboratório de imagem",
     "noticias": "Central de investigação", "debate": "Estúdio Aurora",
     "captcha": "Painel de segurança", "social": "Rede Farol",
     "audio": "Arquivo sonoro", "chat": "Assistente Eco",

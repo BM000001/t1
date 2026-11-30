@@ -21,7 +21,6 @@ def abrir_proxima_missao(estado):
     missao = f.proxima_missao(estado, estado["territorio"])
     estado["missao"] = missao
     estado["selecionadas"] = []
-    estado["orcamento"] = [0] * len(c.CATEGORIAS)
     estado["tela"] = "missao" if missao is not None else "mapa"
 
 
@@ -57,13 +56,8 @@ def acionar(estado, acao):
             selecao.remove(valor)
         else:
             selecao.append(valor)
-    elif tipo == "ajustar":
-        indice, delta = valor
-        f.ajustar_orcamento(estado["orcamento"], indice, delta)
     elif tipo == "confirmar" and estado["tela"] == "missao" and m.pode_confirmar(estado):
         resposta = estado["selecionadas"]
-        if estado["missao"]["validacao"] == "numerica":
-            resposta = estado["orcamento"]
         registro = f.registrar_resposta(estado, estado["missao"], resposta)
         if registro is not None:
             m.parar_audio()
